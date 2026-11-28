@@ -61,7 +61,7 @@ POSTS = {
   <div class="stat am"><b class="lat">30</b><span>ساعة</span></div>
   <div class="stat"><b class="rng">1–6</b><span>الصفوف</span></div>
 </div>
-<p class="line">مسجَّل في منظومة جيفن <span class="he">(גפ"ן)</span> · رقم البرنامج <b class="lat num">71946</b></p>""",
+<p class="line">برمجة وروبوتات · فن رقمي · علوم واكتشاف · مهارات حياتية</p>""",
         foot_a='<span class="cta">لحجز ورشة تعريفية <b class="lat">054-878-8550</b></span>',
         foot_b='<span class="site lat">aiaj.xyz</span>',
     ),
@@ -83,6 +83,11 @@ POSTS = {
         foot_b='<span class="site lat">aiaj.xyz</span>',
     ),
 }
+
+# Facebook version of the program post: same layout, different last line
+POSTS["ar-facebook"] = dict(POSTS["ar"], body=POSTS["ar"]["body"].replace(
+    '<p class="line">برمجة وروبوتات · فن رقمي · علوم واكتشاف · مهارات حياتية</p>',
+    '<p class="line">مسجَّل في منظومة جيفن <span class="he">(גפ"ן)</span> · رقم البرنامج <b class="lat num">71946</b></p>'))
 
 CSS = """
 @font-face{font-family:"Plex Arabic";font-weight:400;src:url("node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2")}
