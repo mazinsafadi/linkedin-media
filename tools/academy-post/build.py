@@ -7,6 +7,8 @@ from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ICON_DIR = f"{HERE}/node_modules/lucide-static/icons"
+REPO_PHOTOS = os.path.normpath(os.path.join(HERE, "..", "..", "academy", "photos"))
+LOGO = "src/logo.png" if os.path.isfile(f"{HERE}/src/logo.png") else "logo.png"
 W, H = 1080, 1350
 CARD = dict(x=64, y=180, w=952, h=660)
 
@@ -17,11 +19,29 @@ def icon(name):
     return s.replace('width="24"', 'width="100%"').replace('height="24"', 'height="100%"').replace('class="lucide', 'class="lu lucide')
 
 
+def find_photo(name):
+    """A path, or a name looked up in ./src and in the repo's academy/photos (.jpg or .png)."""
+    cands = [name, os.path.join(HERE, name)]
+    for d in (os.path.join(HERE, "src"), REPO_PHOTOS):
+        cands += [os.path.join(d, name + ext) for ext in (".jpg", ".png")]
+    for c in cands:
+        if os.path.isfile(c):
+            return c
+    raise FileNotFoundError(f"photo {name!r} not found in ./src or {REPO_PHOTOS}")
+
+
 def prep_photo(src, out, top):
-    """Crop the card window (full width, starting at `top` source px) and scale it to the card size."""
+    """Crop the card window (full width, starting at `top` source px, clamped to fit) and scale it to the card size."""
     im = Image.open(src).convert("RGB")
     win_h = round(im.width * CARD["h"] / CARD["w"])
-    im = im.crop((0, top, im.width, top + win_h)).resize((CARD["w"], CARD["h"]), Image.LANCZOS)
+    if win_h <= im.height:
+        top = max(0, min(top, im.height - win_h))
+        box = (0, top, im.width, top + win_h)
+    else:  # photo is wider than the card: keep the full height and centre the width
+        win_w = round(im.height * CARD["w"] / CARD["h"])
+        left = (im.width - win_w) // 2
+        box = (left, 0, left + win_w, im.height)
+    im = im.crop(box).resize((CARD["w"], CARD["h"]), Image.LANCZOS)
     im = ImageEnhance.Color(im).enhance(1.08)
     im = ImageEnhance.Contrast(im).enhance(1.04)
     im = im.filter(ImageFilter.UnsharpMask(radius=1.0, percent=40, threshold=2))
@@ -32,7 +52,7 @@ def prep_photo(src, out, top):
 # arcs:  (from node, to node, bend)  negative bend = up for left-to-right, right for top-to-bottom
 POSTS = {
     "en": dict(
-        dir="ltr", photo="workshop_hi", top=500, seed=11,
+        dir="ltr", photo="workshop-robotics", top=500, seed=11,
         nodes=[("bot", 68, 215, 96, "t"), ("code-xml", 262, 190, 100, "w"), ("cpu", 850, 190, 92, "t"),
                ("rocket", 1012, 226, 84, "a"), ("puzzle", 996, 904, 92, "a"),
                ("sparkles", 556, 146, 52, "m"), ("cog", 1046, 566, 52, "m"), ("atom", 35, 440, 52, "m"), ("palette", 35, 650, 52, "m")],
@@ -49,7 +69,7 @@ POSTS = {
         foot_b='<span class="where">Based in Jerusalem</span>',
     ),
     "ar": dict(
-        dir="rtl", photo="classroom_hi", top=340,
+        dir="rtl", photo="class-what-is-ai", top=340,
         nodes=[("puzzle", 1012, 215, 96, "a"), ("bot", 818, 190, 100, "t"), ("palette", 230, 190, 92, "w"),
                ("flask-conical", 68, 236, 84, "t"), ("rocket", 84, 904, 92, "a"), ("code-xml", 1012, 500, 88, "t"), ("atom", 68, 430, 88, "w"),
                ("sparkles", 524, 146, 52, "m"), ("cog", 35, 690, 52, "m"), ("cpu", 1045, 760, 52, "m")],
@@ -66,7 +86,7 @@ POSTS = {
         foot_b='<span class="site lat">aiaj.xyz</span>',
     ),
     "ar-innovators": dict(
-        dir="rtl", lang="ar", photo="workshop_hi", top=500, seed=11, h1=84,
+        dir="rtl", lang="ar", photo="workshop-robotics", top=500, seed=11, h1=84,
         nodes=[("bot", 68, 215, 96, "t"), ("code-xml", 262, 190, 100, "w"), ("cpu", 850, 190, 92, "t"),
                ("rocket", 1012, 226, 84, "a"), ("puzzle", 84, 904, 92, "a"),
                ("sparkles", 556, 146, 52, "m"), ("cog", 1046, 566, 52, "m"), ("atom", 35, 440, 52, "m"), ("palette", 35, 650, 52, "m")],
@@ -189,7 +209,7 @@ def arcs_svg(nodes, arcs, seed):
 
 def page(lang):
     p = POSTS[lang]
-    prep_photo(f"{HERE}/src/{p['photo']}.png", f"{HERE}/out/photo_{lang}.jpg", p["top"])
+    prep_photo(find_photo(p['photo']), f"{HERE}/out/photo_{lang}.jpg", p["top"])
     body = p["body"].format(ic_blocks=icon("blocks"), ic_cap=icon("graduation-cap"), ic_cog=icon("cog"))
     h1s = f' style="font-size:{p["h1"]}px"' if "h1" in p else ""
     nodes = "".join(f'<div class="ic {c}" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px"><span>{icon(n)}</span></div>' for n, x, y, s, c in p["nodes"])
@@ -197,7 +217,7 @@ def page(lang):
 <div id="stage" dir="{p['dir']}">
   <div class="bgglow"></div>{MOTIF}
   <header>
-    <div class="brand"><div class="logo"><img src="src/logo.png" alt=""></div>
+    <div class="brand"><div class="logo"><img src="{LOGO}" alt=""></div>
       <div class="names"><span class="n1">AI Academy MENA</span><span class="n2">أكاديمية الذكاء الاصطناعي</span></div></div>
   </header>
   <div class="card"><img src="out/photo_{lang}.jpg" alt=""><div class="shade"></div></div>
@@ -213,6 +233,7 @@ def page(lang):
 
 
 def main():
+    os.makedirs(f"{HERE}/out", exist_ok=True)
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
     langs = list(POSTS) if which == "all" else [which]
     with sync_playwright() as pw:

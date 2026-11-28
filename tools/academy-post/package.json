@@ -1,0 +1,11 @@
+{
+  "name": "academy-post",
+  "private": true,
+  "description": "Fonts and icons for the AI Academy MENA post image builder",
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "@fontsource/ibm-plex-sans-hebrew": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "lucide-static": "^1.83.0"
+  }
+}

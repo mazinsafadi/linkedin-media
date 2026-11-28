@@ -8,10 +8,9 @@ Space Grotesk + IBM Plex Sans Arabic).
 ## Run
 
 ```bash
-npm install @fontsource/ibm-plex-sans-arabic @fontsource/space-grotesk @fontsource/ibm-plex-sans-hebrew lucide-static
+cd tools/academy-post
+npm install                          # fonts and icons, from package.json
 pip install pillow playwright        # plus `playwright install chromium` if no browser is present
-mkdir -p src out && cp logo.png src/logo.png
-# put the photo(s) in src/ as <name>.png, then edit POSTS in build.py
 python3 build.py all                 # writes out/academy-<post key>.jpg for every entry in POSTS
 python3 build.py ar                  # or one post key
 ```
@@ -20,8 +19,9 @@ python3 build.py ar                  # or one post key
 
 Each entry in `POSTS` holds:
 
-- `photo` / `top`: file in `src/` and the first source row of the card window (the card
-  shows the photo's full width at 952×660).
+- `photo` / `top`: a file name from `academy/photos/` (no extension) and the first source
+  row of the card window. The card shows the photo's full width at 952×660, so the window
+  is `photo width × 660 / 952` rows tall; `top` is clamped to fit.
 - `nodes`: `(lucide icon, x, y, size, colour)`. Colours: `t` teal, `a` amber, `w` blue-white,
   `m` small dark mini. Keep badges on the card's top edge, the corners, the side margins
   (x≈35 or x≈1046 for minis) or beside the headline. Never put one over a person.
@@ -36,9 +36,8 @@ The script prints the text and footer boxes plus any badge/text collisions (`col
 anything outside the 64 px margins (`over`). Both lists must be empty. Look at the
 rendered JPG before using it.
 
-## Getting a photo from the Facebook page
+## Photos
 
-Only photos the Academy has already published, with many people in them, and only
-ones where faces are already blurred or turned away. Open the photo in the Facebook
-viewer (read only), show it at natural size in a full-window overlay, capture the
-window in vertical steps and stitch the tiles by the known step. A photo is used once.
+`academy/photos/` holds the group photos and a table of which one was used when. Pick one
+that has not been used and add the use to that table. A photo with many people works
+best; check that no badge covers a person after choosing the crop.
