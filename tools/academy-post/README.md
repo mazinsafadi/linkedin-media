@@ -12,7 +12,8 @@ npm install @fontsource/ibm-plex-sans-arabic @fontsource/space-grotesk @fontsour
 pip install pillow playwright        # plus `playwright install chromium` if no browser is present
 mkdir -p src out && cp logo.png src/logo.png
 # put the photo(s) in src/ as <name>.png, then edit POSTS in build.py
-python3 build.py all                 # writes out/academy-en.jpg and out/academy-ar.jpg
+python3 build.py all                 # writes out/academy-<post key>.jpg for every entry in POSTS
+python3 build.py ar                  # or one post key
 ```
 
 ## Editing a post
@@ -26,7 +27,10 @@ Each entry in `POSTS` holds:
   (x≈35 or x≈1046 for minis) or beside the headline. Never put one over a person.
 - `arcs`: `(from node, to node, bend)` dotted connectors. Negative bend curves up for a
   left-to-right arc and to the right for a top-to-bottom arc.
-- `kicker`, `headline`, `body`, `foot_a`, `foot_b`: the text panel.
+- `kicker`, `headline`, `body`, `foot_a`, `foot_b`: the text panel. `h1` sets the headline
+  size in px for a long headline; `dir` is `ltr` or `rtl`.
+- Arabic: wrap Latin words and phone numbers in `class="lat"`. A numeric range goes in
+  `class="rng"` so it reads right to left (1–6 shows as 6–1, as on the Academy's flyer).
 
 The script prints the text and footer boxes plus any badge/text collisions (`coll`) and
 anything outside the 64 px margins (`over`). Both lists must be empty. Look at the
