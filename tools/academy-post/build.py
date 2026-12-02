@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
-"""Build the AI Academy MENA post images (1080x1350) on the Academy's own Facebook photos.
-usage: build.py [<post key>|all]"""
-import sys, os, random
+"""Build the AI Academy MENA post images (1080x1350) on the Academy's own program photos.
+usage: build.py [<post key>|all]
+
+Every photo comes from academy/photos/ with its faces already blurred (blur_faces.py). A post's
+optional "fx" adds the AI layer on the photo: detection frames on kits and robots, hologram
+projections, floating glass panels, a neural-network overlay and sparkles. Nothing may sit on a
+face: the script prints any badge or effect that touches a blurred head ("on_faces"), which must
+come back empty."""
+import sys, os, json, math, random
+import numpy as np
 from PIL import Image, ImageFilter, ImageEnhance
 from playwright.sync_api import sync_playwright
 
@@ -30,22 +37,213 @@ def find_photo(name):
     raise FileNotFoundError(f"photo {name!r} not found in ./src or {REPO_PHOTOS}")
 
 
-def prep_photo(src, out, top):
-    """Crop the card window (full width, starting at `top` source px, clamped to fit) and scale it to the card size."""
+def photo_meta(path):
+    j = os.path.splitext(path)[0] + ".json"
+    return json.load(open(j, encoding="utf-8")) if os.path.isfile(j) else {}
+
+
+def grade(im):
+    """AI-lab colour grade: teal shadows, warm highlights, soft vignette."""
+    a = np.asarray(im).astype(np.float32) / 255.0
+    lum = (0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2])[..., None]
+    sh, hl = (1 - lum) ** 2, lum ** 2
+    a = a + sh * np.array([-0.025, 0.01, 0.04]) + hl * np.array([0.02, 0.008, -0.02])
+    h, w = a.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    d = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2) / math.sqrt(2)
+    a = a * (1 - 0.16 * np.clip(d - 0.4, 0, 1)[..., None] ** 1.4)
+    return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+
+
+def prep_photo(src, out, top, do_grade=False, zoom=1.0, cx=0.5):
+    """Crop the card window (photo width / zoom, centred on cx, starting at `top` source px, clamped to fit)
+    and scale it to the card size. Returns the transform used, so effects given in photo fractions can be
+    placed on the card."""
     im = Image.open(src).convert("RGB")
     win_h = round(im.width * CARD["h"] / CARD["w"])
-    if win_h <= im.height:
+    if zoom > 1:
+        win_w = round(im.width / zoom)
+        win_h = round(win_w * CARD["h"] / CARD["w"])
+        left = max(0, min(round(cx * im.width - win_w / 2), im.width - win_w))
+        top = max(0, min(top, im.height - win_h))
+        box = (left, top, left + win_w, top + win_h)
+    elif win_h <= im.height:
         top = max(0, min(top, im.height - win_h))
         box = (0, top, im.width, top + win_h)
     else:  # photo is wider than the card: keep the full height and centre the width
         win_w = round(im.height * CARD["w"] / CARD["h"])
         left = (im.width - win_w) // 2
         box = (left, 0, left + win_w, im.height)
+    W0, H0 = im.size
     im = im.crop(box).resize((CARD["w"], CARD["h"]), Image.LANCZOS)
     im = ImageEnhance.Color(im).enhance(1.08)
     im = ImageEnhance.Contrast(im).enhance(1.04)
+    if do_grade:
+        im = grade(im)
     im = im.filter(ImageFilter.UnsharpMask(radius=1.0, percent=40, threshold=2))
     im.save(out, quality=96, subsampling=0)
+    return dict(box=box, s=CARD["w"] / (box[2] - box[0]), W=W0, H=H0)
+
+
+def to_card(T, b):
+    """Photo-fraction box [x0, y0, x1, y1] -> card px box."""
+    x0, y0 = T["box"][0], T["box"][1]
+    return [(b[0] * T["W"] - x0) * T["s"], (b[1] * T["H"] - y0) * T["s"],
+            (b[2] * T["W"] - x0) * T["s"], (b[3] * T["H"] - y0) * T["s"]]
+
+
+def head_boxes(T, meta):
+    """Card-px boxes of every blurred head (the blur covers forehead, ears and chin as well)."""
+    out = []
+    for f in meta.get("faces", []):
+        w, h = f[2] - f[0], f[3] - f[1]
+        b = to_card(T, [f[0] - 0.28 * w, f[1] - 0.38 * h, f[2] + 0.28 * w, f[3] + 0.22 * h])
+        if b[2] > 0 and b[3] > 0 and b[0] < CARD["w"] and b[1] < CARD["h"]:
+            out.append([round(v, 1) for v in b])
+    return out
+
+
+def _hits(pt, heads, pad=6):
+    return any(h[0] - pad <= pt[0] <= h[2] + pad and h[1] - pad <= pt[1] <= h[3] + pad for h in heads)
+
+
+def _spark(x, y, s, col, op):
+    return (f'<path d="M{x:.1f} {y - s:.1f} Q{x:.1f} {y:.1f} {x + s:.1f} {y:.1f} Q{x:.1f} {y:.1f} {x:.1f} {y + s:.1f} '
+            f'Q{x:.1f} {y:.1f} {x - s:.1f} {y:.1f} Q{x:.1f} {y:.1f} {x:.1f} {y - s:.1f}Z" fill="{col}" opacity="{op:.2f}"/>')
+
+
+PANEL_BODY = {
+    "code": lambda: ('<div class="ph">{i}<span class="lat">code</span></div><div class="blk y">when ▶ clicked</div>'
+                     '<div class="blk t">motor on · 2 s</div><div class="blk b">light → on</div>').format(i=icon("code-xml")),
+    "ai": lambda: ('<div class="ph">{i}<span class="lat">AI</span></div><div class="bars">' +
+                   "".join(f'<i style="height:{h}%"></i>' for h in (35, 70, 50, 90, 60, 80, 45, 75)) + '</div>').format(i=icon("brain-circuit")),
+    "wave": lambda: ('<div class="ph">{i}<span class="lat">sound</span></div><div class="bars wv">' +
+                     "".join(f'<i style="height:{h}%"></i>' for h in (20, 45, 80, 55, 95, 60, 35, 70, 40, 85, 50, 25)) + '</div>').format(i=icon("audio-waveform")),
+    "chart": lambda: ('<div class="ph">{i}<span class="lat">progress</span></div><svg class="spark" viewBox="0 0 160 56">'
+                      '<polyline points="4,48 30,40 56,42 82,26 108,30 134,14 156,8" fill="none" stroke="#2EE6C5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+                      '<circle cx="156" cy="8" r="6" fill="#FFB547"/></svg>').format(i=icon("trending-up")),
+    "sensor": lambda: ('<div class="ph">{i}<span class="lat">sensor</span></div><svg class="spark" viewBox="0 0 160 70">'
+                       '<path d="M20 64 A60 60 0 0 1 140 64" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="10" stroke-linecap="round"/>'
+                       '<path d="M20 64 A60 60 0 0 1 118 22" fill="none" stroke="#2EE6C5" stroke-width="10" stroke-linecap="round"/>'
+                       '<line x1="80" y1="64" x2="112" y2="30" stroke="#FFB547" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="64" r="7" fill="#FFB547"/></svg>').format(i=icon("gauge")),
+}
+
+
+def fx_html(fx, T, meta, lang):
+    """The AI layer, in card px. Returns (html, heads)."""
+    heads = head_boxes(T, meta)
+    objs = meta.get("objects", [])
+    rtl = lang.startswith("ar")
+    svg, html = [], []
+    r = random.Random(fx.get("seed", 3))
+    cw, ch = CARD["w"], CARD["h"]
+
+    # neural-network constellation in a background zone
+    if fx.get("net"):
+        z = to_card(T, fx["net"]["zone"])
+        z = [max(0, z[0]), max(0, z[1]), min(cw, z[2]), min(ch, z[3])]
+        pts, tries = [], 0
+        while len(pts) < fx["net"].get("n", 16) and tries < 2000:
+            tries += 1
+            p = (r.uniform(z[0] + 10, z[2] - 10), r.uniform(z[1] + 10, z[3] - 10))
+            if not _hits(p, heads, 18) and all(math.dist(p, q) > 46 for q in pts):
+                pts.append(p)
+        g = ['<g class="fx-item" data-n="net">']
+        done = set()
+        for i, p in enumerate(pts):
+            near = sorted(range(len(pts)), key=lambda j: math.dist(p, pts[j]))[1:3]
+            for j in near:
+                if (j, i) in done:
+                    continue
+                done.add((i, j))
+                q = pts[j]
+                mid = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+                if not _hits(mid, heads, 10):
+                    g.append(f'<line x1="{p[0]:.1f}" y1="{p[1]:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}" stroke="rgba(127,242,221,.62)" stroke-width="1.6"/>')
+        for p in pts:
+            rad = r.choice([3.2, 4, 5.2])
+            col = r.choice(["#ffffff", "#7FF2DD", "#7FF2DD", "#FFD79A"])
+            g.append(f'<circle cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{rad}" fill="{col}"/>')
+        g.append('</g>')
+        svg += g
+
+    # detection frames with labels
+    for k, f in enumerate(fx.get("frames", [])):
+        o = dict(objs[f] if isinstance(f, int) else f)
+        if isinstance(f, dict) and "obj" in f:
+            o = dict(objs[f["obj"]], **{k2: v for k2, v in f.items() if k2 != "obj"})
+        b = to_card(T, o["box"])
+        b = [max(4, b[0]), max(4, b[1]), min(cw - 4, b[2]), min(ch - 4, b[3])]
+        w, h = b[2] - b[0], b[3] - b[1]
+        L = max(14, min(42, min(w, h) * 0.24))
+        col = "#FFB547" if o.get("color") == "a" else "#2EE6C5"
+        x0, y0, x1, y1 = b
+        d = (f"M{x0} {y0 + L} V{y0} H{x0 + L} M{x1 - L} {y0} H{x1} V{y0 + L} "
+             f"M{x1} {y1 - L} V{y1} H{x1 - L} M{x0 + L} {y1} H{x0} V{y1 - L}")
+        svg.append(f'<g class="fx-item" data-n="frame{k}"><rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="6" fill="{col}" fill-opacity=".07" '
+                   f'stroke="{col}" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="5 7"/>'
+                   f'<path d="{d}" fill="none" stroke="{col}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>')
+        text = o["ar"] if rtl else o["en"]
+        pos = o.get("pos", "top")
+        style = f"left:{x0:.0f}px;" if not rtl else f"right:{cw - x1:.0f}px;"
+        style += f"bottom:{ch - y0 + 10:.0f}px;" if pos == "top" else f"top:{y1 + 10:.0f}px;"
+        if o.get("chip_at"):
+            style = f"left:{o['chip_at'][0]}px;top:{o['chip_at'][1]}px;"
+        html.append(f'<div class="fx-item chip-ai{" am" if o.get("color") == "a" else ""}" data-n="label{k}" style="{style}">'
+                    f'<i>{icon(o.get("icon", "scan-eye"))}</i><span>{text}</span><b class="dot"></b></div>')
+
+    # hologram projections rising from an object
+    for k, hgm in enumerate(fx.get("holo", [])):
+        if "card" in hgm:
+            cx, top = hgm["card"]
+        elif "obj" in hgm:
+            b = to_card(T, objs[hgm["obj"]]["box"])
+            cx, top = (b[0] + b[2]) / 2 + hgm.get("dx", 0), b[1] + hgm.get("dy", 0)
+        else:
+            cb = to_card(T, [hgm["at"][0], hgm["at"][1], hgm["at"][0], hgm["at"][1]])
+            cx, top = cb[0], cb[1]
+        hh, R = hgm.get("h", 120), hgm.get("r", 34)
+        col = "255,181,71" if hgm.get("color") == "a" else "46,230,197"
+        svg.append(f'<g class="fx-item" data-n="holo{k}"><defs><linearGradient id="hg{k}" x1="0" y1="1" x2="0" y2="0">'
+                   f'<stop offset="0" stop-color="rgba({col},.55)"/><stop offset="1" stop-color="rgba({col},0)"/></linearGradient></defs>'
+                   f'<polygon points="{cx - 10},{top} {cx + 10},{top} {cx + R * 1.5},{top - hh + R} {cx - R * 1.5},{top - hh + R}" fill="url(#hg{k})"/>'
+                   + "".join(f'<line x1="{cx - 10 - (R * 1.5 - 10) * t:.1f}" y1="{top - (hh - R) * t:.1f}" x2="{cx + 10 + (R * 1.5 - 10) * t:.1f}" y2="{top - (hh - R) * t:.1f}" stroke="rgba({col},.45)" stroke-width="1.2"/>'
+                             for t in (0.25, 0.5, 0.75)) + '</g>')
+        html.append(f'<div class="fx-item holo{" am" if hgm.get("color") == "a" else ""}" data-n="holoicon{k}" '
+                    f'style="left:{cx - R:.0f}px;top:{top - hh - R:.0f}px;width:{2 * R}px;height:{2 * R}px"><span>{icon(hgm.get("icon", "lightbulb"))}</span></div>')
+
+    # floating glass panels
+    for k, pnl in enumerate(fx.get("panels", [])):
+        if "card" in pnl:
+            cx, cy = pnl["card"]
+        else:
+            cb = to_card(T, [pnl["at"][0], pnl["at"][1], pnl["at"][0], pnl["at"][1]])
+            cx, cy = cb[0], cb[1]
+        pw = pnl.get("w", 190)
+        html.append(f'<div class="fx-item panel" data-n="panel{k}" style="left:{cx - pw / 2:.0f}px;top:{cy:.0f}px;width:{pw}px;'
+                    f'transform:translateY(-50%) rotate({pnl.get("tilt", 0)}deg)">{PANEL_BODY[pnl["type"]]()}</div>')
+
+    # sparkles anywhere off the heads
+    sp = fx.get("sparkles", 0)
+    if sp:
+        g, n, tries = ['<g class="fx-item" data-n="sparkles">'], 0, 0
+        while n < sp and tries < 3000:
+            tries += 1
+            p = (r.uniform(14, cw - 14), r.uniform(14, ch - 14))
+            if _hits(p, heads, 14):
+                continue
+            g.append(_spark(p[0], p[1], r.uniform(3.5, 8.5), r.choice(["#ffffff", "#7FF2DD", "#FFD79A"]), r.uniform(.55, 1)))
+            n += 1
+        g.append('</g>')
+        svg += g
+
+    scan = ""
+    if fx.get("scan") is not None:
+        scan = f'<div class="scan" style="top:{fx["scan"] * ch:.0f}px"></div>'
+    layer = (f'<svg class="fx" width="{cw}" height="{ch}" viewBox="0 0 {cw} {ch}"><defs><filter id="fxg" x="-20%" y="-20%" width="140%" height="140%">'
+             f'<feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+             f'<g filter="url(#fxg)">{"".join(svg)}</g></svg>{scan}{"".join(html)}')
+    return layer, heads
 
 
 # nodes: (icon, x, y, size, colour)  colour: t teal, a amber, w blue-white, m mini
@@ -103,6 +301,58 @@ POSTS = {
         foot_b='<span class="site lat">aiaj.xyz</span>',
     ),
 }
+
+# Posts built on the program photos of 2 Dec 2026, with the AI layer ("fx") on the photo
+POSTS["en-labs"] = dict(
+    dir="ltr", photo="lab-wide-electronics", top=110, zoom=1.3, cx=0.47, seed=11,
+    nodes=[("bot", 68, 215, 96, "t"), ("cpu", 850, 190, 92, "t"), ("rocket", 1012, 226, 84, "a"), ("puzzle", 996, 904, 92, "a"),
+           ("sparkles", 556, 146, 52, "m"), ("cog", 1046, 566, 52, "m"), ("atom", 35, 440, 52, "m")],
+    arcs=[(0, 4, -40), (4, 1, -40), (1, 2, -30), (2, 3, -84), (0, 6, 24)],
+    fx=dict(seed=7, sparkles=18,
+            net=dict(zone=[0.30, 0.095, 0.62, 0.235], n=12),
+            frames=[dict(obj=0, pos="bottom")],
+            holo=[dict(card=[80, 292], icon="cpu", h=96, r=28), dict(card=[895, 262], icon="lightbulb", h=88, r=28, color="a")],
+            panels=[dict(card=[150, 100], type="code", w=180, tilt=-4), dict(card=[858, 548], type="ai", w=150, tilt=3)]),
+    kicker="Inside our school programs",
+    headline="Students build real<br>circuits and robots.",
+    body="""<div class="chips">
+  <span class="chip"><i>{ic_zap}</i>Electronics</span>
+  <span class="chip am"><i>{ic_bot}</i>Robotics</span>
+  <span class="chip"><i>{ic_code}</i>Coding</span>
+</div>
+<p class="line">Electronics kits · LEGO robots · Sensors</p>""",
+    foot_a='<span class="site lat">aiaj.xyz</span>',
+    foot_b='<span class="where">Based in Jerusalem</span>',
+)
+POSTS["ar-labs"] = dict(
+    dir="rtl", lang="ar", photo="lab-wide-lego", top=370, seed=5, h1=84,
+    nodes=[("puzzle", 1012, 215, 96, "a"), ("bot", 818, 190, 100, "t"), ("flask-conical", 68, 236, 84, "t"), ("rocket", 84, 904, 92, "a"),
+           ("code-xml", 1012, 470, 88, "t"), ("sparkles", 524, 146, 52, "m"), ("cog", 35, 720, 52, "m"), ("cpu", 1045, 760, 52, "m")],
+    arcs=[(1, 0, -26), (5, 1, -40), (2, 5, -60), (2, 6, 20), (6, 3, 10), (0, 4, -24), (4, 7, -16)],
+    fx=dict(seed=4, sparkles=16,
+            net=dict(zone=[0.525, 0.235, 0.815, 0.30], n=9),
+            frames=[dict(obj=0, pos="bottom"), dict(obj=1, pos="bottom")],
+            holo=[dict(obj=0, icon="bot", h=128, r=32)],
+            panels=[dict(card=[250, 72], type="code", w=176, tilt=-3), dict(card=[722, 160], type="chart", w=150, tilt=4)]),
+    kicker="من داخل برامجنا في المدارس",
+    headline="روبوتات ودارات حقيقية",
+    body="""<div class="chips">
+  <span class="chip"><i>{ic_zap}</i>إلكترونيات</span>
+  <span class="chip am"><i>{ic_bot}</i>روبوتات</span>
+  <span class="chip"><i>{ic_code}</i>برمجة</span>
+</div>
+<p class="line">حقائب إلكترونيات · روبوتات ليغو · مستشعرات</p>""",
+    foot_a='<span class="cta">للتواصل <b class="lat">054-878-8550</b></span>',
+    foot_b='<span class="site lat">aiaj.xyz</span>',
+)
+
+# Arabic copy of the en-labs image for the Academy's Facebook page (same photo and AI layer)
+POSTS["ar-labs-electronics"] = dict(POSTS["en-labs"], dir="rtl", lang="ar", h1=84,
+    nodes=POSTS["ar-labs"]["nodes"], arcs=POSTS["ar-labs"]["arcs"], seed=POSTS["ar-labs"]["seed"],
+    kicker="من داخل برامجنا في المدارس",
+    headline="نتعلم بالتجربة والبناء",
+    body=POSTS["ar-labs"]["body"],
+    foot_a=POSTS["ar-labs"]["foot_a"], foot_b=POSTS["ar-labs"]["foot_b"])
 
 # Facebook version of the program post: same layout, different last line
 POSTS["ar-facebook"] = dict(POSTS["ar"], body=POSTS["ar"]["body"].replace(
@@ -174,6 +424,30 @@ footer .row{display:flex;align-items:center;justify-content:space-between}
 .where{font-size:27px;font-weight:500;color:#A9B6D3}
 .cta{display:flex;align-items:center;gap:16px;background:#2EE6C5;color:#0B1530;border-radius:18px;padding:10px 26px;font-size:29px;font-weight:700}
 .cta b{font-size:31px}
+.fx{position:absolute;left:0;top:0;pointer-events:none}
+.scan{position:absolute;left:0;right:0;height:46px;margin-top:-44px;background:linear-gradient(180deg,rgba(46,230,197,0),rgba(46,230,197,.20));border-bottom:2.5px solid rgba(127,242,221,.95);box-shadow:0 6px 18px rgba(46,230,197,.55)}
+.chip-ai{position:absolute;display:flex;align-items:center;gap:9px;padding:7px 14px 7px 10px;border-radius:12px;background:rgba(6,14,32,.80);border:1.6px solid rgba(46,230,197,.9);color:#fff;font-size:19px;font-weight:700;white-space:nowrap;box-shadow:0 0 18px rgba(46,230,197,.5)}
+[dir=rtl] .chip-ai{padding:5px 10px 5px 14px;font-size:21px}
+.chip-ai i{width:24px;height:24px;display:block;color:#2EE6C5}
+.chip-ai .dot{width:9px;height:9px;border-radius:50%;background:#2EE6C5;box-shadow:0 0 8px #2EE6C5}
+.chip-ai.am{border-color:rgba(255,181,71,.95);box-shadow:0 0 18px rgba(255,181,71,.5)}
+.chip-ai.am i{color:#FFB547}
+.chip-ai.am .dot{background:#FFB547;box-shadow:0 0 8px #FFB547}
+.holo{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;border:2px solid rgba(255,255,255,.9);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(46,230,197,.45) 50%,rgba(11,21,48,.75) 100%);box-shadow:0 0 0 6px rgba(46,230,197,.2),0 0 34px rgba(46,230,197,.95)}
+.holo.am{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(255,181,71,.5) 50%,rgba(11,21,48,.75) 100%);box-shadow:0 0 0 6px rgba(255,181,71,.22),0 0 34px rgba(255,181,71,.95)}
+.holo span{width:52%;height:52%;display:block;filter:drop-shadow(0 0 6px #fff)}
+.panel{position:absolute;padding:10px 12px 12px;border-radius:16px;background:linear-gradient(160deg,rgba(22,44,88,.78),rgba(8,16,38,.66));border:1.6px solid rgba(127,242,221,.8);box-shadow:0 0 26px rgba(46,230,197,.5),inset 0 0 18px rgba(46,230,197,.14);color:#fff;direction:ltr;font-family:"Grotesk",sans-serif}
+.panel .ph{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7FF2DD;margin-bottom:8px}
+.panel .ph svg{width:22px;height:22px}
+.panel .blk{font-size:15px;font-weight:700;padding:5px 10px;border-radius:7px;margin-top:5px;color:#0B1530;white-space:nowrap}
+.panel .blk.y{background:#FFB547}
+.panel .blk.t{background:#2EE6C5;margin-left:12px}
+.panel .blk.b{background:#8FB4FF;margin-left:12px}
+.panel .bars{display:flex;align-items:flex-end;gap:6px;height:54px}
+.panel .bars i{flex:1;border-radius:3px;background:linear-gradient(180deg,#7FF2DD,#2EE6C5)}
+.panel .bars.wv{align-items:center}
+.panel .bars.wv i{background:linear-gradient(180deg,#FFD79A,#FFB547)}
+.panel .spark{width:100%;height:auto;display:block}
 """
 
 MOTIF = """<svg class="motif" aria-hidden="true" width="620" height="620" viewBox="0 0 620 620"><g fill="none" stroke="#182A57" stroke-width="2"><circle cx="310" cy="310" r="300"/><circle cx="310" cy="310" r="225"/><circle cx="310" cy="310" r="150"/><path d="M310 10 V160 M310 460 V610 M10 310 H160 M460 310 H610"/><path d="M98 98 L204 204 M522 98 L416 204 M98 522 L204 416 M522 522 L416 416"/></g></svg>"""
@@ -209,8 +483,12 @@ def arcs_svg(nodes, arcs, seed):
 
 def page(lang):
     p = POSTS[lang]
-    prep_photo(find_photo(p['photo']), f"{HERE}/out/photo_{lang}.jpg", p["top"])
-    body = p["body"].format(ic_blocks=icon("blocks"), ic_cap=icon("graduation-cap"), ic_cog=icon("cog"))
+    src = find_photo(p['photo'])
+    T = prep_photo(src, f"{HERE}/out/photo_{lang}.jpg", p["top"], do_grade=bool(p.get("fx")), zoom=p.get("zoom", 1.0), cx=p.get("cx", 0.5))
+    layer, heads = fx_html(p["fx"], T, photo_meta(src), p.get("lang", lang)) if p.get("fx") else ("", head_boxes(T, photo_meta(src)))
+    HEADS[lang] = [[h[0] + CARD["x"], h[1] + CARD["y"], h[2] + CARD["x"], h[3] + CARD["y"]] for h in heads]
+    body = p["body"].format(ic_blocks=icon("blocks"), ic_cap=icon("graduation-cap"), ic_cog=icon("cog"),
+                            ic_zap=icon("zap"), ic_bot=icon("bot"), ic_code=icon("code-xml"))
     h1s = f' style="font-size:{p["h1"]}px"' if "h1" in p else ""
     nodes = "".join(f'<div class="ic {c}" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px"><span>{icon(n)}</span></div>' for n, x, y, s, c in p["nodes"])
     return f"""<!doctype html><html lang="{p.get('lang', lang)}"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
@@ -220,7 +498,7 @@ def page(lang):
     <div class="brand"><div class="logo"><img src="{LOGO}" alt=""></div>
       <div class="names"><span class="n1">AI Academy MENA</span><span class="n2">أكاديمية الذكاء الاصطناعي</span></div></div>
   </header>
-  <div class="card"><img src="out/photo_{lang}.jpg" alt=""><div class="shade"></div></div>
+  <div class="card"><img src="out/photo_{lang}.jpg" alt=""><div class="shade"></div>{layer}</div>
   {arcs_svg(p['nodes'], p['arcs'], p.get('seed', 5))}
   {nodes}
   <section class="text">
@@ -230,6 +508,9 @@ def page(lang):
   </section>
   <footer><div class="rule"></div><div class="row">{p['foot_a']}{p['foot_b']}</div></footer>
 </div></body></html>"""
+
+
+HEADS = {}
 
 
 def main():
@@ -259,6 +540,18 @@ def main():
               const fonts = [...document.fonts].filter(f => f.status === 'loaded').length;
               return {text: R(document.querySelector('.text')), h1: R(document.querySelector('h1')), footer: R(document.querySelector('footer')), names: R(document.querySelector('.names')), coll, over, fonts};
             }""")
+            on_faces = pg.evaluate("""heads => {
+              const R = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; };
+              const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+              const out = [];
+              for (const e of document.querySelectorAll('.ic, .fx-item')) {
+                if (e.dataset.n === 'net' || e.dataset.n === 'sparkles') continue;
+                const r = R(e);
+                heads.forEach((h, i) => { if (hit(r, h)) out.push((e.dataset.n || e.className.split(' ')[0]) + ' x head' + i); });
+              }
+              return out;
+            }""", HEADS.get(lang, []))
+            info["on_faces"] = on_faces
             print(lang, info, os.path.getsize(f"{HERE}/out/academy-{lang}.jpg") // 1024, "KB")
         b.close()
 

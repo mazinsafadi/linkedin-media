@@ -1,0 +1,41 @@
+{
+ "source": "AI Academy program photos sent by Mazin on 2026-12-02",
+ "size": [
+  1200,
+  1600
+ ],
+ "faces_blurred": true,
+ "objects": [
+  {
+   "box": [
+    0.16,
+    0.39,
+    0.31,
+    0.45
+   ],
+   "en": "Light sensor · 228 lux",
+   "ar": "مستشعر ضوء · 228 لوكس",
+   "icon": "sun"
+  },
+  {
+   "box": [
+    0.16,
+    0.29,
+    1.0,
+    0.75
+   ],
+   "en": "Snap circuit",
+   "ar": "دارة كهربائية",
+   "icon": "zap"
+  }
+ ],
+ "faces": [],
+ "not_faces": [
+  [
+   0.0,
+   0.05,
+   0.4,
+   0.45
+  ]
+ ]
+}

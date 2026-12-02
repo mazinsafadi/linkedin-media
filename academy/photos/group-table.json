@@ -1,0 +1,23 @@
+{
+ "source": "AI Academy Facebook page (already published there)",
+ "size": [
+  1037,
+  869
+ ],
+ "faces_blurred": true,
+ "objects": [],
+ "faces": [
+  [
+   0.1746,
+   0.4641,
+   0.2068,
+   0.5025
+  ],
+  [
+   0.2773,
+   0.4595,
+   0.3045,
+   0.492
+  ]
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "source": "AI Academy program photos sent by Mazin on 2026-12-02",
+ "size": [
+  1200,
+  1600
+ ],
+ "faces_blurred": true,
+ "objects": [
+  {
+   "box": [
+    0.01,
+    0.39,
+    0.75,
+    0.89
+   ],
+   "en": "LEGO WeDo 2.0",
+   "ar": "ليغو WeDo 2.0",
+   "icon": "blocks"
+  },
+  {
+   "box": [
+    0.52,
+    0.33,
+    0.87,
+    0.45
+   ],
+   "en": "Build guide",
+   "ar": "دليل البناء",
+   "icon": "tablet"
+  }
+ ],
+ "faces": [
+  [
+   0.92,
+   0.58,
+   1.0,
+   0.71
+  ]
+ ],
+ "faces_manual": [
+  [
+   0.92,
+   0.58,
+   1.0,
+   0.71
+  ]
+ ]
+}

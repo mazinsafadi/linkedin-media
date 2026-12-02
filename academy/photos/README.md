@@ -1,15 +1,45 @@
-# AI Academy MENA group photos
+# AI Academy MENA photos
 
-Group photos the Academy has published on its Facebook page, kept here as the base for
-post images (see `tools/academy-post`). Only photos where the children's faces are
-already covered, blurred or turned away.
+Photos from the Academy's programs, kept here as the base for post images
+(see `tools/academy-post`).
 
-Use a photo that is not marked as used, then add the use to this table in the same commit.
+**Rule from Mazin: always blur faces.** Every photo in this folder has every face blurred
+(children and adults, background faces and faces in profile). School names and crests on
+posters, photo boards and hoodies are blurred too. This repository is public, so only
+blurred copies ever go in: run `tools/academy-post/blur_faces.py` on a new photo, look at
+its check image, fix any miss, and commit the output only. Never commit an original.
 
-| File | Size | Used in |
+Each photo has a `.json` note next to it:
+
+- `faces`: every blurred face, as fractions of the image `[x0, y0, x1, y1]`. The image
+  builder keeps every effect off these areas.
+- `objects`: kits, robots and tablets in the photo, with English and Arabic labels and an
+  icon, for the AI detection frames and holograms.
+- `redact`, `faces_manual`, `not_faces`: the review notes used when blurring.
+
+Use a photo that is not used yet, and add your use to this table in the same commit.
+
+| File | Shows | Used in |
 |---|---|---|
-| `workshop-robotics.jpg` | 1411×1602 | Batch of 2026-11-28: English page post, Arabic Facebook copy |
-| `class-what-is-ai.jpg` | 1411×1602 | Batch of 2026-11-28: Arabic page post, Arabic Facebook copy |
-| `class-certificates.jpg` | 1037×870 | not used yet |
-| `group-table.jpg` | 1037×869 | not used yet |
-| `teens-certificates.jpg` | 1037×870 | not used yet |
+| `lab-wide-electronics.jpg` | Whole class around the electronics table | 2026-12-02: `academy-labs-en.jpg`, `academy-labs-electronics-facebook-ar.jpg` |
+| `lab-wide-lego.jpg` | Students building LEGO WeDo robots at the tables | 2026-12-02: `academy-labs-ar.jpg` |
+| `group-circuit-board.jpg` | Group showing a light-sensor circuit | not used yet |
+| `girls-circuit-board.jpg` | Three girls holding a light-sensor circuit | not used yet |
+| `girls-wedo-robot-tablet.jpg` | Girls with a LEGO robot and the build guide on a tablet | not used yet |
+| `girls-sound-kit-show.jpg` | Three girls showing a sound-sensor kit | not used yet |
+| `girls-sound-kit-build.jpg` | Girls building a sound-sensor kit | not used yet |
+| `boys-electronics-table.jpg` | Boys working with electronics kits | not used yet |
+| `boys-rangefinder-robot.jpg` | Boys with an ultrasonic rangefinder robot | not used yet |
+| `girls-snap-circuit-table.jpg` | Girls building a snap circuit | not used yet |
+| `lego-wedo-table.jpg` | LEGO WeDo tray and build guide on the table | not used yet |
+| `lego-wedo-bins.jpg` | LEGO bins with students around | not used yet |
+| `lego-wedo-tablet.jpg` | LEGO WeDo tray and tablet, close up | not used yet |
+| `circuit-light-sensor.jpg` | Light-sensor circuit close up (228 lux) | not used yet |
+| `hands-sound-kit.jpg` | Hands wiring a sound-sensor kit | not used yet |
+| `girl-wedo-robot-1.jpg` | Student holding her LEGO robot | not used yet |
+| `girl-wedo-robot-2.jpg` | Student holding her LEGO robot | not used yet |
+| `workshop-robotics.jpg` | Robotics workshop (from the Facebook page) | 2026-11-28: `academy-innovators-en.jpg`, `academy-innovators-facebook-ar.jpg` |
+| `class-what-is-ai.jpg` | "What is AI?" class (from the Facebook page) | 2026-11-28: `academy-future-scientists-linkedin-ar.jpg`, `academy-future-scientists-facebook-ar.jpg` |
+| `class-certificates.jpg` | Class with certificates (from the Facebook page) | not used yet |
+| `group-table.jpg` | Group around a robotics table (from the Facebook page) | not used yet |
+| `teens-certificates.jpg` | Teens with certificates (from the Facebook page) | not used yet |

@@ -1,0 +1,33 @@
+{
+ "source": "AI Academy program photos sent by Mazin on 2026-12-02",
+ "size": [
+  1200,
+  1600
+ ],
+ "faces_blurred": true,
+ "objects": [
+  {
+   "box": [
+    0.25,
+    0.4,
+    0.63,
+    0.62
+   ],
+   "en": "Sound sensor",
+   "ar": "مستشعر صوت",
+   "icon": "audio-waveform"
+  },
+  {
+   "box": [
+    0.55,
+    0.28,
+    0.94,
+    0.5
+   ],
+   "en": "Build guide",
+   "ar": "دليل البناء",
+   "icon": "scan-line"
+  }
+ ],
+ "faces": []
+}
