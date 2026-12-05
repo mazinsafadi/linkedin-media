@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nabeeh · one shared CRM</title>
+<style>
+@font-face{font-family:"Sora";font-weight:100 800;src:url("node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2") format("woff2");}
+@font-face{font-family:"Readex Pro";font-weight:160 700;src:url("node_modules/@fontsource-variable/readex-pro/files/readex-pro-arabic-wght-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;}
+:root{--bg:#05070d;--ink:#f2f6ff;--cy:#37e6ff;--cy2:#7fe9ff;--mut:#a3b3cc;--dim:#7d8ca6;--line:rgba(120,180,255,.18)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+#stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Sora',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.cy{color:var(--cy)}
+.abs{position:absolute}
+#glow{position:absolute;width:1500px;height:1500px;border-radius:50%;background:radial-gradient(circle,rgba(27,108,255,.15) 0%,rgba(40,170,255,.05) 34%,rgba(5,7,13,0) 64%)}
+#grain{position:absolute;inset:0;opacity:.022;pointer-events:none}
+#hdr{position:absolute;left:80px;right:80px;top:80px;height:58px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.lock{display:flex;align-items:center;gap:16px}
+.lock img{height:58px;width:auto;display:block}
+.lock .bB{font-size:34px;font-weight:700;letter-spacing:-0.02em;color:var(--cy);line-height:1}
+.lock .sep{width:2px;height:34px;background:rgba(120,180,255,.35)}
+.lock .bA{font-family:'Readex Pro',sans-serif;font-size:40px;font-weight:600;line-height:1}
+.pill{padding:9px 24px;border:1.5px solid rgba(55,230,255,.5);border-radius:999px;font-size:21px;font-weight:500;color:var(--cy2);white-space:nowrap}
+#ftr{position:absolute;left:80px;right:80px;bottom:80px;z-index:5}
+#ftr .rule{height:1px;background:var(--line);margin-bottom:26px}
+#ftr .row{display:flex;align-items:center;justify-content:space-between;font-size:26px;font-weight:600;line-height:1.25}
+#ftr .url{color:var(--cy)}
+.scene{position:absolute;left:80px;right:80px;top:196px;bottom:180px;opacity:0}
+.kicker{font-size:26px;font-weight:500;color:var(--cy2);line-height:1.4}
+.h{margin:12px 0 0;font-size:64px;font-weight:600;line-height:1.2;letter-spacing:-0.02em}
+.sub{margin:18px 0 0;font-size:30px;font-weight:400;line-height:1.55;color:var(--mut)}
+.ic{display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 50% 35%,#13203d,#0a0f1c 72%);border:2px solid rgba(55,230,255,.75);color:var(--cy)}
+.ic svg{width:46%;height:46%;stroke-width:1.7}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-size:20px;font-weight:600;white-space:nowrap;background:rgba(55,230,255,.12);color:var(--cy);border:1.5px solid rgba(55,230,255,.45)}
+.tag svg{width:20px;height:20px;stroke-width:2.6}
+.nd{position:absolute;width:220px;margin-left:-110px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.nd .ic{width:132px;height:132px}
+.nd span{font-size:25px;font-weight:600;line-height:1.25}
+.nd.crm .ic{width:170px;height:170px;border-width:2.5px;box-shadow:0 0 80px rgba(55,230,255,.35)}
+svg.ln{position:absolute;left:0;top:0;width:920px;height:974px}
+
+/* s2 travelling card */
+#rq{position:absolute;width:350px;margin-left:-175px;border-radius:22px;background:linear-gradient(180deg,rgba(16,26,50,.97),rgba(9,14,27,.97));border:1.5px solid rgba(55,230,255,.5);box-shadow:0 20px 50px rgba(0,0,0,.5);padding:14px 16px;z-index:3}
+#rq .rw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;font-size:24px}
+#rq .rw span{color:var(--mut)}
+#rq .rw b{font-weight:600;color:var(--cy)}
+#rq .rw.req{background:rgba(55,230,255,.07);border:1px solid rgba(55,230,255,.25)}
+#pd{position:absolute;width:318px;margin-left:-159px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(163,179,204,.07);border:1.5px solid rgba(163,179,204,.35);z-index:3}
+#pd svg{width:22px;height:22px;color:var(--cy);flex:none}
+#pd i{display:block;height:13px;width:220px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(163,179,204,.5) 0 16px,rgba(163,179,204,.15) 16px 24px)}
+#rcv{position:absolute;left:810px;top:790px;transform:translateX(-50%)}
+#stay{position:absolute;left:460px;top:830px;transform:translateX(-50%)}
+
+/* s3 vault */
+#vault{position:absolute;left:0;right:0;top:330px;height:560px;border-radius:30px;background:linear-gradient(180deg,rgba(16,26,50,.94),rgba(9,14,27,.94));border:1.5px solid rgba(120,180,255,.2);box-shadow:0 30px 80px rgba(0,0,0,.45);padding:36px 40px}
+#vault .vh{display:flex;align-items:center;gap:20px}
+#vault .vh .ic{width:84px;height:84px;flex:none}
+#vault .vh .tt{flex:1;font-size:32px;font-weight:700;line-height:1.2}
+#vault .vh .tt small{display:block;margin-top:6px;font-size:22px;font-weight:400;color:var(--mut)}
+.mk{margin-top:20px;display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:18px;background:rgba(163,179,204,.05);border:1.5px solid rgba(163,179,204,.22);opacity:0}
+.mk .lk{width:30px;height:30px;color:var(--cy);flex:none}
+.mk .lk svg{width:30px;height:30px}
+.mk i{display:block;height:15px;border-radius:8px;background:repeating-linear-gradient(90deg,rgba(163,179,204,.45) 0 18px,rgba(163,179,204,.15) 18px 26px)}
+#agent{margin-top:26px;display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:18px;background:rgba(55,230,255,.07);border:1.5px solid rgba(55,230,255,.35);opacity:0}
+#agent .ic{width:64px;height:64px;flex:none;border-width:1.5px}
+#agent b{font-size:26px;font-weight:600}
+#agent small{display:block;margin-top:4px;font-size:20px;color:var(--mut)}
+
+/* s4 */
+#shield{position:absolute;left:360px;top:420px;width:200px;height:200px;box-shadow:0 0 90px rgba(55,230,255,.35)}
+#shield svg{width:46%;height:46%}
+#s4 .h,#s4 .sub{text-align:center}
+#s4txt{position:absolute;left:0;right:0;top:680px}
+
+#endc{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:4}
+#endc img{width:360px;height:auto}
+#endc .sl{margin-top:44px;font-size:50px;font-weight:600;letter-spacing:-0.02em}
+#endc .ul{margin-top:18px;font-size:36px;font-weight:600;color:var(--cy)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"><div id="glow"></div><svg id="rings" class="abs" width="1080" height="1350" style="left:0;top:0"></svg></div>
+  <canvas id="grain" width="1080" height="1350"></canvas>
+  <header id="hdr">
+    <div class="lock"><img src="assets/logo_mark.png" alt=""><span class="bB">Nabeeh</span><span class="sep"></span><span class="bA">نبيه</span></div>
+    <div class="pill">In production · Dec 2026</div>
+  </header>
+
+  <!-- 1 -->
+  <section class="scene" id="s1">
+    <div class="kicker" id="s1k">Nabeeh Medical · shared CRM</div>
+    <h1 class="h" id="s1a">Clinics and hospitals.</h1>
+    <h1 class="h cy" id="s1b" style="margin-top:0">One shared CRM.</h1>
+    <svg class="ln" viewBox="0 0 920 974"><g fill="none" stroke="rgba(55,230,255,.6)" stroke-width="3" stroke-dasharray="3 13" stroke-linecap="round"><path id="l1a" d="M176,600 L375,600"/><path id="l1b" d="M545,600 L744,600"/></g></svg>
+    <div class="nd" id="n1a" style="left:110px;top:534px"><div class="ic">{{icon:stethoscope}}</div><span>Clinics</span></div>
+    <div class="nd crm" id="n1b" style="left:460px;top:515px"><div class="ic">{{icon:database}}</div><span>Shared CRM</span></div>
+    <div class="nd" id="n1c" style="left:810px;top:534px"><div class="ic">{{icon:hospital}}</div><span>Hospitals</span></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="scene" id="s2">
+    <div class="kicker" id="s2k">What travels</div>
+    <h1 class="h" id="s2a">Only what the request<br><span class="cy">needs travels.</span></h1>
+    <svg class="ln" viewBox="0 0 920 974"><g fill="none" stroke="rgba(55,230,255,.45)" stroke-width="3" stroke-dasharray="3 13" stroke-linecap="round"><path id="l2" d="M176,640 L744,640"/></g></svg>
+    <div class="nd" id="n2a" style="left:110px;top:574px"><div class="ic">{{icon:stethoscope}}</div><span>Clinic</span></div>
+    <div class="nd crm" id="n2b" style="left:460px;top:555px"><div class="ic">{{icon:database}}</div><span>Shared CRM</span></div>
+    <div class="nd" id="n2c" style="left:810px;top:574px"><div class="ic">{{icon:hospital}}</div><span>Hospital</span></div>
+    <div id="rq"><div class="rw req"><span>Request</span><b>Lab result</b></div></div>
+    <div id="pd">{{icon:lock}}<i></i></div>
+    <div id="rcv"><span class="tag">{{icon:check}}Request received</span></div>
+    <div id="stay"><span class="tag" style="color:var(--mut);background:rgba(163,179,204,.08);border-color:rgba(163,179,204,.35)">{{icon:lock}}Personal data stays</span></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="scene" id="s3">
+    <div class="kicker" id="s3k">What stays</div>
+    <h1 class="h" id="s3a">Personal data stays<br><span class="cy">in the CRM.</span></h1>
+    <div id="vault">
+      <div class="vh"><div class="ic">{{icon:shield-check}}</div><div class="tt">Shared CRM<small>Clinics and hospitals</small></div><span class="tag">{{icon:lock}}Personal data</span></div>
+      <div class="mk" id="k1"><span class="lk" id="q1">{{icon:lock}}</span><i style="width:62%"></i></div>
+      <div class="mk" id="k2"><span class="lk" id="q2">{{icon:lock}}</span><i style="width:78%"></i></div>
+      <div class="mk" id="k3"><span class="lk" id="q3">{{icon:lock}}</span><i style="width:50%"></i></div>
+      <div id="agent"><div class="ic">{{icon:bot}}</div><div><b>Handled by the clinics' internal agents</b><small>Personal data is handled inside, in the CRM</small></div></div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="scene" id="s4">
+    <div class="ic" id="shield">{{icon:shield-check}}</div>
+    <div id="s4txt">
+      <h1 class="h" id="s4a">Minimum personal data.</h1>
+      <h1 class="h cy" id="s4b" style="margin-top:0">By design.</h1>
+      <p class="sub" id="s4s">Across one network of medical centers, clinics, hospitals and labs.</p>
+    </div>
+  </section>
+
+  <div id="endc"><img src="assets/logo_full.png" alt="Nabeeh"><div class="sl">More than answers. It acts.</div><div class="ul">nabeehagent.ai</div></div>
+  <footer id="ftr"><div class="rule"></div><div class="row"><span>More than answers. It acts.</span><span class="url">nabeehagent.ai</span></div></footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const eIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eBack = x => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const ramp = (t, t0, d) => clamp((t - t0) / d);
+const W = { s1: [0.0, 4.65], s2: [4.4, 10.65], s3: [10.45, 16.25], s4: [16.05, 18.95] };
+const DUR = 21.0;
+window.DUR = DUR;
+window.SEGMENTS = [["a1", 0, 4.5], ["a2", 4.5, 10.5], ["a3", 10.5, 16.1], ["a4", 16.1, 18.8], ["a5", 18.8, DUR]];
+function vis(t, w, fi = .5, fo = .45) { if (t < w[0] || t > w[1]) return 0; return Math.min(eOut((t - w[0]) / fi), eIO((w[1] - t) / fo)); }
+function rise(el, a, dy = 26) { el.style.opacity = a; el.style.transform = `translateY(${(1 - a) * dy}px)`; }
+function pop(el, a) { el.style.opacity = clamp(a * 1.6); el.style.transform = `scale(${0.6 + 0.4 * eBack(a)})`; }
+function popc(el, a) { el.style.opacity = clamp(a * 1.6); el.style.transform = `translateX(-50%) scale(${0.6 + 0.4 * eBack(a)})`; }
+let seek;
+function init() {
+  const g = $('#grain').getContext('2d'); const im = g.createImageData(1080, 1350);
+  let s = 31; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < im.data.length; i += 4) { const v = (r() * 255) | 0; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0);
+  const rings = $('#rings');
+  [150, 290, 430, 570, 710].forEach((rr, i) => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', 0); c.setAttribute('cy', 800); c.setAttribute('r', rr); c.setAttribute('fill', 'none');
+    c.setAttribute('stroke', `rgba(55,230,255,${0.12 - i * 0.017})`); c.setAttribute('stroke-width', 1.5); rings.appendChild(c); });
+  const S = { s1: $('#s1'), s2: $('#s2'), s3: $('#s3'), s4: $('#s4') };
+  seek = function (t) {
+    $('#glow').style.left = (860 - 750 - 60 * Math.sin(t * 0.18)) + 'px';
+    $('#glow').style.top = (660 - 750 + 40 * Math.cos(t * 0.15)) + 'px';
+    $('#rings').style.transform = `translateX(${1080 + 10 * Math.sin(t * .3)}px)`;
+    const ch = (1 - ramp(t, 18.8, 0.55)) * eOut(ramp(t, 0, .4));
+    $('#hdr').style.opacity = ch; $('#ftr').style.opacity = ch;
+    for (const k in S) S[k].style.opacity = vis(t, W[k]);
+    // s1
+    rise($('#s1k'), eOut(ramp(t, 0.2, .6)));
+    rise($('#s1a'), eOut(ramp(t, 0.4, .7)), 34);
+    rise($('#s1b'), eOut(ramp(t, 1.8, .7)), 34);
+    [['#n1a', 0.8], ['#n1b', 1.0], ['#n1c', 1.2]].forEach(([id, t0]) => pop($(id), ramp(t, t0, .55)));
+    ['#l1a', '#l1b'].forEach((id, i) => { const el = $(id); el.style.opacity = eOut(ramp(t, 1.4 + i * 0.15, .5)); el.setAttribute('stroke-dashoffset', (-t * 34 * (i ? 1 : -1)).toFixed(1)); });
+    $('#n1b .ic').style.boxShadow = `0 0 ${70 + 30 * Math.sin(t * 3)}px rgba(55,230,255,${0.3 + 0.12 * Math.sin(t * 3)})`;
+    // s2
+    rise($('#s2k'), eOut(ramp(t, 4.6, .6)));
+    rise($('#s2a'), eOut(ramp(t, 4.75, .7)), 30);
+    [['#n2a', 5.0], ['#n2b', 5.15], ['#n2c', 5.3]].forEach(([id, t0]) => pop($(id), ramp(t, t0, .5)));
+    $('#l2').style.opacity = eOut(ramp(t, 5.3, .5)); $('#l2').setAttribute('stroke-dashoffset', (-t * 34).toFixed(1));
+    // the card: clinic -> CRM (personal data drops in) -> hospital
+    const p1 = eIO(ramp(t, 6.0, 1.2)), p2 = eIO(ramp(t, 8.2, 1.2));
+    const cx = 110 + 350 * p1 + 350 * p2, cy = 420 + 0 * p1;
+    const rq = $('#rq'); rq.style.left = cx + 'px'; rq.style.top = (cy - 40) + 'px';
+    rq.style.opacity = clamp(ramp(t, 5.6, .4)) * (1 - ramp(t, 9.6, .4));
+    const pd = $('#pd'); const drop = eIO(ramp(t, 7.4, .7));
+    pd.style.left = (110 + 350 * p1) + 'px'; pd.style.top = (cy + 56 + 150 * drop) + 'px';
+    pd.style.opacity = clamp(ramp(t, 5.6, .4)) * (1 - ramp(t, 8.0, .35));
+    pd.style.transform = `scale(${1 - 0.35 * drop})`;
+    popc($('#rcv'), ramp(t, 9.5, .45));
+    popc($('#stay'), ramp(t, 8.0, .45));
+    $('#n2b .ic').style.boxShadow = `0 0 ${70 + 40 * Math.max(0, Math.sin((t - 7.6) * 4)) * (t > 7.6 && t < 8.6 ? 1 : 0.3)}px rgba(55,230,255,.4)`;
+    // s3
+    rise($('#s3k'), eOut(ramp(t, 10.65, .6)));
+    rise($('#s3a'), eOut(ramp(t, 10.8, .7)), 30);
+    rise($('#vault'), eOut(ramp(t, 11.3, .8)), 60);
+    [['#k1', '#q1', 11.9], ['#k2', '#q2', 12.3], ['#k3', '#q3', 12.7]].forEach(([k, q, t0]) => { const a = eOut(ramp(t, t0, .5)); const el = $(k); el.style.opacity = a; el.style.transform = `translateX(${(1 - a) * 60}px)`; pop($(q), ramp(t, t0 + 0.25, .4)); });
+    rise($('#agent'), eOut(ramp(t, 13.4, .6)), 20);
+    // s4
+    pop($('#shield'), ramp(t, 16.25, .6));
+    $('#shield').style.boxShadow = `0 0 ${70 + 30 * Math.sin(t * 3)}px rgba(55,230,255,${0.3 + 0.12 * Math.sin(t * 3)})`;
+    rise($('#s4a'), eOut(ramp(t, 16.5, .7)), 30);
+    rise($('#s4b'), eOut(ramp(t, 17.0, .7)), 30);
+    rise($('#s4s'), eOut(ramp(t, 17.4, .7)), 20);
+    // end
+    const e = ramp(t, 18.85, .9);
+    $('#endc').style.opacity = eOut(e);
+    $('#endc img').style.transform = `scale(${0.86 + 0.14 * eBack(e)})`;
+    $('#endc .sl').style.opacity = eOut(ramp(t, 19.4, .6)); $('#endc .sl').style.transform = `translateY(${(1 - eOut(ramp(t, 19.4, .6))) * 20}px)`;
+    $('#endc .ul').style.opacity = eOut(ramp(t, 19.7, .6));
+  };
+  window.seek = seek; seek(0); window.READY = true;
+}
+document.fonts.ready.then(() => { const imgs = [...document.images]; Promise.all(imgs.map(i => i.complete ? 1 : new Promise(r => { i.onload = r; i.onerror = r; }))).then(init); });
+</script>
+</body>
+</html>

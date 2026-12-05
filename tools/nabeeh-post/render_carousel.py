@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Render the Nabeeh carousel (carousel.html) to PNG pages and one PDF for a LinkedIn document post.
 
-usage: render_carousel.py OUT_PDF [--pages 1,2] [--scale 2]
-Writes out/page-NN.png (preview, 1080x1350) next to this script, and OUT_PDF built from
+usage: render_carousel.py OUT_PDF [--pages 1,2] [--scale 2] [--src PAGE.html] [--title "PDF title"]
+Writes out/page-NN.png (preview, 1080x1350) next to this script (out/<src name>-NN.png with --src), and OUT_PDF built from
 2x JPEG pages (2160x2700) so the text stays sharp when LinkedIn shows the document.
 Placeholders in carousel.html: {{icon:NAME}} (lucide-static), {{hdr:PILL}}, {{ftr:swipe|url}},
 {{rings:CX,CY}}, {{wave}}, {{netlines}}, {{netnodes}}, {{callwave}}, {{stars}}, {{flowlines}}, {{lanes}}.
@@ -169,12 +169,29 @@ def lanes():
     return "".join(html)
 
 
+ROUTE = ["Request", "Minimum data", "Result ready", "Nabeeh calls", "In view"]
+
+
+def route(cur):
+    """Five-stop progress route for step pages; stop `cur` (1-5) is lit."""
+    w = 920 - 28
+    xs = [14 + w * i / 4 for i in range(5)]
+    h = '<div class="route"><div class="ln"></div>' + f'<div class="done" style="width:{xs[cur - 1] - 14:.0f}px"></div>'
+    for i, x in enumerate(xs, 1):
+        cls = "on" if i == cur else "past" if i < cur else ""
+        h += f'<div class="rs {cls}" style="left:{x:.0f}px"></div>'
+        pos = " first" if i == 1 else " last" if i == 5 else ""
+        h += f'<div class="lb{" on" if i == cur else ""}{pos}" style="left:{x:.0f}px">{ROUTE[i - 1]}</div>'
+    return h + "</div>"
+
+
 def build(src):
     h = open(src, encoding="utf-8").read()
     h = re.sub(r"\{\{icon:([\w-]+)\}\}", lambda m: icon(m.group(1)), h)
     h = re.sub(r"\{\{hdr:([^}]*)\}\}", lambda m: hdr(m.group(1)), h)
     h = re.sub(r"\{\{ftr:(\w+)\}\}", lambda m: ftr(m.group(1)), h)
     h = re.sub(r"\{\{rings:(\d+),(\d+)\}\}", lambda m: rings(int(m.group(1)), int(m.group(2))), h)
+    h = re.sub(r"\{\{route:(\d)\}\}", lambda m: route(int(m.group(1))), h)
     for key, fn in (("wave", wave), ("netlines", netlines), ("netnodes", netnodes), ("callwave", callwave),
                     ("stars", stars), ("flowlines", flowlines), ("lanes", lanes)):
         h = h.replace("{{%s}}" % key, fn())
@@ -192,8 +209,11 @@ def main():
         pages = [int(p) for p in args[args.index("--pages") + 1].split(",")]
     if "--scale" in args:
         scale = int(args[args.index("--scale") + 1])
-    built = os.path.join(HERE, "carousel.built.html")
-    open(built, "w", encoding="utf-8").write(build(os.path.join(HERE, "carousel.html")))
+    src = os.path.abspath(args[args.index("--src") + 1]) if "--src" in args else os.path.join(HERE, "carousel.html")
+    title = args[args.index("--title") + 1] if "--title" in args else "Nabeeh in production · Dec 2026"
+    stem = "page" if "--src" not in args else os.path.splitext(os.path.basename(src))[0]
+    built = os.path.join(HERE, stem + ".built.html")
+    open(built, "w", encoding="utf-8").write(build(src))
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     jpgs = []
     with sync_playwright() as p:
@@ -211,7 +231,7 @@ def main():
                 continue
             png = el.screenshot(type="png")
             im = Image.open(io.BytesIO(png)).convert("RGB")
-            im.resize((1080, 1350), Image.LANCZOS).save(os.path.join(HERE, f"out/page-{n:02d}.png"))
+            im.resize((1080, 1350), Image.LANCZOS).save(os.path.join(HERE, f"out/{stem}-{n:02d}.png"))
             buf = io.BytesIO()
             im.save(buf, "JPEG", quality=92, subsampling=0, optimize=True)
             jpgs.append(buf.getvalue())
@@ -221,9 +241,9 @@ def main():
     if not pages:
         layout = img2pdf.get_layout_fun((img2pdf.px_to_pt(1080 * scale, 72 * scale), img2pdf.px_to_pt(1350 * scale, 72 * scale)))
         with open(out_pdf, "wb") as f:
-            f.write(img2pdf.convert(jpgs, layout_fun=layout, title="Nabeeh in production · Dec 2026", author="Nabeeh"))
+            f.write(img2pdf.convert(jpgs, layout_fun=layout, title=title, author="Nabeeh"))
         print(f"wrote {out_pdf}: {len(jpgs)} pages, {os.path.getsize(out_pdf) / 1e6:.2f} MB")
-    print("pages:", ", ".join(f"out/page-{n:02d}.png" for n in (pages or range(1, len(slides) + 1))))
+    print("pages:", ", ".join(f"out/{stem}-{n:02d}.png" for n in (pages or range(1, len(slides) + 1))))
 
 
 if __name__ == "__main__":
