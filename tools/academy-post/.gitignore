@@ -7,3 +7,4 @@ __pycache__/
 reel_*.html
 *.built.html
 !reel_template.html
+hero_ep*.html

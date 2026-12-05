@@ -78,3 +78,16 @@ python3 reel.py all
 or `holo_dx` keeps it off a person's head), the Arabic headline and three chips. The reel ends on the
 contact card. Filmed with `tools/nabeeh-post/film.py`. Check stills and frames from the finished MP4:
 no face visible, no effect on a head.
+
+## "From zero to hero" kids videos (من الصفر إلى البطل), the daily Facebook video
+
+```bash
+STILLS=4.6,8.2,11.8,16.4 python3 hero.py 1 --stills   # check frames first
+python3 hero.py 1        # out/hero-ep1.mp4: 1080x1920, 22 s, upbeat music from hero_audio.py
+python3 hero.py all
+```
+
+A game-style journey per episode: a "level 0" title card (the cover frame), three level-up cards with real program
+photos (focus and zoom per card, crop on hands and kits rather than faces), stars and an XP bar filling, a hero moment
+with confetti, and the contact card. Episodes live in `EPISODES` in hero.py; add new ones for each week
+(a new skill per episode, Arabic only). Every face in the photos is already blurred.

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>من الصفر إلى البطل</title>
+<style>
+@font-face{font-family:"Readex";font-weight:160 700;src:url("../nabeeh-post/node_modules/@fontsource-variable/readex-pro/files/readex-pro-arabic-wght-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;}
+@font-face{font-family:"Readex";font-weight:160 700;src:url("../nabeeh-post/node_modules/@fontsource-variable/readex-pro/files/readex-pro-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:"Grotesk";font-weight:700;src:url("node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2") format("woff2")}
+:root{--navy:#0B1530;--teal:#2EE6C5;--amber:#FFB547;--pink:#FF6FAE;--sky:#6EC8FF;--ink:#FFFFFF}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;color:var(--ink);font-family:"Readex","Grotesk",sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(circle at 50% 38%,#3a2390 0%,#22175e 38%,#0B1530 78%)}
+.lat{font-family:"Grotesk",sans-serif;direction:ltr;unicode-bidi:isolate}
+#deco{position:absolute;left:0;top:0}
+/* HUD */
+#hud{position:absolute;left:56px;right:56px;top:70px;z-index:8}
+.row1{display:flex;align-items:center;justify-content:space-between}
+.series{display:flex;align-items:center;gap:14px;padding:14px 28px;border-radius:999px;background:rgba(255,181,71,.16);border:3px solid var(--amber);font-size:36px;font-weight:700;color:var(--amber)}
+.series svg{width:40px;height:40px}
+.brand{display:flex;align-items:center;gap:14px;direction:ltr}
+.brand .logo{width:80px;height:80px;border-radius:22px;background:#000C7C;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(46,230,197,.5)}
+.brand .logo img{width:92%}
+.brand span{font-family:"Grotesk";font-weight:700;font-size:28px;line-height:1.1}
+.row2{margin-top:28px;display:flex;align-items:center;gap:22px}
+.lvl{display:flex;align-items:baseline;gap:12px;padding:10px 26px;border-radius:24px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25)}
+.lvl small{font-size:30px;font-weight:500;color:#d9e2ff}
+.lvl b{font-family:"Grotesk";font-size:54px;line-height:1;color:var(--teal);min-width:40px;text-align:center}
+.lvl b.ar{font-family:"Readex";font-size:42px;color:var(--amber)}
+.xp{flex:1;display:flex;gap:10px;direction:rtl}
+.xp i{flex:1;height:30px;border-radius:15px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.22);overflow:hidden;position:relative}
+.xp i u{position:absolute;right:0;top:0;bottom:0;width:0;background:linear-gradient(270deg,var(--teal),#8df7e4)}
+.stars{display:flex;gap:6px}
+.stars span{width:54px;height:54px;color:rgba(255,255,255,.22)}
+.stars span svg{width:54px;height:54px}
+.stars span.on{color:var(--amber);filter:drop-shadow(0 0 12px rgba(255,181,71,.8))}
+/* title */
+#title{position:absolute;left:0;right:0;top:520px;text-align:center;z-index:5}
+#title .t1{font-size:170px;font-weight:700;line-height:1.15;text-shadow:0 10px 40px rgba(0,0,0,.4)}
+#title .t2{font-size:170px;font-weight:700;line-height:1.15;color:var(--amber);text-shadow:0 0 50px rgba(255,181,71,.55)}
+#title .ep{display:inline-flex;align-items:center;gap:14px;margin-top:50px;padding:18px 38px;border-radius:999px;background:var(--teal);color:var(--navy);font-size:46px;font-weight:700}
+#title .ep svg{width:48px;height:48px}
+#zero{position:absolute;left:50%;top:1330px;width:300px;height:300px;margin-left:-150px;border-radius:50%;border:10px dashed rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-family:"Grotesk";font-size:180px;font-weight:700;color:rgba(255,255,255,.85);z-index:4}
+/* level burst */
+#burst{position:absolute;left:0;right:0;top:300px;height:260px;display:flex;align-items:center;justify-content:center;z-index:9;pointer-events:none}
+#burst .txt{position:relative;font-size:96px;font-weight:700;color:var(--amber);-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.25)}
+#rays{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px}
+/* cards */
+.card{position:absolute;left:90px;top:620px;width:900px;height:760px;border-radius:44px;border:12px solid #fff;overflow:hidden;background:#111;box-shadow:0 40px 90px rgba(0,0,0,.5);opacity:0;z-index:6}
+.card .ph{position:absolute;left:0;top:0;transform-origin:0 0}
+.card .ph img{display:block;width:100%;height:100%}
+.sticker{position:absolute;left:80px;right:80px;top:1440px;display:flex;justify-content:center;z-index:7;opacity:0}
+.sticker > div{display:inline-flex;align-items:center;gap:20px;padding:22px 40px;border-radius:32px;background:#fff;color:var(--navy);font-size:52px;font-weight:700;box-shadow:0 14px 0 rgba(0,0,0,.18)}
+.sticker .n{display:flex;align-items:center;justify-content:center;width:78px;height:78px;border-radius:50%;background:var(--teal);color:var(--navy)}
+.sticker .n svg{width:46px;height:46px}
+.badge{position:absolute;width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:8px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:7;opacity:0}
+.badge svg{width:76px;height:76px;color:#fff}
+.plus{position:absolute;font-family:"Grotesk";font-weight:700;font-size:64px;color:var(--amber);z-index:9;opacity:0;-webkit-text-stroke:2px #fff;paint-order:stroke fill;direction:ltr}
+/* hero */
+#hero{position:absolute;inset:0;z-index:6;opacity:0}
+#hero .ring{position:absolute;left:190px;top:560px;width:700px;height:700px;border-radius:50%;border:14px solid var(--amber);box-shadow:0 0 0 12px rgba(255,255,255,.9),0 0 90px rgba(255,181,71,.8);overflow:hidden;background:#111}
+#hero .ring .ph{position:absolute;left:0;top:0;transform-origin:0 0}
+#hero .ring .ph img{display:block;width:100%;height:100%}
+#hero .shield{position:absolute;left:50%;top:1150px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:22px 56px;border-radius:30px;background:linear-gradient(180deg,#FFD27A,#FFB547);color:#4a2500;font-size:96px;font-weight:700;border:8px solid #fff;box-shadow:0 18px 0 rgba(0,0,0,.2)}
+#hero .shield svg{width:90px;height:90px}
+#hero .line{position:absolute;left:60px;right:60px;top:1420px;text-align:center;font-size:66px;font-weight:700}
+#hero .sub{position:absolute;left:60px;right:60px;top:1530px;text-align:center;font-size:44px;font-weight:500;color:#d9e2ff}
+#heroRays{position:absolute;left:50%;top:910px;width:1500px;height:1500px;margin:-750px 0 0 -750px}
+#confetti{position:absolute;left:0;top:0;z-index:7}
+/* CTA */
+#cta{position:absolute;inset:0;z-index:10;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 42%,#3a2390 0%,#22175e 40%,#0B1530 80%)}
+#cta .logo{width:230px;height:230px;border-radius:60px;background:#000C7C;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(46,230,197,.6),0 0 80px rgba(46,230,197,.35)}
+#cta .logo img{width:92%}
+#cta .k{margin-top:46px;font-size:62px;font-weight:700;line-height:1.35;padding:0 60px}
+#cta .k b{color:var(--amber)}
+#cta .ph{margin-top:46px;padding:24px 50px;border-radius:28px;background:var(--teal);color:var(--navy);font-size:56px;font-weight:700;white-space:nowrap}
+#cta .tel{margin-top:30px;font-family:"Grotesk";font-size:92px;font-weight:700;color:#fff;direction:ltr;white-space:nowrap}
+#cta .site{margin-top:30px;font-size:54px;color:var(--teal);font-weight:700}
+#cta .nm{margin-top:20px;font-size:34px;color:#d9e2ff}
+</style>
+</head>
+<body>
+<div id="stage" dir="rtl">
+  <svg id="deco" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <div id="hud">
+    <div class="row1">
+      <div class="series">{{icon:rocket}}<span>من الصفر إلى البطل</span></div>
+      <div class="brand"><div class="logo"><img src="logo.png" alt=""></div><span>AI Academy<br>MENA</span></div>
+    </div>
+    <div class="row2">
+      <div class="lvl"><small>المستوى</small><b id="lv" class="lat">0</b></div>
+      <div class="xp"><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i></div>
+      <div class="stars"><span>{{icon:star}}</span><span>{{icon:star}}</span><span>{{icon:star}}</span></div>
+    </div>
+  </div>
+
+  <div id="title"><div class="t1">من الصفر</div><div class="t2">إلى البطل!</div><div class="ep">{{icon:{{EPICON}}}}<span>{{EPTAG}}</span></div></div>
+  <div id="zero" class="lat">0</div>
+
+  <div id="burst"><svg id="rays" viewBox="-450 -450 900 900"></svg><div class="txt">مستوى جديد!</div></div>
+
+  {{CARDS}}
+
+  <div id="hero">
+    <svg id="heroRays" viewBox="-750 -750 1500 1500"></svg>
+    <div class="ring"><div class="ph"><img src="../../academy/photos/{{HEROPHOTO}}.jpg" alt=""></div></div>
+    <div class="shield">{{icon:trophy}}<span>بطل!</span></div>
+    <div class="line">{{HEROLINE}}</div>
+    <div class="sub">{{HEROSUB}}</div>
+  </div>
+  <svg id="confetti" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <div class="plus" id="plus">+1 ★</div>
+
+  <div id="cta"><div class="logo"><img src="logo.png" alt=""></div>
+    <div class="k">رحلة البطل تبدأ<br><b>بورشة واحدة</b></div>
+    <div class="ph">احجزوا ورشة تعريفية لمدرستكم</div>
+    <div class="tel">054-878-8550</div>
+    <div class="site lat">aiaj.xyz</div>
+    <div class="nm">أكاديمية الذكاء الاصطناعي · <span class="lat">AI Academy MENA</span></div></div>
+</div>
+<script>
+const D = {{DATA}};
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const eIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eBack = x => { x = clamp(x); const c1 = 2.2, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const ramp = (t, t0, d) => clamp((t - t0) / d);
+const DUR = 22.0;
+window.DUR = DUR;
+window.SEGMENTS = [["a1", 0, 6.6], ["a2", 6.6, 13.8], ["a3", 13.8, DUR]];
+const LV = [3.0, 6.6, 10.2];       // level starts
+const HERO = 13.8, CTA = 18.4;
+const COLORS = ['#2EE6C5', '#FFB547', '#FF6FAE', '#6EC8FF'];
+
+let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const shapes = [];
+for (let i = 0; i < 26; i++) shapes.push({x: rnd() * 1080, y: 300 + rnd() * 1600, s: 14 + rnd() * 30, c: COLORS[i % 4], k: i % 3, sp: 0.4 + rnd() * 0.9, ph: rnd() * 6.28, r: rnd() * 360});
+const conf = [];
+for (let i = 0; i < 90; i++) { const a = rnd() * 6.28, v = 500 + rnd() * 900; conf.push({vx: Math.cos(a) * v, vy: Math.sin(a) * v - 700, c: COLORS[i % 4], w: 14 + rnd() * 18, h: 8 + rnd() * 10, rs: (rnd() - .5) * 900}); }
+
+function placePhoto(ph, img, w, h, focus, zoom) {
+  const iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(w / iw, h / ih) * zoom;
+  const W = iw * s, H = ih * s;
+  let ox = w / 2 - focus[0] * W, oy = h / 2 - focus[1] * H;
+  ox = Math.min(0, Math.max(w - W, ox)); oy = Math.min(0, Math.max(h - H, oy));
+  ph.style.width = W + 'px'; ph.style.height = H + 'px'; ph.style.transform = `translate(${ox}px,${oy}px)`;
+}
+function rays(svg, n, col, rot, a) {
+  let s = '';
+  for (let i = 0; i < n; i++) { const a0 = (i / n) * 360 + rot, a1 = a0 + 180 / n;
+    const p = (ang, r) => [Math.cos(ang * Math.PI / 180) * r, Math.sin(ang * Math.PI / 180) * r];
+    const [x0, y0] = p(a0, 900), [x1, y1] = p(a1, 900);
+    s += `<path d="M0,0 L${x0.toFixed(0)},${y0.toFixed(0)} L${x1.toFixed(0)},${y1.toFixed(0)} Z" fill="${col}" opacity="${a}"/>`; }
+  svg.innerHTML = s;
+}
+
+function init() {
+  const cards = $$('.card'), stickers = $$('.sticker'), badges = $$('.badge');
+  window.seek = function (t) {
+    // background confetti shapes, gently floating
+    let d = '';
+    for (const p of shapes) { const y = ((p.y - t * 40 * p.sp) % 1700 + 1700) % 1700 + 220, x = p.x + 18 * Math.sin(t * p.sp + p.ph), r = p.r + t * 40 * p.sp;
+      const op = 0.35;
+      if (p.k === 0) d += `<circle cx="${x}" cy="${y}" r="${p.s / 2}" fill="${p.c}" opacity="${op}"/>`;
+      else if (p.k === 1) d += `<rect x="${x - p.s / 2}" y="${y - p.s / 2}" width="${p.s}" height="${p.s}" rx="${p.s / 4}" fill="none" stroke="${p.c}" stroke-width="5" opacity="${op}" transform="rotate(${r} ${x} ${y})"/>`;
+      else d += `<path d="M${x - p.s / 2},${y} L${x + p.s / 2},${y} M${x},${y - p.s / 2} L${x},${y + p.s / 2}" stroke="${p.c}" stroke-width="6" stroke-linecap="round" opacity="${op}" transform="rotate(${r} ${x} ${y})"/>`; }
+    $('#deco').innerHTML = d;
+
+    // HUD: level number, XP, stars
+    let lv = 0; LV.forEach((t0, i) => { if (t >= t0 + 0.4) lv = i + 1; });
+    const lvEl = $('#lv');
+    if (t >= HERO + 0.4) { lvEl.textContent = 'بطل'; lvEl.className = 'ar'; } else { lvEl.textContent = String(lv); lvEl.className = 'lat'; }
+    const pop = Math.max(...LV.map(t0 => 1 - ramp(t, t0 + 0.4, .4) * (t >= t0 + 0.4 ? 1 : 0)), 0);
+    $$('.xp u').forEach((u, i) => { const t0 = i < 3 ? LV[i] + 2.8 : HERO + 0.8; u.style.width = (100 * eOut(ramp(t, t0, .5))) + '%'; });
+    $$('.stars span').forEach((s, i) => { const t0 = LV[i] + 2.8; const on = t >= t0; s.className = on ? 'on' : ''; s.style.transform = `scale(${on ? 1 + 0.5 * (1 - ramp(t, t0, .35)) : 1})`; });
+
+    // title (on screen from the first frame: it is the cover)
+    const ta = 1 - eIO(ramp(t, 2.6, .5));
+    $('#title').style.opacity = ta; $('#title').style.transform = `scale(${1 + 0.06 * Math.sin(t * 3) * (t < 2.6 ? 1 : 0) - 0.2 * ramp(t, 2.6, .5)})`;
+    $('#zero').style.opacity = ta; $('#zero').style.transform = `rotate(${t * 30}deg) scale(${1 - 0.3 * ramp(t, 2.6, .5)})`;
+
+    // level burst
+    let ba = 0, bs = 0;
+    LV.forEach(t0 => { const u = ramp(t, t0, .9); if (u > 0 && u < 1) { ba = Math.max(ba, Math.sin(Math.PI * u)); bs = eBack(ramp(t, t0, .35)); } });
+    const hb = ramp(t, HERO, 1.0); if (hb > 0 && hb < 1) { ba = Math.sin(Math.PI * hb); bs = eBack(ramp(t, HERO, .35)); }
+    $('#burst').style.opacity = ba; $('#burst .txt').style.transform = `scale(${0.5 + 0.5 * bs})`;
+    $('#burst .txt').textContent = t >= HERO - 0.05 && t < HERO + 1.1 ? 'المستوى الأخير!' : 'مستوى جديد!';
+    if (ba > 0) rays($('#rays'), 16, '#FFB547', t * 60, 0.22 * ba);
+
+    // level cards
+    cards.forEach((c, i) => {
+      const t0 = LV[i] + 0.2, t1 = (i < 2 ? LV[i + 1] : HERO) - 0.15;
+      const inn = eBack(ramp(t, t0, .55)), out = eIO(ramp(t, t1 - 0.35, .35));
+      const dir = i % 2 ? -1 : 1;
+      c.style.opacity = t < t0 || t > t1 ? 0 : 1;
+      c.style.transform = `translateX(${(1 - inn) * 900 * dir}px) translateY(${-out * 200}px) rotate(${D.levels[i].tilt + (1 - inn) * 12 * dir}deg) scale(${1 - 0.35 * out})`;
+      const L = D.levels[i]; const z = L.zoom * (1 + 0.08 * ramp(t, t0, 3.4));
+      placePhoto(c.querySelector('.ph'), c.querySelector('img'), 876, 736, L.focus, z);
+      const st = stickers[i]; const sa = eBack(ramp(t, t0 + 0.45, .45)) * (1 - out);
+      st.style.opacity = t < t0 + 0.45 || t > t1 ? 0 : clamp(sa * 1.4); st.style.transform = `scale(${0.6 + 0.4 * sa})`;
+      const b = badges[i]; const ba2 = eBack(ramp(t, t0 + 0.9, .4)) * (1 - out);
+      b.style.opacity = t < t0 + 0.9 || t > t1 ? 0 : clamp(ba2 * 1.4); b.style.transform = `scale(${0.4 + 0.6 * ba2}) rotate(${10 * Math.sin(t * 3 + i)}deg)`;
+    });
+    // +1 star
+    let pa = 0, py = 0;
+    LV.forEach(t0 => { const u = ramp(t, t0 + 2.8, .9); if (u > 0 && u < 1) { pa = Math.sin(Math.PI * u); py = u; } });
+    $('#plus').style.opacity = pa; $('#plus').style.left = '470px'; $('#plus').style.top = (330 - py * 90) + 'px';
+
+    // hero
+    const hv = t >= HERO && t < CTA + 0.6 ? 1 : 0;
+    const he = eBack(ramp(t, HERO + 0.2, .6));
+    $('#hero').style.opacity = hv * clamp(ramp(t, HERO + 0.15, .2));
+    $('#hero .ring').style.transform = `scale(${0.3 + 0.7 * he})`;
+    placePhoto($('#hero .ph'), $('#hero img'), 672, 672, D.hero.focus, D.hero.zoom * (1 + 0.06 * ramp(t, HERO, 4.5)));
+    const sh = eBack(ramp(t, HERO + 0.8, .45)); $('#hero .shield').style.transform = `translateX(-50%) scale(${0.3 + 0.7 * sh}) rotate(${-4 * (1 - sh)}deg)`; $('#hero .shield').style.opacity = clamp(ramp(t, HERO + 0.8, .2));
+    const hl = eOut(ramp(t, HERO + 1.2, .5)); $('#hero .line').style.opacity = hl; $('#hero .line').style.transform = `translateY(${(1 - hl) * 30}px)`;
+    const hs = eOut(ramp(t, HERO + 1.6, .5)); $('#hero .sub').style.opacity = hs; $('#hero .sub').style.transform = `translateY(${(1 - hs) * 30}px)`;
+    if (hv) rays($('#heroRays'), 20, '#FFD27A', t * 25, 0.16 * clamp(ramp(t, HERO + 0.2, .5))); else $('#heroRays').innerHTML = '';
+    // confetti burst at the hero moment
+    let cf = '';
+    const ct = t - (HERO + 0.8);
+    if (ct > 0 && ct < 3.6) for (const p of conf) { const x = 540 + p.vx * ct * 0.55, y = 900 + p.vy * ct * 0.55 + 0.5 * 1500 * ct * ct * 0.55, r = p.rs * ct;
+      if (y < 1980) cf += `<rect x="${x - p.w / 2}" y="${y - p.h / 2}" width="${p.w}" height="${p.h}" rx="3" fill="${p.c}" transform="rotate(${r} ${x} ${y})" opacity="${1 - clamp((ct - 2.6) / 1)}"/>`; }
+    $('#confetti').innerHTML = cf;
+
+    // call to action
+    const ce = eOut(ramp(t, CTA, .6)); $('#cta').style.opacity = ce;
+    $('#cta .logo').style.transform = `scale(${0.7 + 0.3 * eBack(ramp(t, CTA + 0.1, .6))})`;
+    [['.k', CTA + 0.5], ['.ph', CTA + 0.9], ['.tel', CTA + 1.1], ['.site', CTA + 1.3], ['.nm', CTA + 1.5]].forEach(([s, t0]) => { const v = eOut(ramp(t, t0, .5)); const e = $('#cta ' + s); e.style.opacity = v; e.style.transform = `translateY(${(1 - v) * 30}px)`; });
+    // HUD fades under the CTA
+    $('#hud').style.opacity = 1 - ce;
+  };
+  seek(0);
+  window.READY = true;
+}
+document.fonts.ready.then(() => {
+  const imgs = [...document.images];
+  Promise.all(imgs.map(i => i.complete ? 1 : new Promise(r => { i.onload = r; i.onerror = r; }))).then(init);
+});
+</script>
+</body>
+</html>
