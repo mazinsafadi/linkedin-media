@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""«من الصفر إلى البطل» — "my first ..." episodes: first robot, first smart farm, first smart house, first smart school...
+One 22-second 1080x1920 Arabic video a day for the AI Academy Facebook page.
+
+usage: first.py EP [--stills]   # EP = episode number or "all"; writes out/first-epN.mp4 (music: hero_audio.py)
+Cards per episode: a real program photo (faces already blurred), an animated illustration of the project being built
+(scenes.js, stage "build"), a block-code card, then the finished project running (stage "hero") or a hero photo.
+"""
+import json, os, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FILM = os.path.join(HERE, "../nabeeh-post/film.py")
+COLORS = ["#2EE6C5", "#FFB547", "#FF6FAE"]
+BADGES = ["puzzle", "zap", "rocket"]
+BLK = {"event": "#E6A700", "control": "#FF9F1C", "sense": "#3FA3CC", "act": "#4C97FF", "op": "#47B347"}
+
+
+def code(*lines, hot=(2,)):
+    return dict(type="code", lines=[dict(t=t, c=BLK[c], i=i) for (t, c, i) in lines], hot=list(hot))
+
+
+EPISODES = {
+    1: dict(icon="bot", t1="روبوتي", t2="الأول!",
+            levels=[dict(type="photo", photo="lego-wedo-bins", focus=[0.64, 0.62], zoom=1.3, tilt=-3, icon="blocks", text="نتعرّف على القطع"),
+                    dict(type="photo", photo="lego-wedo-tablet", focus=[0.6, 0.42], zoom=1.6, tilt=2, icon="tablet", text="نتبع دليل البناء"),
+                    dict(type="photo", photo="girls-wedo-robot-tablet", focus=[0.37, 0.66], zoom=2.4, tilt=-2, icon="code-xml", text="نبرمج الروبوت")],
+            hero=dict(type="photo", photo="girl-wedo-robot-1", focus=[0.6, 0.47], zoom=1.9), line="روبوتي الأول!", sub="من قطع متفرّقة إلى روبوت كامل"),
+    2: dict(icon="sprout", t1="مزرعتي الذكية", t2="الأولى!",
+            levels=[dict(type="photo", photo="circuit-light-sensor", focus=[0.4, 0.45], zoom=1.2, tilt=-3, icon="cpu", text="نتعرّف على المستشعرات"),
+                    dict(type="scene", scene="farm", tilt=2, icon="sprout", text="نزرع ونضيف مستشعر الرطوبة"),
+                    dict(code(("عند الضغط على ▶", "event", 0), ("كرّر دائماً", "control", 0), ("إذا رطوبة التربة أقل من 30", "sense", 1),
+                              ("شغّل مضخة الماء", "act", 2), ("وإلا", "control", 1), ("أطفئ المضخة", "act", 2), hot=(2, 3)),
+                         tilt=-2, icon="code-xml", text="نبرمج الري التلقائي")],
+            hero=dict(type="scene", scene="farm"), line="مزرعتي الذكية الأولى!", sub="تسقي نفسها حين تجفّ التربة"),
+    3: dict(icon="house", t1="بيتي الذكي", t2="الأول!",
+            levels=[dict(type="photo", photo="girls-circuit-board", focus=[0.58, 0.71], zoom=1.7, tilt=-3, icon="sun", text="نجرّب مستشعر الضوء"),
+                    dict(type="scene", scene="house", tilt=2, icon="house", text="نضع المستشعر على السطح"),
+                    dict(code(("عند الضغط على ▶", "event", 0), ("كرّر دائماً", "control", 0), ("إذا الضوء أقل من 20", "sense", 1),
+                              ("أضئ المصابيح", "act", 2), ("وإلا", "control", 1), ("أطفئ المصابيح", "act", 2), hot=(2, 3)),
+                         tilt=-2, icon="code-xml", text="نبرمج الإضاءة الذكية")],
+            hero=dict(type="scene", scene="house"), line="بيتي الذكي الأول!", sub="يضيء وحده حين يحلّ الظلام"),
+    4: dict(icon="school", t1="مدرستي الذكية", t2="الأولى!",
+            levels=[dict(type="photo", photo="lab-wide-electronics", focus=[0.58, 0.53], zoom=1.5, tilt=-3, icon="users", text="نخطّط مع الفريق"),
+                    dict(type="scene", scene="school", tilt=2, icon="thermometer", text="نركّب مستشعر الحرارة"),
+                    dict(code(("عند الضغط على ▶", "event", 0), ("كرّر دائماً", "control", 0), ("إذا الحرارة أعلى من 28", "sense", 1),
+                              ("شغّل المروحة", "act", 2), ("إذا الساعة 8:00", "sense", 1), ("اقرع الجرس", "act", 2), hot=(2, 3)),
+                         tilt=-2, icon="code-xml", text="نبرمج المروحة والجرس")],
+            hero=dict(type="scene", scene="school"), line="مدرستي الذكية الأولى!", sub="مروحة وجرس يعملان وحدهما"),
+    5: dict(icon="traffic-cone", t1="مدينتي الذكية", t2="الأولى!",
+            levels=[dict(type="photo", photo="girls-snap-circuit-table", focus=[0.55, 0.55], zoom=1.7, tilt=-3, icon="cable", text="نصل الدارة"),
+                    dict(type="scene", scene="city", tilt=2, icon="traffic-cone", text="نبني إشارة المرور"),
+                    dict(code(("عند الضغط على ▶", "event", 0), ("كرّر دائماً", "control", 0), ("أخضر لمدة 10 ثوانٍ", "act", 1),
+                              ("أصفر لمدة 3 ثوانٍ", "act", 1), ("أحمر لمدة 10 ثوانٍ", "act", 1), hot=(2, 3, 4)),
+                         tilt=-2, icon="code-xml", text="نبرمج الألوان والتوقيت")],
+            hero=dict(type="scene", scene="city"), line="مدينتي الذكية الأولى!", sub="إشارة مرور تعمل وحدها"),
+    6: dict(icon="cloud-sun", t1="محطة الطقس", t2="الأولى!",
+            levels=[dict(type="photo", photo="group-circuit-board", focus=[0.46, 0.55], zoom=1.6, tilt=-3, icon="gauge", text="نقيس بالمستشعرات"),
+                    dict(type="scene", scene="weather", tilt=2, icon="cloud-sun", text="نركّب محطة الطقس"),
+                    dict(code(("عند الضغط على ▶", "event", 0), ("كرّر كل دقيقة", "control", 0), ("اقرأ الحرارة", "sense", 1),
+                              ("اقرأ سرعة الرياح", "sense", 1), ("اعرض القراءات على الشاشة", "act", 1), hot=(2, 3, 4)),
+                         tilt=-2, icon="code-xml", text="نبرمج القراءات")],
+            hero=dict(type="scene", scene="weather"), line="محطة الطقس الأولى!", sub="تقيس الحرارة والرياح وتعرضها"),
+    7: dict(icon="car", t1="سيارتي الذكية", t2="الأولى!",
+            levels=[dict(type="photo", photo="boys-rangefinder-robot", focus=[0.52, 0.67], zoom=2.2, tilt=-3, icon="radar", text="نتعرّف على مستشعر المسافة"),
+                    dict(type="scene", scene="car", tilt=2, icon="car", text="نركّب المستشعر في المقدّمة"),
+                    dict(code(("عند الضغط على ▶", "event", 0), ("كرّر دائماً", "control", 0), ("إذا المسافة أقل من 20 سم", "sense", 1),
+                              ("توقّف", "act", 2), ("وإلا", "control", 1), ("تقدّم إلى الأمام", "act", 2), hot=(2, 3)),
+                         tilt=-2, icon="code-xml", text="نبرمج: توقّف قبل العائق")],
+            hero=dict(type="scene", scene="car"), line="سيارتي الذكية الأولى!", sub="تتوقّف وحدها قبل العائق"),
+}
+
+
+def page(n):
+    e = EPISODES[n]
+    cards = []
+    for i, L in enumerate(e["levels"]):
+        if L["type"] == "photo":
+            inner, cls = f'<div class="ph"><img src="../../academy/photos/{L["photo"]}.jpg" alt=""></div>', "card"
+        elif L["type"] == "scene":
+            inner, cls = '<svg class="scene" viewBox="0 0 876 736"></svg>', "card"
+        else:
+            blocks = "".join(f'<div class="blk{" hat" if k == 0 else ""}" style="background:{b["c"]};margin-right:{b["i"] * 58}px">{b["t"]}</div>'
+                             for k, b in enumerate(L["lines"]))
+            inner = f'<div class="bar"><span class="nm">برنامجنا</span><span class="run">{{{{icon:play}}}}تشغيل</span></div><div class="blocks">{blocks}</div>'
+            cls = "card code"
+        cards.append(f'<div class="{cls}">{inner}</div>'
+                     f'<div class="sticker"><div><span class="n">{{{{icon:{L["icon"]}}}}}</span><span>{L["text"]}</span></div></div>'
+                     f'<div class="badge" style="left:{40 if i % 2 == 0 else 890}px;top:560px;background:{COLORS[i]}">{{{{icon:{BADGES[i]}}}}}</div>')
+    H = e["hero"]
+    if H["type"] == "photo":
+        herobox = f'<div class="ring"><div class="ph"><img src="../../academy/photos/{H["photo"]}.jpg" alt=""></div></div>'
+        herovars = ""
+    else:
+        herobox = '<div class="bigcard"><svg viewBox="0 0 876 736"></svg></div>'
+        herovars = "--shy:1230px;--liy:1440px;--suy:1545px"
+    levels = []
+    for L in e["levels"]:
+        d = dict(type=L["type"], tilt=L["tilt"])
+        if L["type"] == "photo": d.update(focus=L["focus"], zoom=L["zoom"])
+        if L["type"] == "scene": d.update(scene=L["scene"])
+        if L["type"] == "code": d.update(lines=L["lines"], hot=L["hot"])
+        levels.append(d)
+    data = dict(levels=levels, hero={k: v for k, v in H.items() if k != "photo"})
+    h = open(os.path.join(HERE, "first_template.html"), encoding="utf-8").read()
+    for k, v in (("{{EPICON}}", e["icon"]), ("{{EPTAG}}", f"من الصفر إلى البطل · الحلقة {n}"), ("{{T1}}", e["t1"]), ("{{T2}}", e["t2"]),
+                 ("{{CARDS}}", "".join(cards)), ("{{HEROBOX}}", herobox), ("{{HEROVARS}}", herovars),
+                 ("{{HEROLINE}}", e["line"]), ("{{HEROSUB}}", e["sub"]), ("{{DATA}}", json.dumps(data, ensure_ascii=False))):
+        h = h.replace(k, v)
+    out = os.path.join(HERE, f"first_ep{n}.html")
+    open(out, "w", encoding="utf-8").write(h)
+    return out
+
+
+def main():
+    arg = sys.argv[1]
+    eps = list(EPISODES) if arg == "all" else [int(x) for x in arg.split(",")]
+    bed = os.path.join(HERE, "out/hero-bed.wav")
+    if not os.path.isfile(bed):
+        subprocess.run([sys.executable, os.path.join(HERE, "hero_audio.py"), bed], check=True)
+    for n in eps:
+        pg = page(n)
+        if "--stills" in sys.argv:
+            subprocess.run([sys.executable, FILM, "stills", pg, os.path.join(HERE, f"out/first_ep{n}_stills"),
+                            os.environ.get("STILLS", "0.0,4.6,8.2,11.8,16.4,20.5")], check=True)
+            continue
+        d = os.path.join(HERE, f"out/first_ep{n}")
+        subprocess.run([sys.executable, FILM, "capture", pg, d], check=True)
+        subprocess.run([sys.executable, FILM, "join", d, bed, os.path.join(HERE, f"out/first-ep{n}.mp4")], check=True)
+
+
+if __name__ == "__main__":
+    main()
