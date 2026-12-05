@@ -370,6 +370,84 @@ POSTS["ar-facebook"] = dict(POSTS["ar"], body=POSTS["ar"]["body"].replace(
     '<p class="line">برمجة وروبوتات · فن رقمي · علوم واكتشاف · مهارات حياتية</p>',
     '<p class="line">مسجَّل في منظومة جيفن <span class="he">(גפ"ן)</span> · رقم البرنامج <b class="lat num">71946</b></p>'))
 
+
+# Daily Facebook posts from 6 Dec 2026 (Arabic only; every post also becomes a story)
+_FB = dict(dir="rtl", lang="ar", h1=84, seed=5, nodes=POSTS["ar-labs"]["nodes"], arcs=POSTS["ar-labs"]["arcs"],
+           kicker="من داخل برامجنا في المدارس",
+           foot_a='<span class="cta">للتواصل <b class="lat">054-878-8550</b></span>',
+           foot_b='<span class="site lat">aiaj.xyz</span>')
+POSTS["fb-sound"] = dict(_FB, photo="girls-sound-kit-show", top=600, zoom=1.3, cx=0.6,
+    nodes=[("puzzle", 1012, 215, 96, "a"), ("sparkles", 1045, 340, 52, "m"), ("code-xml", 1012, 470, 88, "t"),
+           ("cpu", 1045, 700, 52, "m"), ("rocket", 84, 904, 92, "a")],
+    arcs=[(0, 1, -16), (1, 2, -16), (2, 3, -20)],
+    fx=dict(seed=3, sparkles=12,
+            net=dict(zone=[0.89, 0.38, 0.98, 0.49], n=6),
+            frames=[dict(obj=0, pos="bottom")],
+            holo=[dict(card=[600, 300], icon="audio-waveform", h=96, r=28)],
+            panels=[dict(card=[690, 80], type="wave", w=170, tilt=3), dict(card=[690, 430], type="ai", w=150, tilt=-3)]),
+    headline="دارة تسمع الصوت",
+    body="""<div class="chips">
+  <span class="chip"><i>{ic_zap}</i>مستشعرات</span>
+  <span class="chip am"><i>{ic_blocks}</i>إلكترونيات</span>
+  <span class="chip"><i>{ic_cog}</i>عمل جماعي</span>
+</div>
+<p class="line">حقيبة مستشعر الصوت · دارات · تجربة عملية</p>""")
+POSTS["fb-light"] = dict(_FB, photo="circuit-light-sensor", top=420,
+    fx=dict(seed=6, sparkles=16,
+            frames=[dict(obj=0, pos="bottom")],
+            holo=[dict(obj=0, icon="sun", h=110, r=30, color="a")],
+            panels=[dict(card=[30, 470], type="sensor", w=160, tilt=-3), dict(card=[770, 500], type="chart", w=150, tilt=3)]),
+    headline="دارة ترى الضوء",
+    body="""<div class="chips">
+  <span class="chip"><i>{ic_zap}</i>مستشعرات</span>
+  <span class="chip am"><i>{ic_blocks}</i>إلكترونيات</span>
+  <span class="chip"><i>{ic_cog}</i>قياس</span>
+</div>
+<p class="line">قراءة حقيقية على الشاشة: <b class="lat">228</b> لوكس</p>""")
+POSTS["fb-range"] = dict(_FB, photo="boys-rangefinder-robot", top=640, zoom=1.35, cx=0.48,
+    nodes=[("puzzle", 1012, 215, 96, "a"), ("bot", 330, 190, 100, "t"), ("flask-conical", 68, 236, 84, "t"), ("rocket", 84, 904, 92, "a"),
+           ("code-xml", 1012, 470, 88, "t"), ("sparkles", 524, 146, 52, "m"), ("cog", 35, 720, 52, "m"), ("cpu", 1045, 760, 52, "m")],
+    arcs=[(2, 1, -30), (1, 5, -20), (2, 6, 20), (6, 3, 10), (0, 4, -24), (4, 7, -16)],
+    fx=dict(seed=9, sparkles=12,
+            frames=[dict(obj=0, pos="bottom")],
+            holo=[dict(obj=0, icon="radar", h=100, r=28)],
+            panels=[dict(card=[40, 240], type="sensor", w=165, tilt=-3), dict(card=[730, 300], type="code", w=170, tilt=3)]),
+    headline="روبوت يقيس المسافة",
+    body="""<div class="chips">
+  <span class="chip"><i>{ic_bot}</i>روبوتات</span>
+  <span class="chip am"><i>{ic_zap}</i>مستشعرات</span>
+  <span class="chip"><i>{ic_code}</i>برمجة</span>
+</div>
+<p class="line">مستشعر فوق صوتي يرسل موجة ويستقبل صداها</p>""")
+POSTS["fb-snap"] = dict(_FB, photo="girls-snap-circuit-table", top=420,
+    nodes=[("puzzle", 1012, 215, 96, "a"), ("bot", 818, 190, 100, "t"), ("flask-conical", 68, 236, 84, "t"), ("rocket", 84, 904, 92, "a"),
+           ("code-xml", 1012, 470, 88, "t"), ("sparkles", 300, 150, 52, "m"), ("cog", 35, 720, 52, "m"), ("cpu", 1045, 760, 52, "m")],
+    fx=dict(seed=12, sparkles=12,
+            net=dict(zone=[0.87, 0.45, 0.99, 0.52], n=6),
+            frames=[dict(obj=0, pos="bottom"), dict(obj=1, pos="bottom")],
+            holo=[dict(obj=0, icon="zap", h=96, r=28, color="a")],
+            panels=[dict(card=[740, 120], type="code", w=170, tilt=3), dict(card=[60, 470], type="ai", w=150, tilt=-3)]),
+    headline="مهندسات المستقبل",
+    body="""<div class="chips">
+  <span class="chip"><i>{ic_zap}</i>إلكترونيات</span>
+  <span class="chip am"><i>{ic_blocks}</i>تصميم</span>
+  <span class="chip"><i>{ic_cap}</i>ثقة</span>
+</div>
+<p class="line">دارات كهربائية · دليل البناء · عمل جماعي</p>""")
+POSTS["fb-cert"] = dict(_FB, photo="class-certificates", top=120,
+    fx=dict(seed=15, sparkles=14,
+            net=dict(zone=[0.30, 0.17, 0.62, 0.30], n=9),
+            holo=[dict(card=[150, 150], icon="graduation-cap", h=90, r=30, color="a"), dict(card=[820, 140], icon="award", h=90, r=30)],
+            panels=[dict(card=[690, 30], type="chart", w=150, tilt=3), dict(card=[40, 40], type="ai", w=150, tilt=-3)]),
+    kicker="في ختام البرنامج",
+    headline="لحظة الإنجاز",
+    body="""<div class="chips">
+  <span class="chip"><i>{ic_cap}</i>شهادات</span>
+  <span class="chip am"><i>{ic_blocks}</i>مشاريع</span>
+  <span class="chip"><i>{ic_cog}</i>فخر</span>
+</div>
+<p class="line">يوم ختامي يعرض فيه الطلاب مشاريعهم</p>""")
+
 CSS = """
 @font-face{font-family:"Plex Arabic";font-weight:400;src:url("node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Plex Arabic";font-weight:500;src:url("node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2")}
@@ -506,7 +584,7 @@ def page(lang):
     body = p["body"].format(ic_blocks=icon("blocks"), ic_cap=icon("graduation-cap"), ic_cog=icon("cog"),
                             ic_zap=icon("zap"), ic_bot=icon("bot"), ic_code=icon("code-xml"))
     h1s = f' style="font-size:{p["h1"]}px"' if "h1" in p else ""
-    nodes = "".join(f'<div class="ic {c}" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px"><span>{icon(n)}</span></div>' for n, x, y, s, c in p["nodes"])
+    nodes = "".join(f'<div class="ic {c}" data-n="node{i}:{n}" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px"><span>{icon(n)}</span></div>' for i, (n, x, y, s, c) in enumerate(p["nodes"]))
     return f"""<!doctype html><html lang="{p.get('lang', lang)}"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div id="stage" dir="{p['dir']}">
   <div class="bgglow"></div>{MOTIF}

@@ -26,20 +26,20 @@ Use a photo that is not used yet, and add your use to this table in the same com
 | `group-circuit-board.jpg` | Group showing a light-sensor circuit | not used yet |
 | `girls-circuit-board.jpg` | Three girls holding a light-sensor circuit | not used yet |
 | `girls-wedo-robot-tablet.jpg` | Girls with a LEGO robot and the build guide on a tablet | not used yet |
-| `girls-sound-kit-show.jpg` | Three girls showing a sound-sensor kit | not used yet |
+| `girls-sound-kit-show.jpg` | Three girls showing a sound-sensor kit | 2026-12-06: `academy-sound-facebook-ar.jpg` |
 | `girls-sound-kit-build.jpg` | Girls building a sound-sensor kit | not used yet |
 | `boys-electronics-table.jpg` | Boys working with electronics kits | not used yet |
-| `boys-rangefinder-robot.jpg` | Boys with an ultrasonic rangefinder robot | not used yet |
-| `girls-snap-circuit-table.jpg` | Girls building a snap circuit | not used yet |
+| `boys-rangefinder-robot.jpg` | Boys with an ultrasonic rangefinder robot | 2026-12-06: `academy-rangefinder-facebook-ar.jpg` |
+| `girls-snap-circuit-table.jpg` | Girls building a snap circuit | 2026-12-06: `academy-snap-circuit-facebook-ar.jpg` |
 | `lego-wedo-table.jpg` | LEGO WeDo tray and build guide on the table | not used yet |
 | `lego-wedo-bins.jpg` | LEGO bins with students around | not used yet |
 | `lego-wedo-tablet.jpg` | LEGO WeDo tray and tablet, close up | not used yet |
-| `circuit-light-sensor.jpg` | Light-sensor circuit close up (228 lux) | not used yet |
+| `circuit-light-sensor.jpg` | Light-sensor circuit close up (228 lux) | 2026-12-06: `academy-light-facebook-ar.jpg` |
 | `hands-sound-kit.jpg` | Hands wiring a sound-sensor kit | not used yet |
 | `girl-wedo-robot-1.jpg` | Student holding her LEGO robot | not used yet |
 | `girl-wedo-robot-2.jpg` | Student holding her LEGO robot | not used yet |
 | `workshop-robotics.jpg` | Robotics workshop (from the Facebook page) | 2026-11-28: `academy-innovators-en.jpg`, `academy-innovators-facebook-ar.jpg` |
 | `class-what-is-ai.jpg` | "What is AI?" class (from the Facebook page) | 2026-11-28: `academy-future-scientists-linkedin-ar.jpg`, `academy-future-scientists-facebook-ar.jpg` |
-| `class-certificates.jpg` | Class with certificates (from the Facebook page) | not used yet |
+| `class-certificates.jpg` | Class with certificates (from the Facebook page) | 2026-12-06: `academy-certificates-facebook-ar.jpg` |
 | `group-table.jpg` | Group around a robotics table (from the Facebook page) | not used yet |
 | `teens-certificates.jpg` | Teens with certificates (from the Facebook page) | not used yet |
