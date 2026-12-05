@@ -17,7 +17,11 @@ pip install pillow numpy playwright  # plus `playwright install chromium` if no 
 python3 build.py all                 # writes out/academy-<post key>.jpg for every entry in POSTS
 python3 build.py en-labs             # or one post key
 python3 plan.py lab-wide-lego 370 plan.jpg [ZOOM] [CX]   # map heads and objects on the card before placing effects
+python3 story.py POST.jpg POST-story.jpg  # 1080x1920 Facebook story from a 1080x1350 post image
 ```
+
+Facebook posts and stories are Arabic only: build them from an Arabic post (`dir="rtl"`), which
+also writes the AI panels in Arabic. Every Facebook post also goes out as a story.
 
 ## A post
 
