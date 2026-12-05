@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nabeeh in production</title>
+<style>
+@font-face{font-family:"Sora";font-weight:100 800;src:url("node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2") format("woff2");}
+@font-face{font-family:"Readex Pro";font-weight:160 700;src:url("node_modules/@fontsource-variable/readex-pro/files/readex-pro-arabic-wght-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;}
+@font-face{font-family:"Readex Pro";font-weight:160 700;src:url("node_modules/@fontsource-variable/readex-pro/files/readex-pro-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+
+:root{--bg:#05070d;--ink:#f2f6ff;--cy:#37e6ff;--cy2:#7fe9ff;--mut:#a3b3cc;--dim:#7d8ca6;--card:#0a0f1c;--card2:#0d1426;--blue:#1b6cff;--line:rgba(120,180,255,.18);--amb:#ffb547;--red:#ff5d73}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Sora',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;margin:0 0 40px}
+.ar{font-family:'Readex Pro',sans-serif;direction:rtl;unicode-bidi:isolate}
+.glow{position:absolute;border-radius:50%;pointer-events:none}
+.rings{position:absolute;pointer-events:none}
+.grain{position:absolute;inset:0;opacity:.025;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+
+/* chrome */
+.hdr{position:absolute;left:80px;right:80px;top:80px;height:58px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.lock{display:flex;align-items:center;gap:16px}
+.lock img{height:58px;width:auto;display:block}
+.lock .bA{font-size:40px;font-weight:700;letter-spacing:-0.02em;line-height:1}
+.lock .sep{width:2px;height:34px;background:rgba(120,180,255,.35)}
+.lock .bB{font-family:'Readex Pro',sans-serif;font-size:36px;font-weight:600;color:var(--cy);line-height:1}
+.pill{padding:12px 22px;border:1.5px solid rgba(55,230,255,.5);border-radius:999px;font-size:19px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cy2);white-space:nowrap}
+.ftr{position:absolute;left:80px;right:80px;bottom:80px;z-index:5}
+.ftr .rule{height:1px;background:var(--line);margin-bottom:26px}
+.ftr .row{display:flex;align-items:center;justify-content:space-between;font-size:26px;font-weight:600;line-height:1.25}
+.ftr .url{color:var(--cy)}
+.ftr .swipe{display:flex;align-items:center;gap:12px;color:var(--cy)}
+.ftr .swipe svg{width:30px;height:30px}
+
+/* type */
+.kicker{position:absolute;left:80px;right:80px;font-size:22px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cy2);line-height:1.35}
+.h{position:absolute;left:80px;right:80px;margin:0;font-size:66px;font-weight:700;line-height:1.08;letter-spacing:-0.035em}
+.sub{position:absolute;left:80px;right:80px;margin:0;font-size:30px;font-weight:400;line-height:1.45;color:var(--mut)}
+.sub b{color:var(--ink);font-weight:600}
+.cy{color:var(--cy)}
+
+/* shared bits */
+.ic{display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 50% 35%,#13203d,#0a0f1c 72%);border:2px solid rgba(55,230,255,.75);color:var(--cy)}
+.ic svg{width:46%;height:46%;stroke-width:1.7}
+.card{position:absolute;background:linear-gradient(180deg,rgba(16,26,50,.92),rgba(9,14,27,.92));border:1.5px solid rgba(120,180,255,.2);border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
+.tag{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;font-size:21px;font-weight:600;line-height:1;white-space:nowrap}
+.tag svg{width:22px;height:22px;stroke-width:2.4}
+.tag.ok{background:rgba(55,230,255,.12);color:var(--cy);border:1.5px solid rgba(55,230,255,.45)}
+.tag.amb{background:rgba(255,181,71,.12);color:var(--amb);border:1.5px solid rgba(255,181,71,.5)}
+.tag.red{background:rgba(255,93,115,.12);color:var(--red);border:1.5px solid rgba(255,93,115,.55)}
+.tag.dim{background:rgba(163,179,204,.08);color:var(--dim);border:1.5px solid rgba(163,179,204,.25)}
+
+/* p1 cover */
+#p1 .col{position:absolute;left:80px;right:80px;top:262px;display:flex;flex-direction:column;align-items:flex-start}
+#p1 .col .kicker{position:static}
+#p1 .big{margin:22px 0 0 -8px;font-weight:700;font-size:238px;line-height:.9;letter-spacing:-0.02em;white-space:nowrap}
+#p1 .big .pl{color:var(--cy);font-size:.7em;vertical-align:.32em;margin-left:.02em}
+#p1 .biglabel{margin-top:22px;font-size:76px;font-weight:600;letter-spacing:-0.025em;line-height:1.05}
+#p1 .alt{margin-top:8px;font-size:42px;font-weight:500;color:var(--cy);line-height:1.5}
+#p1 .col .sub{position:static;margin-top:22px;max-width:860px}
+#p1 .wave{position:absolute;left:80px;top:935px;width:920px;height:200px}
+#p1 .wcap{position:absolute;left:80px;top:900px;font-size:20px;font-weight:600;letter-spacing:.16em;color:var(--dim)}
+
+/* p2 network */
+#p2 svg.net{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.node{position:absolute;width:280px;margin-left:-140px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.node .ic{width:116px;height:116px}
+.node .ic.ext{border-style:dashed}
+.node .nl{margin-top:16px;font-size:27px;font-weight:600;line-height:1.2}
+.node.side{flex-direction:row;width:auto;margin-left:-58px;gap:20px}
+.node.side .nl{margin-top:0;text-align:left}
+.hub{position:absolute;width:196px;height:196px;margin:-98px 0 0 -98px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#12203f,#0a0f1c 72%);border:2.5px solid rgba(55,230,255,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 0 90px rgba(55,230,255,.35),0 0 0 14px rgba(55,230,255,.06)}
+.hub img{width:118px;height:auto;margin-top:-4px}
+
+/* p3 agents */
+.agent{width:448px;height:300px;padding:40px 40px 36px}
+.agent .ic{width:92px;height:92px}
+.agent .t{margin-top:28px;font-size:36px;font-weight:700;letter-spacing:-0.02em;line-height:1.15}
+.agent .d{margin-top:12px;font-size:25px;line-height:1.42;color:var(--mut)}
+#p3 .note{position:absolute;left:80px;right:80px;top:1112px;font-size:25px;color:var(--mut);display:flex;align-items:center;gap:14px}
+#p3 .note svg{width:28px;height:28px;color:var(--cy);flex:none}
+
+/* p4 predictive call */
+#p4 .call{left:120px;width:840px;top:560px;height:590px;padding:40px 46px}
+.callhead{display:flex;align-items:center;justify-content:space-between}
+.who{display:flex;flex-direction:column;align-items:center;gap:12px;width:150px}
+.who .ic{width:104px;height:104px}
+.who .ic img{width:62px;height:auto}
+.who span{font-size:23px;font-weight:600}
+.link{position:relative;flex:1;height:104px;margin:0 6px;align-self:flex-start}
+.link .lbl{position:absolute;left:0;right:0;top:-2px;text-align:center;font-size:19px;font-weight:600;letter-spacing:.14em;color:var(--cy2);text-transform:uppercase}
+.rowu{display:flex;align-items:center;gap:22px;padding:22px 0;border-top:1px solid rgba(120,180,255,.14)}
+.rowu .ic{width:66px;height:66px;flex:none;border-width:1.5px}
+.rowu .rt{flex:1;font-size:29px;font-weight:600;line-height:1.2}
+.rowu .rt small{display:block;margin-top:6px;font-size:21px;font-weight:400;color:var(--mut)}
+.bar{position:relative;width:200px;height:12px;border-radius:6px;background:rgba(55,230,255,.14);overflow:hidden;margin-top:12px}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:68%;border-radius:6px;background:linear-gradient(90deg,#1b6cff,#37e6ff)}
+
+/* p5 after hours */
+#p5 .clock{position:absolute;left:80px;top:540px;display:flex;align-items:center;gap:30px}
+#p5 .clock .time{font-size:150px;font-weight:700;letter-spacing:-0.03em;line-height:1}
+#p5 .clock .moon{width:120px;height:120px;color:#cfe3ff}
+#p5 .clock .tl{font-size:22px;font-weight:600;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-top:12px}
+#p5 svg.flow{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.fnode{position:absolute;width:250px;margin-left:-125px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.fnode .ic{width:132px;height:132px}
+.fnode .nl{margin-top:18px;font-size:27px;font-weight:600;line-height:1.2}
+
+/* p6 privacy */
+#p6 .vault{left:80px;width:920px;top:560px;height:570px;padding:0;display:flex}
+.zone{flex:1;padding:42px 40px;display:flex;flex-direction:column}
+.zone + .zone{border-left:1.5px dashed rgba(120,180,255,.25)}
+.zone .zt{display:flex;align-items:center;gap:14px;font-size:20px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--cy2)}
+.zone .zt svg{width:26px;height:26px}
+.zone .zh{margin-top:16px;font-size:34px;font-weight:700;letter-spacing:-0.02em;line-height:1.2}
+.field{margin-top:18px;display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-radius:18px;background:rgba(55,230,255,.06);border:1.5px solid rgba(55,230,255,.22);font-size:24px}
+.field span{color:var(--mut)}
+.field b{font-weight:600}
+.masked{margin-top:18px;display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;background:rgba(163,179,204,.05);border:1.5px solid rgba(163,179,204,.2)}
+.masked svg{width:26px;height:26px;color:var(--cy);flex:none}
+.masked i{display:block;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,rgba(163,179,204,.45) 0 18px,rgba(163,179,204,.15) 18px 26px)}
+.zone .zf{margin-top:auto;font-size:23px;line-height:1.45;color:var(--mut)}
+
+/* p7 dashboard */
+#p7 .dash{left:80px;width:920px;top:560px;height:580px;padding:36px 38px}
+.dhead{display:flex;align-items:center;justify-content:space-between}
+.dhead .dt{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;white-space:nowrap}
+.dhead .dt svg{width:30px;height:30px;color:var(--cy)}
+.dhead .live{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:600;letter-spacing:.14em;color:var(--cy);text-transform:uppercase}
+.dhead .live i{width:10px;height:10px;border-radius:50%;background:var(--cy);box-shadow:0 0 12px var(--cy)}
+.legend{display:flex;gap:18px;font-size:18px;color:var(--mut);white-space:nowrap}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:50%}
+.lane{margin-top:26px;padding-top:22px;border-top:1px solid rgba(120,180,255,.12)}
+.lane .ln{font-size:22px;font-weight:600;margin-bottom:16px}
+.stages{position:relative;height:64px}
+.stages:before{content:"";position:absolute;left:14px;right:14px;top:13px;height:3px;background:rgba(120,180,255,.18)}
+.stg{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;white-space:nowrap;transform:translateX(-50%)}
+.stg.first{left:0 !important;transform:none;align-items:flex-start}
+.stg.last{left:auto !important;right:0;transform:none;align-items:flex-end}
+.stg .d{width:29px;height:29px;border-radius:50%;border:3px solid var(--bg);background:var(--cy);box-shadow:0 0 0 2px rgba(55,230,255,.5)}
+.stg .d.amb{background:var(--amb);box-shadow:0 0 0 2px rgba(255,181,71,.55),0 0 22px rgba(255,181,71,.7)}
+.stg .d.red{background:var(--red);box-shadow:0 0 0 2px rgba(255,93,115,.6),0 0 22px rgba(255,93,115,.8)}
+.stg .d.pend{background:#2a3550;box-shadow:0 0 0 2px rgba(163,179,204,.25)}
+.stg .s{margin-top:10px;font-size:17px;line-height:1.3;color:var(--mut)}
+.stg .s.amb{color:var(--amb);font-weight:600}
+.stg .s.red{color:var(--red);font-weight:600}
+.lane .ln svg{width:22px;height:22px;vertical-align:-4px;margin:0 6px;color:var(--cy)}
+.seg{position:absolute;top:13px;height:3px}
+
+/* p8 result */
+#p8 .big{position:absolute;left:70px;top:300px;font-weight:700;font-size:300px;line-height:.9;letter-spacing:-0.03em}
+#p8 .big .pc{color:var(--cy);font-size:.62em;margin-left:.01em}
+#p8 .biglabel{position:absolute;left:80px;top:590px;font-size:62px;font-weight:600;letter-spacing:-0.025em;line-height:1.12}
+#p8 .sub{top:775px;max-width:880px}
+#p8 .stats{position:absolute;left:80px;right:80px;top:930px;display:flex;gap:22px}
+#p8 .st{flex:1;padding:26px 28px;border-radius:24px;background:rgba(55,230,255,.06);border:1.5px solid rgba(55,230,255,.22)}
+#p8 .st b{display:block;font-size:40px;font-weight:700;letter-spacing:-0.02em}
+#p8 .st span{display:block;margin-top:6px;font-size:21px;line-height:1.35;color:var(--mut)}
+</style>
+</head>
+<body>
+
+<!-- ============================== 1 · cover -->
+<section class="slide" id="p1">
+  <div class="glow" style="left:430px;top:120px;width:1300px;height:1300px;background:radial-gradient(circle,rgba(27,108,255,.16) 0%,rgba(40,170,255,.05) 36%,rgba(5,7,13,0) 64%)"></div>
+  {{rings:1080,600}}
+  <div class="grain"></div>
+  {{hdr:LIVE IN PRODUCTION · DEC 2026}}
+  <div class="col">
+    <div class="kicker">Nabeeh Medical · one network for health care</div>
+    <div class="big" id="big40">40,000<span class="pl">+</span></div>
+    <div class="biglabel">calls a month</div>
+    <div class="alt ar">أكثر من 40,000 مكالمة شهرياً</div>
+    <p class="sub">Medical centers, clinics, hospitals and labs, connected through one AI network.</p>
+  </div>
+  <div class="wcap">FROM PULSE TO VOICE</div>
+  <svg class="wave" viewBox="0 0 920 200">{{wave}}</svg>
+  {{ftr:swipe}}
+</section>
+
+<!-- ============================== 2 · network -->
+<section class="slide" id="p2">
+  <div class="glow" style="left:-110px;top:270px;width:1300px;height:1300px;background:radial-gradient(circle,rgba(27,108,255,.15) 0%,rgba(40,170,255,.05) 36%,rgba(5,7,13,0) 62%)"></div>
+  <div class="grain"></div>
+  {{hdr:02 / 08}}
+  <div class="kicker" style="top:212px">01 · One network</div>
+  <h1 class="h" style="top:262px">Every health entity.<br><span class="cy">One network.</span></h1>
+  <p class="sub" style="top:430px">Nabeeh now connects <b>medical centers, clinics, hospitals, external hospitals and labs.</b></p>
+  <svg class="net" viewBox="0 0 1080 1350">{{netlines}}</svg>
+  {{netnodes}}
+  <div class="hub" style="left:540px;top:858px"><img src="assets/logo_mark.png" alt=""></div>
+  {{ftr:swipe}}
+</section>
+
+<!-- ============================== 3 · agents -->
+<section class="slide" id="p3">
+  <div class="glow" style="left:300px;top:-300px;width:1200px;height:1200px;background:radial-gradient(circle,rgba(27,108,255,.14) 0%,rgba(40,170,255,.04) 38%,rgba(5,7,13,0) 64%)"></div>
+  <div class="grain"></div>
+  {{hdr:03 / 08}}
+  <div class="kicker" style="top:212px">02 · The agents</div>
+  <h1 class="h" style="top:262px">An agent on<br><span class="cy">every line.</span></h1>
+  <p class="sub" style="top:430px">Each one connects to the systems clinics and hospitals already run.</p>
+  <div class="card agent" style="left:80px;top:540px"><div class="ic">{{icon:audio-lines}}</div><div class="t">Voice agents</div><div class="d">Answer callers on clinic and medical center lines.</div></div>
+  <div class="card agent" style="left:552px;top:540px"><div class="ic">{{icon:phone-outgoing}}</div><div class="t">Callback agent</div><div class="d">Calls patients back with updates and reminders.</div></div>
+  <div class="card agent" style="left:80px;top:864px"><div class="ic">{{icon:message-circle}}</div><div class="t">WhatsApp channel</div><div class="d">The same service, in chat.</div></div>
+  <div class="card agent" style="left:552px;top:864px"><div class="ic">{{icon:database}}</div><div class="t">Shared CRM</div><div class="d">One CRM shared by clinics and hospitals.</div></div>
+  {{ftr:swipe}}
+</section>
+
+<!-- ============================== 4 · predictive call -->
+<section class="slide" id="p4">
+  <div class="glow" style="left:-200px;top:300px;width:1400px;height:1400px;background:radial-gradient(circle,rgba(27,108,255,.15) 0%,rgba(40,170,255,.05) 36%,rgba(5,7,13,0) 62%)"></div>
+  <div class="grain"></div>
+  {{hdr:04 / 08}}
+  <div class="kicker" style="top:212px">03 · Calls before they call</div>
+  <h1 class="h" style="top:262px">It calls the patient<br><span class="cy">before the patient calls.</span></h1>
+  <p class="sub" style="top:430px">Nabeeh predicts when a patient is about to call the center, and calls them first with the update.</p>
+  <div class="card call">
+    <div class="callhead">
+      <div class="who"><div class="ic"><img src="assets/logo_mark.png" alt=""></div><span>Nabeeh</span></div>
+      <div class="link"><div class="lbl">Outgoing call</div><svg viewBox="0 0 400 104" width="100%" height="104">{{callwave}}</svg></div>
+      <div class="who"><div class="ic">{{icon:user-round}}</div><span>Patient</span></div>
+    </div>
+    <div style="margin-top:28px">
+      <div class="rowu"><div class="ic">{{icon:calendar-check}}</div><div class="rt">Appointment confirmation<small>Where the request stands</small></div><div style="display:flex;flex-direction:column;align-items:flex-end"><span class="tag ok">In progress</span><div class="bar"><i></i></div></div></div>
+      <div class="rowu"><div class="ic">{{icon:flask-conical}}</div><div class="rt">Lab results<small>The results are in</small></div><span class="tag ok">{{icon:check}}Ready</span></div>
+      <div class="rowu"><div class="ic">{{icon:stethoscope}}</div><div class="rt">Doctor<small>Has the update</small></div><span class="tag ok">{{icon:check}}Notified</span></div>
+    </div>
+  </div>
+  {{ftr:swipe}}
+</section>
+
+<!-- ============================== 5 · after hours -->
+<section class="slide" id="p5">
+  <div class="glow" style="left:240px;top:330px;width:1300px;height:1300px;background:radial-gradient(circle,rgba(70,90,255,.16) 0%,rgba(40,120,255,.05) 36%,rgba(5,7,13,0) 62%)"></div>
+  {{stars}}
+  <div class="grain"></div>
+  {{hdr:05 / 08}}
+  <div class="kicker" style="top:212px">04 · After hours</div>
+  <h1 class="h" style="top:262px">Centers close.<br><span class="cy">Requests keep moving.</span></h1>
+  <p class="sub" style="top:430px">Nabeeh handles requests outside working hours, including a medical center's request to a hospital lab.</p>
+  <div class="clock"><div class="moon">{{icon:moon}}</div><div><div class="time">23:40</div><div class="tl">After working hours</div></div></div>
+  <svg class="flow" viewBox="0 0 1080 1350">{{flowlines}}</svg>
+  <div class="fnode" style="left:190px;top:836px"><div class="ic">{{icon:building-2}}</div><div class="nl">Medical<br>center</div></div>
+  <div class="hub" style="left:540px;top:902px;width:176px;height:176px;margin:-88px 0 0 -88px"><img src="assets/logo_mark.png" alt="" style="width:104px"></div>
+  <div class="fnode" style="left:890px;top:836px"><div class="ic">{{icon:flask-conical}}</div><div class="nl">Hospital<br>lab</div></div>
+  <div style="position:absolute;left:540px;top:1012px;transform:translateX(-50%)"><span class="tag ok">{{icon:check}}Handled by Nabeeh</span></div>
+  <div style="position:absolute;left:365px;top:792px;transform:translateX(-50%)"><span class="tag dim">Lab result request</span></div>
+  {{ftr:swipe}}
+</section>
+
+<!-- ============================== 6 · privacy -->
+<section class="slide" id="p6">
+  <div class="glow" style="left:-160px;top:380px;width:1400px;height:1400px;background:radial-gradient(circle,rgba(27,108,255,.14) 0%,rgba(40,170,255,.04) 38%,rgba(5,7,13,0) 62%)"></div>
+  <div class="grain"></div>
+  {{hdr:06 / 08}}
+  <div class="kicker" style="top:212px">05 · Privacy by design</div>
+  <h1 class="h" style="top:262px">Minimum personal data.<br><span class="cy">By design.</span></h1>
+  <p class="sub" style="top:430px">Only what a request needs travels through the network. Personal data stays in the CRM.</p>
+  <div class="card vault">
+    <div class="zone">
+      <div class="zt">{{icon:workflow}}Travels</div>
+      <div class="zh">Only what the request needs</div>
+      <div class="field"><span>Request</span><b>Lab result</b></div>
+      <div class="field"><span>Status</span><b class="cy">Ready</b></div>
+      <div class="zf">Enough for the next step to happen. Nothing more.</div>
+    </div>
+    <div class="zone">
+      <div class="zt">{{icon:shield-check}}Stays in the CRM</div>
+      <div class="zh">Personal data</div>
+      <div class="masked">{{icon:lock}}<i style="width:62%"></i></div>
+      <div class="masked">{{icon:lock}}<i style="width:78%"></i></div>
+      <div class="masked">{{icon:lock}}<i style="width:50%"></i></div>
+      <div class="zf">Handled by the clinics' internal agents.</div>
+    </div>
+  </div>
+  {{ftr:swipe}}
+</section>
+
+<!-- ============================== 7 · dashboard -->
+<section class="slide" id="p7">
+  <div class="glow" style="left:180px;top:-280px;width:1300px;height:1300px;background:radial-gradient(circle,rgba(27,108,255,.15) 0%,rgba(40,170,255,.05) 36%,rgba(5,7,13,0) 62%)"></div>
+  <div class="grain"></div>
+  {{hdr:07 / 08}}
+  <div class="kicker" style="top:212px">06 · The executive view</div>
+  <h1 class="h" style="top:262px">Every flow,<br><span class="cy">end to end.</span></h1>
+  <p class="sub" style="top:430px">An executive dashboard shows how smoothly each process runs, and exactly where one is stuck or delayed.</p>
+  <div class="card dash">
+    <div class="dhead"><div class="dt">{{icon:layout-dashboard}}Process flows<span class="live" style="margin-left:10px"><i></i>Live</span></div>
+      <div class="legend"><span><i style="background:var(--cy)"></i>Smooth</span><span><i style="background:var(--amb)"></i>Delayed</span><span><i style="background:var(--red)"></i>Stuck</span></div></div>
+    {{lanes}}
+  </div>
+  {{ftr:swipe}}
+</section>
+
+<!-- ============================== 8 · result -->
+<section class="slide" id="p8">
+  <div class="glow" style="left:420px;top:60px;width:1300px;height:1300px;background:radial-gradient(circle,rgba(27,108,255,.17) 0%,rgba(40,170,255,.05) 36%,rgba(5,7,13,0) 64%)"></div>
+  {{rings:1080,520}}
+  <div class="grain"></div>
+  {{hdr:08 / 08}}
+  <div class="kicker" style="top:212px">07 · The result, today</div>
+  <div class="big">30<span class="pc">%</span></div>
+  <div class="biglabel">less need for<br>human handling.</div>
+  <p class="sub">And we expect more, as new features for <b>patient and health-center automation</b> go live.</p>
+  <div class="stats">
+    <div class="st"><b>40,000+</b><span>calls a month</span></div>
+    <div class="st"><b>After hours</b><span>requests keep moving</span></div>
+    <div class="st"><b>End to end</b><span>every flow in view</span></div>
+  </div>
+  {{ftr:url}}
+</section>
+
+<script>
+document.fonts.ready.then(()=>{const e=document.getElementById('big40');const max=928;
+ for(let s=238;s>150&&e.getBoundingClientRect().width>max;s-=2){e.style.fontSize=s+'px';}
+ document.body.dataset.fit=e.getBoundingClientRect().width.toFixed(0);});
+</script>
+</body>
+</html>

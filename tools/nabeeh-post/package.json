@@ -1,0 +1,10 @@
+{
+  "name": "nabeeh-post",
+  "private": true,
+  "description": "Nabeeh LinkedIn carousels and short films (HTML rendered with Playwright)",
+  "dependencies": {
+    "@fontsource-variable/readex-pro": "^5.3.0",
+    "@fontsource-variable/sora": "^5.3.0",
+    "lucide-static": "*"
+  }
+}

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>نبيه يتّصل أولاً</title>
+<style>
+@font-face{font-family:"Sora";font-weight:100 800;src:url("node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2") format("woff2");}
+@font-face{font-family:"Readex Pro";font-weight:160 700;src:url("node_modules/@fontsource-variable/readex-pro/files/readex-pro-arabic-wght-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;}
+@font-face{font-family:"Readex Pro";font-weight:160 700;src:url("node_modules/@fontsource-variable/readex-pro/files/readex-pro-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+:root{--bg:#05070d;--ink:#f2f6ff;--cy:#37e6ff;--cy2:#7fe9ff;--mut:#a3b3cc;--dim:#7d8ca6;--card:#0a0f1c;--line:rgba(120,180,255,.18)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+#stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Readex Pro','Sora',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.lat{font-family:'Sora',sans-serif;direction:ltr;unicode-bidi:isolate}
+.cy{color:var(--cy)}
+.abs{position:absolute}
+#glow{position:absolute;width:1500px;height:1500px;border-radius:50%;background:radial-gradient(circle,rgba(27,108,255,.15) 0%,rgba(40,170,255,.05) 34%,rgba(5,7,13,0) 64%)}
+#grain{position:absolute;inset:0;opacity:.022;pointer-events:none}
+
+/* chrome */
+#hdr{position:absolute;left:80px;right:80px;top:80px;height:58px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.lock{display:flex;align-items:center;gap:16px}
+.lock img{height:58px;width:auto;display:block}
+.lock .bA{font-size:42px;font-weight:600;line-height:1}
+.lock .sep{width:2px;height:34px;background:rgba(120,180,255,.35)}
+.lock .bB{font-family:'Sora',sans-serif;font-size:34px;font-weight:700;letter-spacing:-0.02em;color:var(--cy);line-height:1}
+.pill{padding:9px 24px;border:1.5px solid rgba(55,230,255,.5);border-radius:999px;font-size:22px;font-weight:500;color:var(--cy2);white-space:nowrap}
+#ftr{position:absolute;left:80px;right:80px;bottom:80px;z-index:5}
+#ftr .rule{height:1px;background:var(--line);margin-bottom:26px}
+#ftr .row{display:flex;align-items:center;justify-content:space-between;font-family:'Sora',sans-serif;font-size:26px;font-weight:600;line-height:1.25}
+#ftr .url{color:var(--cy)}
+
+/* scenes */
+.scene{position:absolute;left:80px;right:80px;top:196px;bottom:180px;opacity:0}
+.kicker{font-size:27px;font-weight:500;color:var(--cy2);line-height:1.4}
+.h{margin:14px 0 0;font-size:66px;font-weight:600;line-height:1.38;text-wrap:balance}
+.sub{margin:18px 0 0;font-size:31px;font-weight:400;line-height:1.62;color:var(--mut);text-wrap:balance}
+.ic{display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 50% 35%,#13203d,#0a0f1c 72%);border:2px solid rgba(55,230,255,.75);color:var(--cy)}
+.ic svg{width:46%;height:46%;stroke-width:1.7}
+.card{position:absolute;background:linear-gradient(180deg,rgba(16,26,50,.94),rgba(9,14,27,.94));border:1.5px solid rgba(120,180,255,.2);border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.tag{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;font-size:24px;font-weight:500;line-height:1.1;white-space:nowrap;background:rgba(55,230,255,.12);color:var(--cy);border:1.5px solid rgba(55,230,255,.45)}
+.tag svg{width:24px;height:24px;stroke-width:2.5}
+
+/* s1 */
+#ph{position:absolute;left:50%;top:640px;width:0;height:0}
+#ph .core{position:absolute;left:-125px;top:-125px;width:250px;height:250px;box-shadow:0 0 90px rgba(55,230,255,.35)}
+#ph .core svg{width:42%;height:42%}
+.rip{position:absolute;border-radius:50%;border:2px solid rgba(55,230,255,1);opacity:0}
+#callmeta{position:absolute;left:0;right:0;top:820px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#callmeta .cl{font-size:30px;font-weight:500;color:var(--mut)}
+#callmeta .tm{font-family:'Sora',sans-serif;font-size:44px;font-weight:600;letter-spacing:.04em;color:var(--ink)}
+
+/* s2 */
+#s2card{left:0;right:0;top:330px;height:610px;padding:34px 40px}
+.callhead{display:flex;align-items:center;justify-content:space-between}
+.who{display:flex;flex-direction:column;align-items:center;gap:10px;width:150px}
+.who .ic{width:100px;height:100px}
+.who .ic img{width:60px;height:auto}
+.who span{font-size:25px;font-weight:500}
+.link{flex:1;height:100px;margin:0 8px;position:relative;align-self:flex-start}
+.link .lbl{position:absolute;left:0;right:0;top:-4px;text-align:center;font-size:22px;font-weight:500;color:var(--cy2)}
+.urow{display:flex;align-items:center;gap:22px;padding:22px 0;border-top:1px solid rgba(120,180,255,.14);opacity:0}
+.urow .ic{width:70px;height:70px;flex:none;border-width:1.5px}
+.urow .rt{flex:1;font-size:33px;font-weight:600;line-height:1.25}
+.urow .rt small{display:block;margin-top:4px;font-size:23px;font-weight:400;color:var(--mut)}
+.urow .st{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.bar{position:relative;width:210px;height:12px;border-radius:6px;background:rgba(55,230,255,.14);overflow:hidden}
+.bar i{position:absolute;right:0;top:0;bottom:0;width:0;border-radius:6px;background:linear-gradient(270deg,#1b6cff,#37e6ff)}
+
+/* s3 */
+#s3card{left:0;right:0;top:400px;height:540px;display:flex}
+.zone{flex:1;padding:36px 36px;display:flex;flex-direction:column}
+.zone + .zone{border-right:1.5px dashed rgba(120,180,255,.25)}
+.zone .zt{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:500;color:var(--cy2)}
+.zone .zt svg{width:28px;height:28px}
+.zone .zh{margin-top:12px;font-size:35px;font-weight:600;line-height:1.35}
+.field{margin-top:16px;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-radius:18px;background:rgba(55,230,255,.06);border:1.5px solid rgba(55,230,255,.22);font-size:26px;opacity:0}
+.field span{color:var(--mut)}
+.masked{margin-top:16px;display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;background:rgba(163,179,204,.05);border:1.5px solid rgba(163,179,204,.2);opacity:0}
+.masked .lk{width:28px;height:28px;color:var(--cy);flex:none}
+.masked .lk svg{width:28px;height:28px}
+.masked i{display:block;height:14px;border-radius:7px;background:repeating-linear-gradient(270deg,rgba(163,179,204,.45) 0 18px,rgba(163,179,204,.15) 18px 26px)}
+.zone .zf{margin-top:auto;font-size:25px;line-height:1.5;color:var(--mut);opacity:0}
+
+/* s4 */
+#s4 .stat{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.num{font-family:'Sora',sans-serif;direction:ltr;font-weight:700;font-size:190px;line-height:.95;letter-spacing:-0.02em;white-space:nowrap}
+.num .u{color:var(--cy);font-size:.62em;margin-left:.02em}
+.nl{margin-top:16px;font-size:44px;font-weight:600;line-height:1.35}
+#s4 .more{position:absolute;left:60px;right:60px;top:830px;text-align:center;font-size:31px;line-height:1.6;color:var(--mut);text-wrap:balance}
+#s4 .div{position:absolute;left:50%;top:388px;width:120px;margin-left:-60px;height:2px;background:rgba(55,230,255,.35)}
+
+/* end */
+#endc{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:4}
+#endc img{width:360px;height:auto}
+#endc .sl{margin-top:44px;font-family:'Sora',sans-serif;font-size:50px;font-weight:600;letter-spacing:-0.02em}
+#endc .ul{margin-top:18px;font-family:'Sora',sans-serif;font-size:36px;font-weight:600;color:var(--cy)}
+#endc .ar2{margin-top:30px;font-size:34px;font-weight:500;color:var(--mut)}
+#flash{position:absolute;left:540px;top:600px;width:0;height:0;z-index:3}
+</style>
+</head>
+<body>
+<div id="stage" dir="rtl">
+  <div id="bg"><div id="glow"></div><svg id="rings" class="abs" width="1080" height="1350" style="left:0;top:0"></svg></div>
+  <canvas id="grain" width="1080" height="1350"></canvas>
+
+  <header id="hdr">
+    <div class="lock"><img src="assets/logo_mark.png" alt=""><span class="bA">نبيه</span><span class="sep"></span><span class="bB">Nabeeh</span></div>
+    <div class="pill">قيد التشغيل · ديسمبر 2026</div>
+  </header>
+
+  <!-- 1 · hook -->
+  <section class="scene" id="s1">
+    <div class="kicker" id="s1k">نبيه الطبي · في بيئة التشغيل الفعلية</div>
+    <h1 class="h" id="s1a">لم يتّصل المريض بعد…</h1>
+    <h1 class="h cy" id="s1b" style="margin-top:0">لكنّ نبيه اتّصل به.</h1>
+    <div id="ph"><div class="rip" id="r1"></div><div class="rip" id="r2"></div><div class="rip" id="r3"></div><div class="ic core" id="core">{{icon:phone-outgoing}}</div></div>
+    <div id="callmeta"><div class="cl">مكالمة صادرة من نبيه إلى المريض</div><div class="tm" id="tm">00:00</div></div>
+  </section>
+
+  <!-- 2 · the update -->
+  <section class="scene" id="s2">
+    <div class="kicker" id="s2k">اتصال استباقي</div>
+    <h1 class="h" id="s2a">يتوقّع نبيه اتصال المريض،</h1>
+    <h1 class="h cy" id="s2b" style="margin-top:0">فيسبقه بالاتصال.</h1>
+    <div class="card" id="s2card">
+      <div class="callhead">
+        <div class="who"><div class="ic"><img src="assets/logo_mark.png" alt=""></div><span>نبيه</span></div>
+        <div class="link"><div class="lbl">مكالمة صادرة</div><svg id="cw" viewBox="0 0 400 100" width="100%" height="100" style="transform:scaleX(-1)"></svg></div>
+        <div class="who"><div class="ic">{{icon:user-round}}</div><span>المريض</span></div>
+      </div>
+      <div style="margin-top:24px">
+        <div class="urow" id="u1"><div class="ic">{{icon:calendar-check}}</div><div class="rt">تأكيد الموعد<small>أين وصل الطلب</small></div><div class="st"><span class="tag" id="p1">قيد المتابعة</span><div class="bar"><i id="bar"></i></div></div></div>
+        <div class="urow" id="u2"><div class="ic">{{icon:flask-conical}}</div><div class="rt">نتائج الفحوصات<small>وصلت النتائج</small></div><div class="st"><span class="tag" id="p2">{{icon:check}}جاهزة</span></div></div>
+        <div class="urow" id="u3"><div class="ic">{{icon:stethoscope}}</div><div class="rt">الطبيب<small>وصله التحديث</small></div><div class="st"><span class="tag" id="p3">{{icon:check}}تمّ إبلاغه</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · privacy -->
+  <section class="scene" id="s3">
+    <div class="kicker" id="s3k">الخصوصية في التصميم</div>
+    <h1 class="h" id="s3a" style="font-size:58px">بأقل قدر من البيانات الشخصية.</h1>
+    <p class="sub" id="s3s">لا يمرّ عبر الشبكة إلا ما يحتاجه الطلب، وتبقى البيانات الشخصية في نظام إدارة علاقات المرضى (<span class="lat">CRM</span>).</p>
+    <div class="card" id="s3card">
+      <div class="zone">
+        <div class="zt">{{icon:workflow}}يمرّ عبر الشبكة</div>
+        <div class="zh">ما يحتاجه الطلب فقط</div>
+        <div class="field" id="f1"><span>الطلب</span><b>نتيجة فحص</b></div>
+        <div class="field" id="f2"><span>الحالة</span><b class="cy">جاهزة</b></div>
+        <div class="zf" id="zf1">ما يكفي للخطوة التالية فقط.</div>
+      </div>
+      <div class="zone">
+        <div class="zt">{{icon:shield-check}}<span>يبقى في الـ<span class="lat">CRM</span></span></div>
+        <div class="zh">البيانات الشخصية</div>
+        <div class="masked" id="m1"><span class="lk" id="l1">{{icon:lock}}</span><i style="width:62%"></i></div>
+        <div class="masked" id="m2"><span class="lk" id="l2">{{icon:lock}}</span><i style="width:78%"></i></div>
+        <div class="masked" id="m3"><span class="lk" id="l3">{{icon:lock}}</span><i style="width:50%"></i></div>
+        <div class="zf" id="zf2">يتولّاها وكلاء داخليون في العيادات.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · numbers -->
+  <section class="scene" id="s4">
+    <div class="stat" id="st1" style="top:40px"><div class="num" id="n1">0</div><div class="nl">مكالمة شهرياً</div></div>
+    <div class="div" id="dv"></div>
+    <div class="stat" id="st2" style="top:430px"><div class="num" id="n2">0<span class="u">%</span></div><div class="nl">أقل حاجة إلى التدخّل البشري</div></div>
+    <div class="more" id="more">ونتوقّع المزيد مع ميزات جديدة لأتمتة خدمات المرضى والمراكز الصحية.</div>
+  </section>
+
+  <div id="endc"><img src="assets/logo_full.png" alt="نبيه"><div class="sl lat">More than answers. It acts.</div><div class="ul lat">nabeehagent.ai</div></div>
+
+  <footer id="ftr"><div class="rule"></div><div class="row"><span class="lat">More than answers. It acts.</span><span class="url lat">nabeehagent.ai</span></div></footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const eIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eBack = x => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const ramp = (t, t0, d) => clamp((t - t0) / d);
+
+// scene windows [in, out] (global seconds); each fades in over 0.5 s and out over 0.45 s
+const W = { s1: [0.0, 5.2], s2: [4.95, 12.75], s3: [12.55, 18.25], s4: [18.05, 21.95] };
+const DUR = 25.0;
+window.DUR = DUR;
+window.SEGMENTS = [["a1", 0, 5.1], ["a2", 5.1, 12.7], ["a3", 12.7, 18.2], ["a4", 18.2, 21.9], ["a5", 21.9, DUR]];
+
+function vis(t, w, fi = .5, fo = .45) {
+  if (t < w[0] || t > w[1]) return 0;
+  return Math.min(eOut((t - w[0]) / fi), eIO((w[1] - t) / fo));
+}
+function rise(el, a, dy = 26) { el.style.opacity = a; el.style.transform = `translateY(${(1 - a) * dy}px)`; }
+function pop(el, a) { el.style.opacity = clamp(a * 1.6); el.style.transform = `scale(${0.6 + 0.4 * eBack(a)})`; }
+
+function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+
+let seek;
+function init() {
+  // grain
+  const g = $('#grain').getContext('2d'); const im = g.createImageData(1080, 1350);
+  let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < im.data.length; i += 4) { const v = (r() * 255) | 0; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0);
+  // rings
+  const rings = $('#rings');
+  [150, 290, 430, 570, 710].forEach((rr, i) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', 0); c.setAttribute('cy', 620); c.setAttribute('r', rr); c.setAttribute('fill', 'none');
+    c.setAttribute('stroke', `rgba(55,230,255,${0.12 - i * 0.017})`); c.setAttribute('stroke-width', 1.5); rings.appendChild(c);
+  });
+  // call wave (s2)
+  const cw = $('#cw'); let h = '<line x1="14" y1="62" x2="380" y2="62" stroke="rgba(55,230,255,.55)" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>' +
+    '<path d="M372,50 L388,62 L372,74" fill="none" stroke="#37e6ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  for (let k = 0; k < 13; k++) h += `<rect class="cb" x="${128 + k * 12 - 3.5}" y="42" width="7" height="40" rx="3.5" fill="#37e6ff"/>`;
+  cw.innerHTML = h;
+  const bars = [...cw.querySelectorAll('.cb')];
+
+  const S = { s1: $('#s1'), s2: $('#s2'), s3: $('#s3'), s4: $('#s4') };
+  seek = function (t) {
+    // background drift
+    $('#glow').style.left = (900 - 1500 / 2 - 60 * Math.sin(t * 0.18)) + 'px';
+    $('#glow').style.top = (560 - 1500 / 2 + 40 * Math.cos(t * 0.15)) + 'px';
+    $('#rings').style.transform = `translateX(${1080 + 10 * Math.sin(t * .3)}px)`;
+    // chrome: header and footer give way to the end card
+    const endIn = ramp(t, 21.85, 0.55);
+    $('#hdr').style.opacity = 1 - endIn; $('#ftr').style.opacity = 1 - endIn;
+    $('#hdr').style.opacity *= eOut(ramp(t, 0, .4)); $('#ftr').style.opacity *= eOut(ramp(t, 0, .4));
+
+    for (const k in S) S[k].style.opacity = vis(t, W[k]);
+
+    // ---- s1
+    rise($('#s1k'), eOut(ramp(t, 0.2, .6)));
+    rise($('#s1a'), eOut(ramp(t, 0.4, .7)), 34);
+    rise($('#s1b'), eOut(ramp(t, 1.85, .7)), 34);
+    const core = $('#core'); const ca = eBack(ramp(t, 0.75, .7));
+    core.style.opacity = clamp(ramp(t, 0.75, .35)); core.style.transform = `scale(${0.7 + 0.3 * ca}) rotate(${Math.sin(t * 22) * (t > 1.0 && t < 4.6 ? 2.2 : 0) * (0.5 + 0.5 * Math.sin(t * 3.1))}deg)`;
+    ['#r1', '#r2', '#r3'].forEach((id, i) => {
+      const el = $(id); const p = ((t - 1.0 - i * 0.42) % 1.26 + 1.26) % 1.26 / 1.26;
+      const on = t > 1.0 + i * 0.42 && t < 4.9;
+      const rr = 125 + 210 * eOut(p);
+      el.style.width = el.style.height = 2 * rr + 'px'; el.style.left = el.style.top = -rr + 'px';
+      el.style.opacity = on ? (1 - p) * 0.55 : 0;
+    });
+    rise($('#callmeta'), eOut(ramp(t, 2.2, .6)), 20);
+    const secs = Math.max(0, Math.floor(t - 2.2));
+    $('#tm').textContent = '00:' + String(Math.min(secs, 59)).padStart(2, '0');
+
+    // ---- s2
+    rise($('#s2k'), eOut(ramp(t, 5.15, .6)));
+    rise($('#s2a'), eOut(ramp(t, 5.3, .7)), 30);
+    rise($('#s2b'), eOut(ramp(t, 5.85, .7)), 30);
+    rise($('#s2card'), eOut(ramp(t, 6.2, .8)), 60);
+    bars.forEach((b, k) => { const hh = 10 + 46 * Math.abs(Math.sin(t * 5.2 + k * 0.7)) * Math.sin(Math.PI * (k + .5) / 13); b.setAttribute('height', hh.toFixed(1)); b.setAttribute('y', (62 - hh / 2).toFixed(1)); });
+    [['#u1', 7.0], ['#u2', 8.3], ['#u3', 9.6]].forEach(([id, t0]) => rise($(id), eOut(ramp(t, t0, .6)), 22));
+    $('#bar').style.width = (68 * eIO(ramp(t, 7.25, 1.0))) + '%';
+    pop($('#p1'), ramp(t, 7.4, .45)); pop($('#p2'), ramp(t, 8.7, .45)); pop($('#p3'), ramp(t, 10.0, .45));
+
+    // ---- s3
+    rise($('#s3k'), eOut(ramp(t, 12.75, .6)));
+    rise($('#s3a'), eOut(ramp(t, 12.9, .7)), 30);
+    rise($('#s3s'), eOut(ramp(t, 13.35, .7)), 22);
+    rise($('#s3card'), eOut(ramp(t, 13.75, .8)), 60);
+    rise($('#f1'), eOut(ramp(t, 14.2, .5)), 16); rise($('#f2'), eOut(ramp(t, 14.45, .5)), 16);
+    [['#m1', '#l1', 14.9], ['#m2', '#l2', 15.3], ['#m3', '#l3', 15.7]].forEach(([m, l, t0]) => {
+      const a = eOut(ramp(t, t0, .5)); const el = $(m); el.style.opacity = a; el.style.transform = `translateX(${-(1 - a) * 60}px)`;
+      pop($(l), ramp(t, t0 + 0.25, .4));
+    });
+    rise($('#zf1'), eOut(ramp(t, 16.1, .6)), 14); rise($('#zf2'), eOut(ramp(t, 16.3, .6)), 14);
+
+    // ---- s4
+    const c1 = eIO(ramp(t, 18.45, 1.45)); $('#n1').innerHTML = fmt(40000 * c1) + (c1 > 0.999 ? '<span class="u">+</span>' : '');
+    rise($('#st1'), eOut(ramp(t, 18.3, .6)), 30);
+    rise($('#dv'), eOut(ramp(t, 19.6, .5)), 0);
+    const c2 = eIO(ramp(t, 19.7, 1.2)); $('#n2').innerHTML = Math.round(30 * c2) + '<span class="u">%</span>';
+    rise($('#st2'), eOut(ramp(t, 19.55, .6)), 30);
+    rise($('#more'), eOut(ramp(t, 20.75, .7)), 20);
+
+    // ---- end card
+    const e = ramp(t, 21.95, .9);
+    $('#endc').style.opacity = eOut(e) * (1 - 0.0 * ramp(t, DUR - 0.4, .4));
+    $('#endc img').style.transform = `scale(${0.86 + 0.14 * eBack(e)})`;
+    $('#endc .sl').style.opacity = eOut(ramp(t, 22.5, .6)); $('#endc .sl').style.transform = `translateY(${(1 - eOut(ramp(t, 22.5, .6))) * 20}px)`;
+    $('#endc .ul').style.opacity = eOut(ramp(t, 22.8, .6));
+  };
+  window.seek = seek;
+  seek(0);
+  window.READY = true;
+}
+document.fonts.ready.then(() => {
+  const imgs = [...document.images];
+  Promise.all(imgs.map(i => i.complete ? 1 : new Promise(r => { i.onload = r; i.onerror = r; }))).then(init);
+});
+</script>
+</body>
+</html>
