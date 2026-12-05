@@ -129,6 +129,16 @@ PANEL_BODY = {
 }
 
 
+PANEL_BODY_AR = {
+    "code": lambda: ('<div class="ph">{i}<span>برمجة</span></div><div class="blk y">عند النقر ▶</div>'
+                     '<div class="blk t">شغّل المحرك · 2 ث</div><div class="blk b">أضئ المصباح</div>').format(i=icon("code-xml")),
+    "ai": lambda: PANEL_BODY["ai"]().replace('<span class="lat">AI</span>', '<span>ذكاء اصطناعي</span>'),
+    "wave": lambda: PANEL_BODY["wave"]().replace('<span class="lat">sound</span>', '<span>صوت</span>'),
+    "chart": lambda: PANEL_BODY["chart"]().replace('<span class="lat">progress</span>', '<span>تقدّم</span>').replace('<svg', '<svg style="transform:scaleX(-1)"', 1),
+    "sensor": lambda: PANEL_BODY["sensor"]().replace('<span class="lat">sensor</span>', '<span>مستشعر</span>'),
+}
+
+
 def fx_html(fx, T, meta, lang):
     """The AI layer, in card px. Returns (html, heads)."""
     heads = head_boxes(T, meta)
@@ -220,8 +230,9 @@ def fx_html(fx, T, meta, lang):
             cb = to_card(T, [pnl["at"][0], pnl["at"][1], pnl["at"][0], pnl["at"][1]])
             cx, cy = cb[0], cb[1]
         pw = pnl.get("w", 190)
-        html.append(f'<div class="fx-item panel" data-n="panel{k}" style="left:{cx - pw / 2:.0f}px;top:{cy:.0f}px;width:{pw}px;'
-                    f'transform:translateY(-50%) rotate({pnl.get("tilt", 0)}deg)">{PANEL_BODY[pnl["type"]]()}</div>')
+        body = (PANEL_BODY_AR if rtl else PANEL_BODY)[pnl["type"]]()
+        html.append(f'<div class="fx-item panel{" ar" if rtl else ""}" data-n="panel{k}" style="left:{cx - pw / 2:.0f}px;top:{cy:.0f}px;width:{pw}px;'
+                    f'transform:translateY(-50%) rotate({pnl.get("tilt", 0)}deg)">{body}</div>')
 
     # sparkles anywhere off the heads
     sp = fx.get("sparkles", 0)
@@ -448,6 +459,11 @@ footer .row{display:flex;align-items:center;justify-content:space-between}
 .panel .bars.wv{align-items:center}
 .panel .bars.wv i{background:linear-gradient(180deg,#FFD79A,#FFB547)}
 .panel .spark{width:100%;height:auto;display:block}
+.panel.ar{direction:rtl;font-family:"Plex Arabic",sans-serif}
+.panel.ar .ph{letter-spacing:0;text-transform:none;font-size:17px;font-weight:700}
+.panel.ar .blk{font-size:16px;font-weight:700;padding:4px 10px}
+.panel.ar .blk.t,.panel.ar .blk.b{margin-left:0;margin-right:12px}
+.panel.ar .spark{transform:scaleX(-1)}
 """
 
 MOTIF = """<svg class="motif" aria-hidden="true" width="620" height="620" viewBox="0 0 620 620"><g fill="none" stroke="#182A57" stroke-width="2"><circle cx="310" cy="310" r="300"/><circle cx="310" cy="310" r="225"/><circle cx="310" cy="310" r="150"/><path d="M310 10 V160 M310 460 V610 M10 310 H160 M460 310 H610"/><path d="M98 98 L204 204 M522 98 L416 204 M98 522 L204 416 M522 522 L416 416"/></g></svg>"""
