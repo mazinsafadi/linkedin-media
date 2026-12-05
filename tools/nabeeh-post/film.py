@@ -38,6 +38,9 @@ def open_page(p, page):
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(f"file://{build(page)}")
     pg.wait_for_function("window.READY === true", timeout=20000)
+    size = pg.evaluate("(() => { const s = document.querySelector('#stage'); return s ? [s.offsetWidth, s.offsetHeight] : [1080, 1350]; })()")
+    if size != [1080, 1350]:
+        pg.set_viewport_size({"width": size[0], "height": size[1]})   # e.g. 1080x1920 reels
     return b, pg, errs
 
 

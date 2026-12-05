@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>AI Academy MENA reel</title>
+<style>
+@font-face{font-family:"Plex Arabic";font-weight:500;src:url("node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Plex Arabic";font-weight:700;src:url("node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Grotesk";font-weight:500;src:url("node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Grotesk";font-weight:700;src:url("node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2") format("woff2")}
+:root{--navy:#0B1530;--teal:#2EE6C5;--amber:#FFB547;--ink:#F4F7FF;--mut:#A9B6D3}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--navy);color:var(--ink);font-family:"Plex Arabic","Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+.lat{font-family:"Grotesk",sans-serif;direction:ltr;unicode-bidi:isolate}
+#ph{position:absolute;left:0;top:0;transform-origin:0 0}
+#ph img{display:block;width:100%;height:100%}
+#shadeTop{position:absolute;left:0;right:0;top:0;height:680px;background:linear-gradient(180deg,rgba(11,21,48,.94) 0%,rgba(11,21,48,.8) 42%,rgba(11,21,48,.28) 78%,rgba(11,21,48,0) 100%)}
+#shadeBot{position:absolute;left:0;right:0;bottom:0;height:600px;background:linear-gradient(0deg,rgba(11,21,48,.96) 0%,rgba(11,21,48,.82) 42%,rgba(11,21,48,.25) 80%,rgba(11,21,48,0) 100%)}
+#fx{position:absolute;left:0;top:0}
+.brand{position:absolute;right:72px;top:84px;display:flex;align-items:center;gap:20px;z-index:4}
+.brand .logo{width:96px;height:96px;border-radius:26px;background:#000C7C;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(46,230,197,.45),0 0 30px rgba(46,230,197,.3)}
+.brand .logo img{width:92%;height:auto}
+.brand .n1{font-family:"Grotesk";font-weight:700;font-size:36px;direction:ltr;text-align:right}
+.brand .n2{font-weight:500;font-size:26px;color:var(--mut)}
+#txt{position:absolute;right:72px;left:72px;top:250px;z-index:4}
+.kicker{font-size:36px;font-weight:500;color:var(--teal);line-height:1.4}
+h1{margin:14px 0 0;font-size:98px;font-weight:700;line-height:1.28;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+#lbl{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;background:rgba(11,21,48,.88);border:2px solid var(--teal);color:var(--ink);font-size:32px;font-weight:500;white-space:nowrap;box-shadow:0 0 30px rgba(46,230,197,.35);z-index:3}
+#lbl svg{width:34px;height:34px;color:var(--teal)}
+#holo{position:absolute;width:0;height:0;z-index:3}
+#holo .beam{position:absolute;left:-60px;width:120px;background:linear-gradient(0deg,rgba(46,230,197,.38),rgba(46,230,197,0));clip-path:polygon(35% 100%,65% 100%,100% 0,0 0)}
+#holo .orb{position:absolute;left:-58px;width:116px;height:116px;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(18,40,80,.95),rgba(11,21,48,.95));border:2.5px solid var(--teal);box-shadow:0 0 40px rgba(46,230,197,.6);display:flex;align-items:center;justify-content:center;color:var(--teal)}
+#holo .orb svg{width:56px;height:56px}
+#chips{position:absolute;right:72px;left:72px;bottom:300px;display:flex;flex-wrap:wrap;gap:20px;justify-content:flex-start;z-index:4}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:16px 30px;border-radius:999px;background:rgba(46,230,197,.13);border:2px solid rgba(46,230,197,.6);font-size:38px;font-weight:500;opacity:0}
+.chip.am{background:rgba(255,181,71,.13);border-color:rgba(255,181,71,.65)}
+.chip svg{width:40px;height:40px;color:var(--teal)}
+.chip.am svg{color:var(--amber)}
+#foot{position:absolute;right:72px;left:72px;bottom:150px;display:flex;align-items:center;justify-content:space-between;font-size:34px;z-index:4}
+#foot .cta{padding:14px 28px;border-radius:18px;background:var(--teal);color:var(--navy);font-weight:700}
+#foot .site{color:var(--teal);font-weight:700;font-size:36px}
+#end{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#14306b 0%,#0B1530 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;z-index:6;text-align:center}
+#end .logo{width:250px;height:250px;border-radius:64px;background:#000C7C;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(46,230,197,.5),0 0 80px rgba(46,230,197,.35)}
+#end .logo img{width:92%}
+#end .n1{margin-top:44px;font-family:"Grotesk";font-weight:700;font-size:64px;direction:ltr}
+#end .n2{margin-top:6px;font-size:42px;color:var(--mut);font-weight:500}
+#end .l1{margin-top:90px;font-size:56px;font-weight:700}
+#end .l2{margin-top:34px;padding:20px 44px;border-radius:24px;background:var(--teal);color:var(--navy);font-size:54px;font-weight:700}
+#end .l3{margin-top:34px;font-size:52px;color:var(--teal);font-weight:700}
+</style>
+</head>
+<body>
+<div id="stage" dir="rtl">
+  <div id="ph"><img id="img" src="../../academy/photos/{{PHOTO}}.jpg" alt=""></div>
+  <div id="shadeTop"></div><div id="shadeBot"></div>
+  <svg id="fx" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <div id="holo"><div class="beam"></div><div class="orb">{{icon:{{HOLO}}}}</div></div>
+  <div id="lbl">{{icon:{{OBJICON}}}}<span>{{OBJLABEL}}</span></div>
+  <div class="brand"><div class="logo"><img src="logo.png" alt=""></div><div><div class="n1">AI Academy MENA</div><div class="n2">أكاديمية الذكاء الاصطناعي</div></div></div>
+  <div id="txt"><div class="kicker" id="k">{{KICKER}}</div><h1 id="h1">{{H1}}</h1></div>
+  <div id="chips">{{CHIPS}}</div>
+  <div id="foot"><span class="cta">للتواصل <b class="lat">054-878-8550</b></span><span class="site lat">aiaj.xyz</span></div>
+  <div id="end"><div class="logo"><img src="logo.png" alt=""></div><div class="n1">AI Academy MENA</div><div class="n2">أكاديمية الذكاء الاصطناعي</div>
+    <div class="l1">احجزوا ورشة تعريفية لمدرستكم</div><div class="l2">للتواصل <span class="lat">054-878-8550</span></div><div class="l3 lat">aiaj.xyz</div></div>
+</div>
+<script>
+const D = {{DATA}};
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const eIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eBack = x => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const ramp = (t, t0, d) => clamp((t - t0) / d);
+const DUR = 13.0;
+window.DUR = DUR;
+window.SEGMENTS = [["a1", 0, 4.5], ["a2", 4.5, 9.0], ["a3", 9.0, DUR]];
+function rise(el, a, dy = 30) { el.style.opacity = a; el.style.transform = `translateY(${(1 - a) * dy}px)`; }
+
+function init() {
+  const img = $('#img'); const iw = img.naturalWidth, ih = img.naturalHeight;
+  const s0 = Math.max(1080 / iw, 1920 / ih);
+  const chips = [...document.querySelectorAll('.chip')];
+  const fx = $('#fx');
+  // sparkles
+  let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const sp = [];
+  for (let i = 0; i < 26; i++) sp.push({x: 60 + rnd() * 960, y: 700 + rnd() * 800, r: 2 + rnd() * 3.5, ph: rnd() * 6.28, sp: 0.6 + rnd() * 1.2});
+  function cam(t) {
+    const z = 1.0 + 0.13 * eIO(clamp(t / 9.6));
+    const s = s0 * z, W = iw * s, H = ih * s;
+    // keep the focus point a little above the centre, clamp so the photo always covers the frame
+    const fx0 = D.focus[0], fy0 = D.focus[1];
+    let ox = 540 - fx0 * W, oy = 1000 - fy0 * H;
+    ox = Math.min(0, Math.max(1080 - W, ox)); oy = Math.min(0, Math.max(1920 - H, oy));
+    return {s, W, H, ox, oy};
+  }
+  window.seek = function (t) {
+    const c = cam(t);
+    const ph = $('#ph'); ph.style.width = c.W + 'px'; ph.style.height = c.H + 'px';
+    ph.style.transform = `translate(${c.ox}px,${c.oy}px)`;
+    // text
+    // the hook is on screen from the first frame (it is the reel's cover); a gentle settle only
+    $('#k').style.opacity = 1; $('#h1').style.opacity = 1;
+    $('#h1').style.transform = `scale(${1.04 - 0.04 * eOut(ramp(t, 0, .8))})`; $('#h1').style.transformOrigin = '100% 0';
+    // object frame
+    const b = D.box; const x0 = c.ox + b[0] * c.W, y0 = c.oy + b[1] * c.H, x1 = c.ox + b[2] * c.W, y1 = c.oy + b[3] * c.H;
+    const pad = 14, X0 = Math.max(24, x0 - pad), Y0 = y0 - pad, X1 = Math.min(1056, x1 + pad), Y1 = y1 + pad;
+    const g = eOut(ramp(t, 1.2, .8)); const L = Math.min(70, (X1 - X0) / 3, (Y1 - Y0) / 3) * g;
+    const a = clamp(ramp(t, 1.2, .3)) * (1 - ramp(t, 9.3, .4));
+    let svg = '';
+    if (a > 0) {
+      const st = `stroke="#2EE6C5" stroke-width="6" stroke-linecap="round" fill="none" opacity="${a}"`;
+      svg += `<path d="M${X0},${Y0 + L} L${X0},${Y0} L${X0 + L},${Y0} M${X1 - L},${Y0} L${X1},${Y0} L${X1},${Y0 + L} M${X1},${Y1 - L} L${X1},${Y1} L${X1 - L},${Y1} M${X0 + L},${Y1} L${X0},${Y1} L${X0},${Y1 - L}" ${st}/>`;
+      svg += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="rgba(46,230,197,${0.07 * a})" stroke="rgba(46,230,197,${0.35 * a})" stroke-width="1.5"/>`;
+      const sc = ((t - 1.6) % 1.6 + 1.6) % 1.6 / 1.6;
+      if (t > 1.6) { const yy = Y0 + (Y1 - Y0) * sc; svg += `<line x1="${X0 + 6}" y1="${yy}" x2="${X1 - 6}" y2="${yy}" stroke="rgba(46,230,197,${0.75 * a})" stroke-width="4"/><rect x="${X0 + 6}" y="${yy - 40}" width="${X1 - X0 - 12}" height="40" fill="url(#sg)" opacity="${a}"/>`; }
+    }
+    for (const p of sp) { const tw = 0.5 + 0.5 * Math.sin(t * 3 * p.sp + p.ph); const aa = clamp(ramp(t, 0.8, 1)) * (1 - ramp(t, 9.3, .4)) * (0.25 + 0.75 * tw);
+      svg += `<circle cx="${p.x}" cy="${p.y - t * 6 * p.sp}" r="${p.r}" fill="#CFFFF5" opacity="${(aa * 0.8).toFixed(2)}"/>`; }
+    fx.innerHTML = '<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2EE6C5" stop-opacity="0"/><stop offset="1" stop-color="#2EE6C5" stop-opacity=".28"/></linearGradient></defs>' + svg;
+    // label under the frame (or above it if there is no room)
+    const lbl = $('#lbl'); const lw = lbl.offsetWidth; const la = eBack(ramp(t, 1.8, .5)) * (1 - ramp(t, 9.3, .4));
+    let lx = Math.min(1080 - 48 - lw, Math.max(48, (X0 + X1) / 2 - lw / 2)); let ly = Y1 + 18; if (ly > 1460) ly = Y0 - 90;
+    lbl.style.left = lx + 'px'; lbl.style.top = ly + 'px'; lbl.style.opacity = clamp(la * 1.4); lbl.style.transform = `scale(${0.7 + 0.3 * la})`;
+    // hologram rising from the top of the object
+    const h = $('#holo'); const ha = D.holo === false ? 0 : eOut(ramp(t, 2.4, .8)) * (1 - ramp(t, 9.3, .4)); const hh = 120 * ha;
+    h.style.left = ((X0 + X1) / 2 + (D.holo_dx || 0)) + 'px'; h.style.top = Math.max(900, Y0) + 'px'; h.style.opacity = ha;
+    h.querySelector('.beam').style.top = (-hh) + 'px'; h.querySelector('.beam').style.height = hh + 'px';
+    const orb = h.querySelector('.orb'); orb.style.top = (-hh - 116 + 6 * Math.sin(t * 2.4)) + 'px';
+    // chips
+    chips.forEach((ch, i) => { const v = eBack(ramp(t, 4.0 + i * 0.6, .5)); ch.style.opacity = clamp(v * 1.5); ch.style.transform = `scale(${0.6 + 0.4 * v})`; });
+    // end card
+    const e = eOut(ramp(t, 9.4, .7)); $('#end').style.opacity = e;
+    $('#end .logo').style.transform = `scale(${0.8 + 0.2 * eBack(ramp(t, 9.5, .7))})`;
+    [['.l1', 10.0], ['.l2', 10.4], ['.l3', 10.8]].forEach(([s, t0]) => rise($('#end ' + s), eOut(ramp(t, t0, .5)), 30));
+  };
+  seek(0);
+  window.READY = true;
+}
+document.fonts.ready.then(() => { const im = $('#img'); if (im.complete) init(); else im.onload = init; });
+</script>
+</body>
+</html>

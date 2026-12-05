@@ -64,3 +64,17 @@ are blurred school names or crests, yellow dashed boxes are suggestions that wer
 For every face without an outline, add its box to `faces_manual` in the JSON (fractions of the
 image) and run again from the ORIGINAL photo. Add `objects` to the JSON for the effects. Keep
 the original outside the repository.
+
+## Daily Facebook videos (reels)
+
+```bash
+python3 reel.py KEY --stills   # stills at 0, 3.2 and 6 s to check before filming
+python3 reel.py KEY            # out/reel-KEY.mp4: 1080x1920, 13 s, with music (reel_audio.py)
+python3 reel.py all
+```
+
+`REELS` in reel.py holds one entry per video: a photo from `academy/photos/`, the object to frame
+(`obj`, from the photo's JSON), the focus point of the slow zoom, the hologram icon (`show_holo=False`
+or `holo_dx` keeps it off a person's head), the Arabic headline and three chips. The reel ends on the
+contact card. Filmed with `tools/nabeeh-post/film.py`. Check stills and frames from the finished MP4:
+no face visible, no effect on a head.

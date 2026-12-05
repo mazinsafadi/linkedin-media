@@ -4,3 +4,6 @@ src/
 post_*.html
 package-lock.json
 __pycache__/
+reel_*.html
+*.built.html
+!reel_template.html

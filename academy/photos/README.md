@@ -23,20 +23,20 @@ Use a photo that is not used yet, and add your use to this table in the same com
 |---|---|---|
 | `lab-wide-electronics.jpg` | Whole class around the electronics table | 2026-12-02: `academy-labs-en.jpg`, `academy-labs-electronics-facebook-ar.jpg` |
 | `lab-wide-lego.jpg` | Students building LEGO WeDo robots at the tables | 2026-12-02: `academy-labs-ar.jpg` |
-| `group-circuit-board.jpg` | Group showing a light-sensor circuit | not used yet |
+| `group-circuit-board.jpg` | Group showing a light-sensor circuit | 2026-12-06: `academy-reel-team-light-facebook-ar.mp4` (video) |
 | `girls-circuit-board.jpg` | Three girls holding a light-sensor circuit | not used yet |
-| `girls-wedo-robot-tablet.jpg` | Girls with a LEGO robot and the build guide on a tablet | not used yet |
+| `girls-wedo-robot-tablet.jpg` | Girls with a LEGO robot and the build guide on a tablet | 2026-12-06: `academy-reel-tablet-robot-facebook-ar.mp4` (video) |
 | `girls-sound-kit-show.jpg` | Three girls showing a sound-sensor kit | 2026-12-06: `academy-sound-facebook-ar.jpg` |
 | `girls-sound-kit-build.jpg` | Girls building a sound-sensor kit | not used yet |
-| `boys-electronics-table.jpg` | Boys working with electronics kits | not used yet |
+| `boys-electronics-table.jpg` | Boys working with electronics kits | 2026-12-06: `academy-reel-electronics-boys-facebook-ar.mp4` (video) |
 | `boys-rangefinder-robot.jpg` | Boys with an ultrasonic rangefinder robot | 2026-12-06: `academy-rangefinder-facebook-ar.jpg` |
 | `girls-snap-circuit-table.jpg` | Girls building a snap circuit | 2026-12-06: `academy-snap-circuit-facebook-ar.jpg` |
 | `lego-wedo-table.jpg` | LEGO WeDo tray and build guide on the table | not used yet |
-| `lego-wedo-bins.jpg` | LEGO bins with students around | not used yet |
-| `lego-wedo-tablet.jpg` | LEGO WeDo tray and tablet, close up | not used yet |
+| `lego-wedo-bins.jpg` | LEGO bins with students around | 2026-12-06: `academy-reel-lego-bins-facebook-ar.mp4` (video) |
+| `lego-wedo-tablet.jpg` | LEGO WeDo tray and tablet, close up | 2026-12-06: `academy-reel-lego-tablet-facebook-ar.mp4` (video) |
 | `circuit-light-sensor.jpg` | Light-sensor circuit close up (228 lux) | 2026-12-06: `academy-light-facebook-ar.jpg` |
-| `hands-sound-kit.jpg` | Hands wiring a sound-sensor kit | not used yet |
-| `girl-wedo-robot-1.jpg` | Student holding her LEGO robot | not used yet |
+| `hands-sound-kit.jpg` | Hands wiring a sound-sensor kit | 2026-12-06: `academy-reel-sound-hands-facebook-ar.mp4` (video) |
+| `girl-wedo-robot-1.jpg` | Student holding her LEGO robot | 2026-12-06: `academy-reel-robot-girl-facebook-ar.mp4` (video) |
 | `girl-wedo-robot-2.jpg` | Student holding her LEGO robot | not used yet |
 | `workshop-robotics.jpg` | Robotics workshop (from the Facebook page) | 2026-11-28: `academy-innovators-en.jpg`, `academy-innovators-facebook-ar.jpg` |
 | `class-what-is-ai.jpg` | "What is AI?" class (from the Facebook page) | 2026-11-28: `academy-future-scientists-linkedin-ar.jpg`, `academy-future-scientists-facebook-ar.jpg` |
