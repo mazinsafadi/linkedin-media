@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nabeeh · every flow, end to end</title>
+<style>
+@font-face{font-family:"Sora";font-weight:100 800;src:url("node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2") format("woff2");}
+@font-face{font-family:"Readex Pro";font-weight:160 700;src:url("node_modules/@fontsource-variable/readex-pro/files/readex-pro-arabic-wght-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;}
+:root{--bg:#05070d;--ink:#f2f6ff;--cy:#37e6ff;--cy2:#7fe9ff;--mut:#a3b3cc;--dim:#7d8ca6;--card:#0a0f1c;--line:rgba(120,180,255,.18);--am:#ffb547;--rd:#ff5d6c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+#stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Sora',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.ar{font-family:'Readex Pro',sans-serif}
+.arw svg{width:.85em;height:.85em;vertical-align:-0.1em;stroke-width:2.4;color:var(--cy)}
+.cy{color:var(--cy)}
+.abs{position:absolute}
+#glow{position:absolute;width:1500px;height:1500px;border-radius:50%;background:radial-gradient(circle,rgba(27,108,255,.15) 0%,rgba(40,170,255,.05) 34%,rgba(5,7,13,0) 64%)}
+#grain{position:absolute;inset:0;opacity:.022;pointer-events:none}
+
+/* chrome */
+#hdr{position:absolute;left:80px;right:80px;top:80px;height:58px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.lock{display:flex;align-items:center;gap:16px}
+.lock img{height:58px;width:auto;display:block}
+.lock .bB{font-size:34px;font-weight:700;letter-spacing:-0.02em;color:var(--cy);line-height:1}
+.lock .sep{width:2px;height:34px;background:rgba(120,180,255,.35)}
+.lock .bA{font-family:'Readex Pro',sans-serif;font-size:40px;font-weight:600;line-height:1}
+.pill{padding:9px 24px;border:1.5px solid rgba(55,230,255,.5);border-radius:999px;font-size:21px;font-weight:500;color:var(--cy2);white-space:nowrap}
+#ftr{position:absolute;left:80px;right:80px;bottom:80px;z-index:5}
+#ftr .rule{height:1px;background:var(--line);margin-bottom:26px}
+#ftr .row{display:flex;align-items:center;justify-content:space-between;font-size:26px;font-weight:600;line-height:1.25}
+#ftr .url{color:var(--cy)}
+
+/* scenes */
+.scene{position:absolute;left:80px;right:80px;top:196px;bottom:180px;opacity:0}
+.kicker{font-size:26px;font-weight:500;color:var(--cy2);line-height:1.4;letter-spacing:.01em}
+.h{margin:12px 0 0;font-size:62px;font-weight:600;line-height:1.22;letter-spacing:-0.02em;text-wrap:balance}
+.sub{margin:18px 0 0;font-size:30px;font-weight:400;line-height:1.55;color:var(--mut);text-wrap:balance}
+.ic{display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 50% 35%,#13203d,#0a0f1c 72%);border:2px solid rgba(55,230,255,.75);color:var(--cy)}
+.ic svg{width:46%;height:46%;stroke-width:1.7}
+.card{position:absolute;background:linear-gradient(180deg,rgba(16,26,50,.94),rgba(9,14,27,.94));border:1.5px solid rgba(120,180,255,.2);border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-size:20px;font-weight:600;line-height:1.1;white-space:nowrap;background:rgba(55,230,255,.12);color:var(--cy);border:1.5px solid rgba(55,230,255,.45)}
+.tag svg{width:20px;height:20px;stroke-width:2.6}
+.tag.am{background:rgba(255,181,71,.12);color:var(--am);border-color:rgba(255,181,71,.55)}
+.tag.rd{background:rgba(255,93,108,.14);color:var(--rd);border-color:rgba(255,93,108,.6)}
+.tag.gy{background:rgba(163,179,204,.08);color:var(--dim);border-color:rgba(163,179,204,.3)}
+
+/* s1 */
+#net{position:absolute;left:0;top:0;width:920px;height:974px}
+#core{position:absolute;left:350px;top:510px;width:220px;height:220px;box-shadow:0 0 90px rgba(55,230,255,.35)}
+#core svg{width:44%;height:44%}
+.node{position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px;width:200px;margin-left:-100px;opacity:0}
+.node .ic{width:104px;height:104px;border-width:1.5px}
+.node span{font-size:22px;font-weight:500;color:var(--mut);white-space:nowrap}
+
+/* s2 */
+#s2card{left:0;right:0;top:220px;height:720px;padding:30px 32px}
+.chead{display:flex;align-items:center;justify-content:space-between;font-size:24px;font-weight:600}
+.chead .t{display:flex;align-items:center;gap:12px}
+.chead .t svg{width:30px;height:30px;color:var(--cy)}
+.chead .n{font-size:20px;font-weight:500;color:var(--dim)}
+.stages{display:flex;margin:22px 0 4px 352px;width:330px;justify-content:space-between;font-size:16px;font-weight:600;color:var(--dim);letter-spacing:.02em;text-transform:uppercase}
+.stages span{width:0;display:flex;justify-content:center;white-space:nowrap}
+.lane{display:flex;align-items:center;height:112px;border-top:1px solid rgba(120,180,255,.12);opacity:0}
+.lane .ic{width:60px;height:60px;flex:none;border-width:1.5px}
+.lane .nm{width:258px;margin-left:18px;font-size:25px;font-weight:600;line-height:1.25}
+.track{position:relative;width:330px;height:40px;margin:0 16px 0 16px;flex:none}
+.track .base{position:absolute;left:0;right:0;top:19px;height:2px;background:rgba(163,179,204,.22)}
+.track .fill{position:absolute;left:0;top:18px;height:4px;border-radius:2px;background:var(--cy)}
+.track .dot{position:absolute;top:12px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#0a0f1c;border:2px solid rgba(163,179,204,.45)}
+.track .tok{position:absolute;top:6px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--cy);box-shadow:0 0 22px rgba(55,230,255,.8)}
+.track .halo{position:absolute;top:20px;width:0;height:0}
+.track .halo i{position:absolute;border-radius:50%;border:2px solid var(--rd)}
+.lane .st{flex:1;display:flex;justify-content:flex-end}
+
+/* s3 */
+#s3card{left:0;right:0;top:300px;height:640px;padding:36px 40px}
+.dhead{display:flex;align-items:center;gap:20px}
+.dhead .ic{width:84px;height:84px;flex:none}
+.dhead .tt{flex:1;font-size:32px;font-weight:600;line-height:1.25}
+.dhead .tt small{display:block;margin-top:6px;font-size:22px;font-weight:400;color:var(--mut)}
+.steps{position:relative;margin-top:30px;padding-left:4px}
+.step{position:relative;display:flex;align-items:center;gap:22px;height:84px;opacity:0}
+.step .mk{width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(163,179,204,.4);color:var(--dim);background:#0a0f1c}
+.step .mk svg{width:24px;height:24px;stroke-width:2.6}
+.step.ok .mk{border-color:var(--cy);color:var(--cy);background:rgba(55,230,255,.1)}
+.step.bad .mk{border-color:var(--rd);color:var(--rd);background:rgba(255,93,108,.12)}
+.step .tx{flex:1;font-size:28px;font-weight:500}
+.step.todo .tx{color:var(--dim)}
+.step.bad .tx{color:var(--ink);font-weight:600}
+.vline{position:absolute;left:26px;top:42px;width:2px;background:rgba(163,179,204,.25)}
+#s3foot{position:absolute;left:40px;right:40px;bottom:34px;font-size:24px;line-height:1.5;color:var(--mut);opacity:0}
+
+/* s4 */
+#chain{position:absolute;left:0;right:0;top:380px;height:300px}
+.org{position:absolute;top:0;width:180px;margin-left:-90px;display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0}
+.org .ic{width:120px;height:120px}
+.org span{font-size:23px;font-weight:500;line-height:1.3;text-align:center;color:var(--ink)}
+#s4 .more{position:absolute;left:40px;right:40px;top:740px;text-align:center;font-size:31px;line-height:1.55;color:var(--mut);text-wrap:balance}
+
+/* end */
+#endc{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:4}
+#endc img{width:360px;height:auto}
+#endc .sl{margin-top:44px;font-size:50px;font-weight:600;letter-spacing:-0.02em}
+#endc .ul{margin-top:18px;font-size:36px;font-weight:600;color:var(--cy)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"><div id="glow"></div><svg id="rings" class="abs" width="1080" height="1350" style="left:0;top:0"></svg></div>
+  <canvas id="grain" width="1080" height="1350"></canvas>
+
+  <header id="hdr">
+    <div class="lock"><img src="assets/logo_mark.png" alt=""><span class="bB">Nabeeh</span><span class="sep"></span><span class="bA">نبيه</span></div>
+    <div class="pill">In production · Dec 2026</div>
+  </header>
+
+  <!-- 1 · hook -->
+  <section class="scene" id="s1">
+    <div class="kicker" id="s1k">Nabeeh Medical · executive dashboard</div>
+    <h1 class="h" id="s1a">Every patient request is a flow.</h1>
+    <h1 class="h cy" id="s1b" style="margin-top:0">Executives see every one.</h1>
+    <svg id="net" viewBox="0 0 920 974"></svg>
+    <div class="ic" id="core">{{icon:layout-dashboard}}</div>
+    <div class="node" id="nd0" style="left:100px;top:470px"><div class="ic">{{icon:phone}}</div><span>Calls</span></div>
+    <div class="node" id="nd1" style="left:820px;top:470px"><div class="ic">{{icon:message-circle}}</div><span>WhatsApp</span></div>
+    <div class="node" id="nd2" style="left:150px;top:720px"><div class="ic">{{icon:calendar-check}}</div><span>Appointments</span></div>
+    <div class="node" id="nd3" style="left:770px;top:720px"><div class="ic">{{icon:flask-conical}}</div><span>Lab results</span></div>
+    <div class="node" id="nd4" style="left:460px;top:800px"><div class="ic">{{icon:hospital}}</div><span>Hospital requests</span></div>
+  </section>
+
+  <!-- 2 · the dashboard -->
+  <section class="scene" id="s2">
+    <div class="kicker" id="s2k">Executive dashboard</div>
+    <h1 class="h" id="s2a">Every flow, end to end.</h1>
+    <div class="card" id="s2card">
+      <div class="chead"><div class="t">{{icon:layout-dashboard}}Patient request flows</div><div class="n">Illustration</div></div>
+      <div class="stages"><span>Received</span><span>Routed</span><span>In progress</span><span>Done</span></div>
+      <div class="lane" id="ln0"><div class="ic">{{icon:calendar-check}}</div><div class="nm">Appointment confirmation</div><div class="track"></div><div class="st"><span class="tag">{{icon:check}}On track</span></div></div>
+      <div class="lane" id="ln1"><div class="ic">{{icon:flask-conical}}</div><div class="nm">Lab results to the patient</div><div class="track"></div><div class="st"><span class="tag">{{icon:check}}On track</span></div></div>
+      <div class="lane" id="ln2"><div class="ic">{{icon:hospital}}</div><div class="nm">Center <span class="arw">{{icon:arrow-right}}</span> hospital lab request</div><div class="track"></div><div class="st"><span class="tag" id="tg2">{{icon:check}}On track</span></div></div>
+      <div class="lane" id="ln3"><div class="ic">{{icon:phone-outgoing}}</div><div class="nm">Callback to the patient</div><div class="track"></div><div class="st"><span class="tag">{{icon:check}}On track</span></div></div>
+      <div class="lane" id="ln4"><div class="ic">{{icon:message-circle}}</div><div class="nm">WhatsApp request</div><div class="track"></div><div class="st"><span class="tag" id="tg4">{{icon:check}}On track</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3 · where it stopped -->
+  <section class="scene" id="s3">
+    <div class="kicker" id="s3k">Where a flow stopped</div>
+    <h1 class="h" id="s3a">And where one is stuck <span class="cy">or badly delayed.</span></h1>
+    <div class="card" id="s3card">
+      <div class="dhead"><div class="ic">{{icon:hospital}}</div><div class="tt">Center <span class="arw">{{icon:arrow-right}}</span> hospital lab request<small>A medical center's request to a hospital lab</small></div><span class="tag rd" id="s3tag">{{icon:octagon-alert}}Stuck</span></div>
+      <div class="steps">
+        <div class="vline" id="vl"></div>
+        <div class="step ok" id="sp0"><div class="mk">{{icon:check}}</div><div class="tx">Request received</div></div>
+        <div class="step ok" id="sp1"><div class="mk">{{icon:check}}</div><div class="tx">Routed to the hospital lab</div></div>
+        <div class="step bad" id="sp2"><div class="mk">{{icon:octagon-alert}}</div><div class="tx">Waiting for the lab</div><span class="tag rd">Stuck here</span></div>
+        <div class="step todo" id="sp3"><div class="mk">{{icon:circle-dashed}}</div><div class="tx">Result back to the center</div></div>
+        <div class="step todo" id="sp4"><div class="mk">{{icon:circle-dashed}}</div><div class="tx">Patient updated</div></div>
+      </div>
+      <div id="s3foot">The dashboard shows the exact step where a flow stopped.</div>
+    </div>
+  </section>
+
+  <!-- 4 · one network -->
+  <section class="scene" id="s4">
+    <div class="kicker" id="s4k">In production</div>
+    <h1 class="h" id="s4a">One network. <span class="cy">One view.</span></h1>
+    <svg id="chainl" class="abs" width="920" height="300" style="left:0;top:380px"></svg>
+    <div id="chain">
+      <div class="org" id="o0" style="left:92px"><div class="ic">{{icon:building-2}}</div><span>Medical centers</span></div>
+      <div class="org" id="o1" style="left:276px"><div class="ic">{{icon:stethoscope}}</div><span>Clinics</span></div>
+      <div class="org" id="o2" style="left:460px"><div class="ic">{{icon:hospital}}</div><span>Hospitals</span></div>
+      <div class="org" id="o3" style="left:644px"><div class="ic">{{icon:building}}</div><span>External hospitals</span></div>
+      <div class="org" id="o4" style="left:828px"><div class="ic">{{icon:flask-conical}}</div><span>Labs</span></div>
+    </div>
+    <div class="more" id="more">Every request between them, followed from the first step to the last.</div>
+  </section>
+
+  <div id="endc"><img src="assets/logo_full.png" alt="Nabeeh"><div class="sl">More than answers. It acts.</div><div class="ul">nabeehagent.ai</div></div>
+
+  <footer id="ftr"><div class="rule"></div><div class="row"><span>More than answers. It acts.</span><span class="url">nabeehagent.ai</span></div></footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const eIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eBack = x => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const ramp = (t, t0, d) => clamp((t - t0) / d);
+
+const W = { s1: [0.0, 5.15], s2: [4.9, 12.75], s3: [12.55, 18.25], s4: [18.05, 21.95] };
+const DUR = 24.0;
+window.DUR = DUR;
+window.SEGMENTS = [["a1", 0, 5.0], ["a2", 5.0, 12.7], ["a3", 12.7, 18.2], ["a4", 18.2, 21.9], ["a5", 21.9, DUR]];
+
+function vis(t, w, fi = .5, fo = .45) {
+  if (t < w[0] || t > w[1]) return 0;
+  return Math.min(eOut((t - w[0]) / fi), eIO((w[1] - t) / fo));
+}
+function rise(el, a, dy = 26) { el.style.opacity = a; el.style.transform = `translateY(${(1 - a) * dy}px)`; }
+function pop(el, a) { el.style.opacity = clamp(a * 1.6); el.style.transform = `scale(${0.6 + 0.4 * eBack(a)})`; }
+
+// lanes: where each token ends (0..3 = Received..Done), when it starts and how fast, and its final state
+const LANES = [
+  { to: 3, t0: 6.9, sp: 1.25, st: 'ok' },
+  { to: 3, t0: 7.2, sp: 1.15, st: 'ok' },
+  { to: 2, t0: 7.5, sp: 1.2, st: 'stuck' },
+  { to: 2.62, t0: 7.8, sp: 1.0, st: 'ok' },
+  { to: 1.35, t0: 8.1, sp: 0.42, st: 'late' },
+];
+const STX = [0, 110, 220, 330];
+const CORE = [460, 620], NODES = [[100, 522], [820, 522], [150, 772], [770, 772], [460, 852]];
+
+let seek;
+function init() {
+  const g = $('#grain').getContext('2d'); const im = g.createImageData(1080, 1350);
+  let s = 11; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < im.data.length; i += 4) { const v = (r() * 255) | 0; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0);
+  const rings = $('#rings');
+  [150, 290, 430, 570, 710].forEach((rr, i) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', 0); c.setAttribute('cy', 700); c.setAttribute('r', rr); c.setAttribute('fill', 'none');
+    c.setAttribute('stroke', `rgba(55,230,255,${0.12 - i * 0.017})`); c.setAttribute('stroke-width', 1.5); rings.appendChild(c);
+  });
+  // s1 network lines
+  $('#net').innerHTML = NODES.map((n, i) => `<line id="nl${i}" x1="${n[0]}" y1="${n[1]}" x2="${CORE[0]}" y2="${CORE[1]}" stroke="rgba(55,230,255,.55)" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round" opacity="0"/>` +
+    `<circle id="pk${i}" r="7" fill="#37e6ff" opacity="0"/>`).join('');
+  // s2 tracks
+  document.querySelectorAll('#s2card .track').forEach(tr => {
+    tr.innerHTML = '<div class="base"></div><div class="fill"></div>' + STX.map(x => `<div class="dot" style="left:${x}px"></div>`).join('') +
+      '<div class="halo"><i></i><i></i></div><div class="tok"></div>';
+  });
+  // s4 chain line
+  $('#chainl').innerHTML = `<line x1="92" y1="60" x2="828" y2="60" stroke="rgba(55,230,255,.4)" stroke-width="2.5" stroke-dasharray="4 12" stroke-linecap="round"/>` +
+    [0, 1, 2, 3].map(i => `<circle class="cp" r="6" fill="#37e6ff" cy="60" cx="0"/>`).join('');
+  const lanes = [...document.querySelectorAll('.lane')];
+  const S = { s1: $('#s1'), s2: $('#s2'), s3: $('#s3'), s4: $('#s4') };
+
+  seek = function (t) {
+    $('#glow').style.left = (880 - 1500 / 2 - 60 * Math.sin(t * 0.18)) + 'px';
+    $('#glow').style.top = (600 - 1500 / 2 + 40 * Math.cos(t * 0.15)) + 'px';
+    $('#rings').style.transform = `translateX(${1080 + 10 * Math.sin(t * .3)}px)`;
+    const endIn = ramp(t, 21.85, 0.55);
+    const ch = (1 - endIn) * eOut(ramp(t, 0, .4));
+    $('#hdr').style.opacity = ch; $('#ftr').style.opacity = ch;
+    for (const k in S) S[k].style.opacity = vis(t, W[k]);
+
+    // ---- s1
+    rise($('#s1k'), eOut(ramp(t, 0.2, .6)));
+    rise($('#s1a'), eOut(ramp(t, 0.4, .7)), 34);
+    rise($('#s1b'), eOut(ramp(t, 1.9, .7)), 34);
+    pop($('#core'), ramp(t, 0.8, .6));
+    NODES.forEach((n, i) => {
+      const t0 = 1.0 + i * 0.22;
+      const a = ramp(t, t0, .5); const nd = $('#nd' + i);
+      nd.style.opacity = clamp(a * 1.6); nd.style.transform = `scale(${0.7 + 0.3 * eBack(a)})`;
+      const ln = $('#nl' + i); ln.setAttribute('opacity', (0.9 * eOut(ramp(t, t0 + 0.3, .5))).toFixed(3));
+      ln.setAttribute('stroke-dashoffset', (-t * 34).toFixed(1));
+      const pk = $('#pk' + i); const on = t > t0 + 0.6;
+      const p = (((t - t0 - 0.6) * 0.75 + i * 0.37) % 1 + 1) % 1;
+      pk.setAttribute('cx', (n[0] + (CORE[0] - n[0]) * p).toFixed(1)); pk.setAttribute('cy', (n[1] + (CORE[1] - n[1]) * p).toFixed(1));
+      pk.setAttribute('opacity', on ? (Math.sin(Math.PI * p) * 0.95).toFixed(3) : 0);
+    });
+    $('#core').style.boxShadow = `0 0 ${70 + 30 * Math.sin(t * 3)}px rgba(55,230,255,${0.3 + 0.12 * Math.sin(t * 3)})`;
+
+    // ---- s2
+    rise($('#s2k'), eOut(ramp(t, 5.1, .6)));
+    rise($('#s2a'), eOut(ramp(t, 5.25, .7)), 30);
+    rise($('#s2card'), eOut(ramp(t, 5.7, .8)), 60);
+    lanes.forEach((ln, i) => {
+      rise(ln, eOut(ramp(t, 6.2 + i * 0.2, .5)), 18);
+      const L = LANES[i];
+      let pos = Math.min(L.to, Math.max(0, (t - L.t0) * L.sp));
+      if (i === 3) pos = Math.min(L.to, pos) + (t > L.t0 + 2.4 ? 0.05 * Math.sin((t - L.t0) * 2) : 0);
+      const x = pos * 110;
+      const tr = ln.querySelector('.track'), tok = tr.querySelector('.tok'), fill = tr.querySelector('.fill');
+      const stuck = L.st === 'stuck' && t > 9.9, late = L.st === 'late' && t > 10.5;
+      const col = stuck ? '#ff5d6c' : late ? '#ffb547' : '#37e6ff';
+      tok.style.left = x + 'px'; tok.style.background = col;
+      tok.style.boxShadow = `0 0 22px ${stuck ? 'rgba(255,93,108,.85)' : late ? 'rgba(255,181,71,.8)' : 'rgba(55,230,255,.8)'}`;
+      fill.style.width = x + 'px'; fill.style.background = col;
+      tr.querySelectorAll('.dot').forEach((d, k) => { const hit = pos >= k - 0.02; d.style.borderColor = hit ? col : 'rgba(163,179,204,.45)'; d.style.background = hit ? col : '#0a0f1c'; });
+      const halo = tr.querySelector('.halo'); halo.style.left = x + 'px';
+      halo.querySelectorAll('i').forEach((h, k) => { const p = ((t * 0.9 + k * 0.5) % 1); const rr = 16 + p * 34;
+        h.style.width = h.style.height = 2 * rr + 'px'; h.style.left = h.style.top = -rr + 'px'; h.style.opacity = stuck ? (1 - p) * 0.8 : 0; });
+      ln.style.background = stuck ? `rgba(255,93,108,${0.07 + 0.04 * Math.sin(t * 6)})` : 'transparent';
+    });
+    const tg2 = $('#tg2'), tg4 = $('#tg4');
+    if (t > 9.9) { tg2.className = 'tag rd'; tg2.innerHTML = `{{icon:octagon-alert}}Stuck`; } else { tg2.className = 'tag'; tg2.innerHTML = `{{icon:check}}On track`; }
+    if (t > 10.5) { tg4.className = 'tag am'; tg4.innerHTML = `{{icon:clock-alert}}Delayed`; } else { tg4.className = 'tag'; tg4.innerHTML = `{{icon:check}}On track`; }
+    pop(tg2, t > 9.9 ? ramp(t, 9.9, .45) : 1); pop(tg4, t > 10.5 ? ramp(t, 10.5, .45) : 1);
+
+    // ---- s3
+    rise($('#s3k'), eOut(ramp(t, 12.75, .6)));
+    rise($('#s3a'), eOut(ramp(t, 12.9, .7)), 30);
+    rise($('#s3card'), eOut(ramp(t, 13.4, .8)), 60);
+    pop($('#s3tag'), ramp(t, 13.9, .45));
+    [0, 1, 2, 3, 4].forEach(k => { const a = eOut(ramp(t, 14.0 + k * 0.38, .5)); const el = $('#sp' + k); el.style.opacity = a; el.style.transform = `translateX(${(1 - a) * -40}px)`; });
+    $('#vl').style.height = (4 * 84 * eIO(ramp(t, 14.0, 1.9))) + 'px';
+    const bad = $('#sp2 .mk'); const bp = 1 + 0.08 * Math.max(0, Math.sin((t - 14.8) * 6)) * (t > 14.8 ? 1 : 0);
+    bad.style.transform = `scale(${bp.toFixed(3)})`; bad.style.boxShadow = t > 14.8 ? `0 0 ${18 + 10 * Math.sin(t * 6)}px rgba(255,93,108,.6)` : 'none';
+    rise($('#s3foot'), eOut(ramp(t, 16.2, .6)), 14);
+
+    // ---- s4
+    rise($('#s4k'), eOut(ramp(t, 18.25, .6)));
+    rise($('#s4a'), eOut(ramp(t, 18.4, .7)), 30);
+    [0, 1, 2, 3, 4].forEach(k => { const a = ramp(t, 18.9 + k * 0.22, .5); const el = $('#o' + k); el.style.opacity = clamp(a * 1.6); el.style.transform = `scale(${0.7 + 0.3 * eBack(a)})`; });
+    $('#chainl').style.opacity = eOut(ramp(t, 19.0, .8));
+    document.querySelectorAll('#chainl .cp').forEach((c, k) => { const p = ((t * 0.32 + k / 4) % 1); c.setAttribute('cx', (92 + 736 * p).toFixed(1)); c.setAttribute('opacity', (Math.sin(Math.PI * p) * 0.9).toFixed(3)); });
+    rise($('#more'), eOut(ramp(t, 20.2, .7)), 20);
+
+    // ---- end card
+    const e = ramp(t, 21.95, .9);
+    $('#endc').style.opacity = eOut(e);
+    $('#endc img').style.transform = `scale(${0.86 + 0.14 * eBack(e)})`;
+    $('#endc .sl').style.opacity = eOut(ramp(t, 22.5, .6)); $('#endc .sl').style.transform = `translateY(${(1 - eOut(ramp(t, 22.5, .6))) * 20}px)`;
+    $('#endc .ul').style.opacity = eOut(ramp(t, 22.8, .6));
+  };
+  window.seek = seek;
+  seek(0);
+  window.READY = true;
+}
+document.fonts.ready.then(() => {
+  const imgs = [...document.images];
+  Promise.all(imgs.map(i => i.complete ? 1 : new Promise(r => { i.onload = r; i.onerror = r; }))).then(init);
+});
+</script>
+</body>
+</html>
