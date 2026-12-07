@@ -24,7 +24,7 @@ Use a photo that is not used yet, and add your use to this table in the same com
 | `lab-wide-electronics.jpg` | Whole class around the electronics table | 2026-12-02: `academy-labs-en.jpg`, `academy-labs-electronics-facebook-ar.jpg` |
 | `lab-wide-lego.jpg` | Students building LEGO WeDo robots at the tables | 2026-12-02: `academy-labs-ar.jpg` |
 | `group-circuit-board.jpg` | Group showing a light-sensor circuit | 2026-12-06: `academy-reel-team-light-facebook-ar.mp4` (video) |
-| `girls-circuit-board.jpg` | Three girls holding a light-sensor circuit | not used yet |
+| `girls-circuit-board.jpg` | Three girls holding a light-sensor circuit | 2026-12-06: `academy-first-ep3-facebook-ar.mp4` (reel, level-1 card only; not yet a post image) |
 | `girls-wedo-robot-tablet.jpg` | Girls with a LEGO robot and the build guide on a tablet | 2026-12-06: `academy-reel-tablet-robot-facebook-ar.mp4` (video) |
 | `girls-sound-kit-show.jpg` | Three girls showing a sound-sensor kit | 2026-12-06: `academy-sound-facebook-ar.jpg` |
 | `girls-sound-kit-build.jpg` | Girls building a sound-sensor kit | not used yet |
