@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>المدرسة في عصر الذكاء الاصطناعي</title>
+<style>
+@font-face{font-family:"Readex";font-weight:160 700;src:url("../../nabeeh-post/node_modules/@fontsource-variable/readex-pro/files/readex-pro-arabic-wght-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Readex";font-weight:160 700;src:url("../../nabeeh-post/node_modules/@fontsource-variable/readex-pro/files/readex-pro-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Grotesk";font-weight:500;src:url("../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Grotesk";font-weight:700;src:url("../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2") format("woff2")}
+:root{--navy:#0B1530;--deep:#070E22;--teal:#2EE6C5;--mint:#7FF2DD;--amber:#FFB547;--sky:#6EC8FF;--ink:#F2F5FA;--muted:#A9B6D3}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000}
+#stage{position:relative;overflow:hidden;color:var(--ink);font-family:"Readex","Grotesk",sans-serif;-webkit-font-smoothing:antialiased;background:var(--deep)}
+.f916 #stage{width:1080px;height:1920px}
+.f45 #stage{width:1080px;height:1350px}
+.f169 #stage{width:1920px;height:1080px}
+.lat{font-family:"Grotesk",sans-serif;direction:ltr;unicode-bidi:isolate}
+#bg{position:absolute;left:0;top:0;width:100%;height:100%}
+/* header */
+#hdr{position:absolute;display:flex;align-items:center;justify-content:space-between;z-index:8;direction:rtl}
+.f916 #hdr{left:64px;right:64px;top:72px}
+.f45 #hdr{left:56px;right:56px;top:44px}
+.f169 #hdr{left:72px;right:72px;top:48px}
+.brand{display:flex;align-items:center;gap:16px}
+.brand .logo{width:78px;height:78px;border-radius:22px;background:#000C7C;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(46,230,197,.55),0 0 24px rgba(46,230,197,.3)}
+.brand .logo img{width:92%}
+.brand .nm{display:flex;flex-direction:column;gap:2px}
+.brand .nm b{font-family:"Grotesk";font-weight:700;font-size:28px;direction:ltr;text-align:right;line-height:1.1}
+.brand .nm span{font-size:22px;color:var(--muted);line-height:1.2}
+.pill{display:flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;background:rgba(46,230,197,.10);border:2px solid rgba(46,230,197,.75);font-size:26px;font-weight:600;white-space:nowrap}
+.pill b{color:var(--amber);font-weight:700}
+.f45 .brand .logo{width:66px;height:66px}.f45 .brand .nm b{font-size:24px}.f45 .brand .nm span{font-size:19px}.f45 .pill{font-size:22px;padding:10px 20px}
+/* visual */
+#vis{position:absolute;z-index:4}
+.f916 #vis{left:90px;top:300px;width:900px;height:900px}
+.f45 #vis{left:215px;top:150px;width:650px;height:650px}
+.f169 #vis{left:110px;top:170px;width:800px;height:800px}
+#vis .sc{position:absolute;inset:0;opacity:0}
+#vis .sc svg.v{width:100%;height:100%;display:block;overflow:visible}
+#vis .phw{position:absolute;left:4.444%;top:4.444%;width:91.111%;height:91.111%;border-radius:4.9%;overflow:hidden;background:#111}
+#vis .phw img{width:100%;height:100%;object-fit:cover;display:block}
+#vis .ov{position:absolute;inset:0}
+/* caption */
+#cap{position:absolute;z-index:6;display:flex;align-items:center;direction:rtl}
+.f916 #cap{left:70px;right:70px;top:1270px;height:440px;justify-content:center;text-align:center}
+.f45 #cap{left:60px;right:60px;top:830px;height:330px;justify-content:center;text-align:center}
+.f169 #cap{left:990px;right:90px;top:250px;height:640px;justify-content:flex-start;text-align:right}
+#cap .tx{font-weight:600;line-height:1.55;text-shadow:0 4px 24px rgba(0,0,0,.55)}
+.f916 #cap .tx{font-size:60px}
+.f45 #cap .tx{font-size:48px}
+.f169 #cap .tx{font-size:62px;line-height:1.6}
+#cap .w{opacity:.18;transition:none}
+#cap .w.on{opacity:1}
+#cap .hl{color:var(--teal)}
+#cap .hl2{color:var(--amber)}
+/* title */
+#title{position:absolute;z-index:9;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0}
+.f916 #title{top:620px}.f45 #title{top:380px}.f169 #title{top:300px}
+#title .ep{display:inline-flex;align-items:center;gap:14px;padding:14px 34px;border-radius:999px;background:var(--teal);color:var(--navy);font-size:40px;font-weight:700}
+#title .series{margin-top:34px;font-size:40px;font-weight:600;color:var(--mint)}
+#title .t{margin-top:26px;font-weight:700;line-height:1.3;padding:0 70px;text-shadow:0 10px 40px rgba(0,0,0,.5)}
+.f916 #title .t{font-size:104px}.f45 #title .t{font-size:84px}.f169 #title .t{font-size:96px;padding:0 160px}
+#title .t .a{color:var(--amber)}
+/* end card */
+#end{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;background:radial-gradient(circle at 50% 45%,rgba(46,230,197,.20),rgba(7,14,34,0) 55%),var(--deep)}
+#end .bigl{width:210px;height:210px;border-radius:56px;background:#000C7C;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(46,230,197,.7),0 0 80px rgba(46,230,197,.55)}
+#end .bigl img{width:92%}
+#end .n1{margin-top:44px;font-family:"Grotesk";font-weight:700;font-size:64px;direction:ltr}
+#end .n2{margin-top:8px;font-size:46px;font-weight:600;color:var(--muted)}
+#end .sl{margin-top:44px;font-size:56px;font-weight:700;color:var(--amber);padding:0 60px;line-height:1.4}
+#end .ct{margin-top:54px;display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap}
+#end .ct span{padding:14px 34px;border-radius:20px;font-size:44px;font-weight:700}
+#end .ct .web{background:var(--teal);color:var(--navy)}
+#end .ct .ph{border:3px solid var(--teal);color:var(--ink)}
+.f45 #end .bigl{width:170px;height:170px}.f45 #end .n1{font-size:54px;margin-top:34px}.f45 #end .n2{font-size:38px}.f45 #end .sl{font-size:46px;margin-top:30px}.f45 #end .ct{margin-top:38px}.f45 #end .ct span{font-size:38px}
+.f169 #end .sl{font-size:52px}
+/* progress */
+#prog{position:absolute;z-index:7;height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;direction:ltr}
+.f916 #prog{left:120px;right:120px;bottom:120px}.f45 #prog{left:120px;right:120px;bottom:60px}.f169 #prog{left:990px;right:90px;bottom:120px}
+#prog i{position:absolute;right:0;top:0;bottom:0;width:0;background:linear-gradient(270deg,var(--teal),var(--mint));border-radius:8px}
+</style>
+</head>
+<body class="__FMT__">
+<div id="stage">
+  <svg id="bg"></svg>
+  <div id="hdr">
+    <div class="brand"><div class="logo"><img src="../logo.png" alt=""></div><div class="nm"><b>AI Academy MENA</b><span>أكاديمية الذكاء الاصطناعي</span></div></div>
+    <div class="pill" id="pill"></div>
+  </div>
+  <div id="vis"></div>
+  <div id="cap"><div class="tx" id="captx"></div></div>
+  <div id="prog"><i id="progi"></i></div>
+  <div id="title"><div class="ep" id="ttep"></div><div class="series">المدرسة في عصر الذكاء الاصطناعي</div><div class="t" id="ttt"></div></div>
+  <div id="end"><div class="bigl"><img src="../logo.png" alt=""></div><div class="n1">AI Academy MENA</div><div class="n2">أكاديمية الذكاء الاصطناعي</div><div class="sl" id="endsl"></div>
+    <div class="ct"><span class="web lat">aiaj.xyz</span><span class="ph lat">054-878-8550</span></div></div>
+</div>
+<script>
+const ICON = {
+  smartphone:`{{icon:smartphone}}`, book:`{{icon:book-open}}`, gamepad:`{{icon:gamepad-2}}`, brain:`{{icon:brain}}`, pointer:`{{icon:mouse-pointer-click}}`,
+  check:`{{icon:check}}`, x:`{{icon:x}}`, search:`{{icon:search}}`, database:`{{icon:database}}`, user:`{{icon:user-round}}`, school:`{{icon:school}}`,
+  sparkles:`{{icon:sparkles}}`, cpu:`{{icon:cpu}}`, bot:`{{icon:bot}}`, globe:`{{icon:globe}}`, trending:`{{icon:trending-up}}`, lightbulb:`{{icon:lightbulb}}`,
+  users:`{{icon:users}}`, shield:`{{icon:shield-check}}`, lock:`{{icon:lock}}`, puzzle:`{{icon:puzzle}}`, palette:`{{icon:palette}}`, wrench:`{{icon:wrench}}`,
+  teacher:`{{icon:presentation}}`, clock:`{{icon:clock}}`, chart:`{{icon:bar-chart-3}}`, layers:`{{icon:layers}}`, sprout:`{{icon:sprout}}`, droplet:`{{icon:droplets}}`,
+  heart:`{{icon:heart}}`, star:`{{icon:star}}`, rocket:`{{icon:rocket}}`, code:`{{icon:code-xml}}`, map:`{{icon:map-pin}}`, help:`{{icon:circle-help}}`,
+  radar:`{{icon:radar}}`, wave:`{{icon:audio-waveform}}`, blocks:`{{icon:blocks}}`, sun:`{{icon:sun}}`, tablet:`{{icon:tablet}}`, hand:`{{icon:hand}}`,
+  flask:`{{icon:flask-conical}}`, calendar:`{{icon:calendar-check}}`, grad:`{{icon:graduation-cap}}`, handshake:`{{icon:heart-handshake}}`, hourglass:`{{icon:hourglass}}`,
+  trophy:`{{icon:trophy}}`, crown:`{{icon:crown}}`, eye:`{{icon:eye}}`, message:`{{icon:message-circle}}`, smile:`{{icon:smile}}`, flag:`{{icon:flag}}`,
+  target:`{{icon:target}}`, refresh:`{{icon:refresh-cw}}`, award:`{{icon:award}}`, zap:`{{icon:zap}}`, circuit:`{{icon:circuit-board}}`, leaf:`{{icon:leaf}}`,
+  bookx:`{{icon:book-x}}`, building:`{{icon:building-2}}`, earth:`{{icon:earth}}`, compass:`{{icon:compass}}`, party:`{{icon:party-popper}}`, timer:`{{icon:timer}}`,
+  footprints:`{{icon:footprints}}`, brainc:`{{icon:brain-circuit}}`, gauge:`{{icon:gauge}}`
+};
+const EP = __EP__;
+</script>
+<script src="scenes.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
