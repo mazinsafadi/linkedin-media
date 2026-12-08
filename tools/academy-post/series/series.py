@@ -6,6 +6,8 @@ usage:
   series.py stills N FMT t1,t2,...     full-size stills for checking ("mid" = the middle of every scene)
   series.py render N FMT [OUT.mp4]     film it, mix score + voice clips, write the MP4
   series.py plan                       print every episode's scenes, words and estimated length
+  series.py lines N                    the narration lines of episode N, as the voice reads them
+  series.py split N EPISODE.mp3        cut one recording of the whole episode into its scene clips
 Scene durations come from the voice clips once they exist (audio/epNN/sNN.mp3); until then they are
 estimated from the word count. One caption line = one scene = one voice clip.
 Cues ("at", "...At", "cues") may be word indexes or a word of the line (tashkeel ignored, "word#2" = 2nd hit).
@@ -359,6 +361,60 @@ def render(n, fmt, out=None):
     return out
 
 
+def lines(n):
+    """The narration text for each scene, tashkeel kept, highlight marks removed (what the voice reads)."""
+    return [re.sub(r"\[\[|\]\]", "", sc["text"]) for sc in EPISODES[n]["scenes"]]
+
+
+def split(n, src):
+    """Cut one recording of a whole episode into one clip per scene at its pauses.
+
+    Chooses the pauses whose segments best match each line's expected length (from its word count),
+    preferring longer pauses, then writes audio/epNN/sNN.mp3 and prints each clip with its line."""
+    import math
+    k = len(EPISODES[n]["scenes"])
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", src, "-af", "silencedetect=noise=-38dB:d=0.18", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]))
+    S = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", err)]
+    E = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", err)] + [dur]
+    sil = list(zip(S, E[:len(S)]))
+    head = sil[0][1] if sil and sil[0][0] < .05 else 0.0
+    tail = sil[-1][0] if sil and sil[-1][1] >= dur - .05 else dur
+    cand = [(a, b) for a, b in sil if a > head + .3 and b < tail - .3]
+    if len(cand) < k - 1:
+        raise SystemExit(f"only {len(cand)} pauses found, {k - 1} needed")
+    words = [len(tokens(t)) for t in lines(n)]
+    total = tail - head
+    exp = [total * w / sum(words) for w in words]
+    INF = float("inf")
+    # best[j][c] = cost of ending segment j at pause c
+    best = [[INF] * len(cand) for _ in range(k)]
+    prev = [[-1] * len(cand) for _ in range(k)]
+    for c, (a, b) in enumerate(cand):
+        best[0][c] = math.log((a - head) / exp[0]) ** 2 - .8 * (b - a)
+    for j in range(1, k - 1):
+        for c, (a, b) in enumerate(cand):
+            for q in range(c):
+                if best[j - 1][q] == INF: continue
+                seg = a - cand[q][1]
+                if seg <= .3: continue
+                v = best[j - 1][q] + math.log(seg / exp[j]) ** 2 - .8 * (b - a)
+                if v < best[j][c]: best[j][c], prev[j][c] = v, q
+    last = min(range(len(cand)), key=lambda c: best[k - 2][c] + (math.log((tail - cand[c][1]) / exp[-1]) ** 2 if tail - cand[c][1] > .3 else INF))
+    picks = [last]
+    for j in range(k - 2, 0, -1): picks.append(prev[j][picks[-1]])
+    picks = picks[::-1]
+    bounds = [head] + [x for c in picks for x in cand[c]] + [tail]
+    out = AUDIO / f"ep{n:02d}"; out.mkdir(parents=True, exist_ok=True)
+    for i in range(k):
+        a, b = max(0, bounds[2 * i] - .06), min(dur, bounds[2 * i + 1] + .12)
+        dst = out / f"s{i + 1:02d}.mp3"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", src, "-ac", "1", "-ar", "44100",
+                        "-af", "afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse", "-c:a", "libmp3lame", "-q:a", "2", str(dst)], check=True)
+        print(f"s{i + 1:02d} {b - a:5.2f}s (expected {exp[i]:4.1f}s)  {lines(n)[i]}")
+
+
 def plan():
     for n in EPISODES:
         ep, starts, total, _ = timeline(n)
@@ -369,6 +425,10 @@ if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "plan":
         plan(); sys.exit()
+    if cmd == "lines":
+        print("\n".join(lines(int(sys.argv[2])))); sys.exit()
+    if cmd == "split":
+        split(int(sys.argv[2]), sys.argv[3]); sys.exit()
     n, fmt = int(sys.argv[2]), sys.argv[3]
     if cmd == "render":
         print(render(n, fmt, sys.argv[4] if len(sys.argv) > 4 else None)); sys.exit()
