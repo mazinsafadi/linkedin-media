@@ -295,6 +295,10 @@ EPISODES = {
 }
 
 
+T_TITLE, T_END, LEAD = 2.2, 3.4, .15
+EARLY = .06                                 # light each caption word a touch before it is heard
+
+
 def estimate(text):
     return round(max(2.6, len(tokens(text)) / WPS + .9), 2)
 
@@ -320,7 +324,7 @@ def episode(n):
             s["dur"] = estimate(s["text"])
         wt = AUDIO / f"ep{n:02d}" / f"s{i:02d}.words.json"
         if wt.exists():     # word start times from the voice, when the recording gives them
-            s["wt"] = json.loads(wt.read_text())
+            s["wt"] = [round(max(0.0, LEAD + t - EARLY), 3) for t in json.loads(wt.read_text())]
         scenes.append(s)
     return {"n": n, "title": e["title"], "closing": e["closing"], "scenes": scenes}
 
@@ -331,9 +335,6 @@ def page(n, fmt):
     out = HERE / f"ep{n:02d}_{fmt}.html"
     out.write_text(h, encoding="utf-8")
     return out
-
-
-T_TITLE, T_END, LEAD = 2.2, 3.4, .15
 
 
 def timeline(n):
