@@ -43,3 +43,4 @@ Use a photo that is not used yet, and add your use to this table in the same com
 | `class-certificates.jpg` | Class with certificates (from the Facebook page) | 2026-12-06: `academy-certificates-facebook-ar.jpg` |
 | `group-table.jpg` | Group around a robotics table (from the Facebook page) | not used yet |
 | `teens-certificates.jpg` | Teens with certificates (from the Facebook page) | not used yet |
+| `pro-workshop-illustration.jpg` | Illustration (AI-generated, sent by Mazin on 9 Dec 2026) of a professional AI workshop; not a real Academy event, so captions and alt text call it an illustration | 2026-12-09: `academy-pro-training-linkedin-en.jpg` (wide), `academy-pro-teams-linkedin-en.jpg` (instructor side) |

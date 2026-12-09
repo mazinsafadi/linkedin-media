@@ -122,6 +122,10 @@ PANEL_BODY = {
     "chart": lambda: ('<div class="ph">{i}<span class="lat">progress</span></div><svg class="spark" viewBox="0 0 160 56">'
                       '<polyline points="4,48 30,40 56,42 82,26 108,30 134,14 156,8" fill="none" stroke="#2EE6C5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
                       '<circle cx="156" cy="8" r="6" fill="#FFB547"/></svg>').format(i=icon("trending-up")),
+    # professional code (for the professional-training posts): real-looking lines, not kids' blocks
+    "dev": lambda: ('<div class="ph">{i}<span class="lat">code</span></div>'
+                    '<div class="dl"><b>reply</b> = ai.chat(prompt)</div><div class="dl"><b>model</b>.fit(X, y)</div>'
+                    '<div class="dl"><i>git push</i> origin main</div>').format(i=icon("code-xml")),
     "sensor": lambda: ('<div class="ph">{i}<span class="lat">sensor</span></div><svg class="spark" viewBox="0 0 160 70">'
                        '<path d="M20 64 A60 60 0 0 1 140 64" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="10" stroke-linecap="round"/>'
                        '<path d="M20 64 A60 60 0 0 1 118 22" fill="none" stroke="#2EE6C5" stroke-width="10" stroke-linecap="round"/>'
@@ -537,6 +541,9 @@ footer .row{display:flex;align-items:center;justify-content:space-between}
 .panel .bars.wv{align-items:center}
 .panel .bars.wv i{background:linear-gradient(180deg,#FFD79A,#FFB547)}
 .panel .spark{width:100%;height:auto;display:block}
+.panel .dl{font-family:"DejaVu Sans Mono","Liberation Mono",monospace;font-size:12.5px;line-height:1.75;color:#DCE6F5;white-space:nowrap}
+.panel .dl b{color:#8FB4FF;font-weight:700}
+.panel .dl i{font-style:normal;color:#2EE6C5;font-weight:700}
 .panel.ar{direction:rtl;font-family:"Plex Arabic",sans-serif}
 .panel.ar .ph{letter-spacing:0;text-transform:none;font-size:17px;font-weight:700}
 .panel.ar .blk{font-size:16px;font-weight:700;padding:4px 10px}
@@ -546,6 +553,54 @@ footer .row{display:flex;align-items:center;justify-content:space-between}
 
 MOTIF = """<svg class="motif" aria-hidden="true" width="620" height="620" viewBox="0 0 620 620"><g fill="none" stroke="#182A57" stroke-width="2"><circle cx="310" cy="310" r="300"/><circle cx="310" cy="310" r="225"/><circle cx="310" cy="310" r="150"/><path d="M310 10 V160 M310 460 V610 M10 310 H160 M460 310 H610"/><path d="M98 98 L204 204 M522 98 L416 204 M98 522 L204 416 M522 522 L416 416"/></g></svg>"""
 
+
+# Professional training (Mazin, 9 Dec 2026: the Academy LinkedIn page also focuses on training professionals and
+# professional development, ENGLISH ONLY). Photo: his AI-generated workshop illustration, faces blurred like every photo.
+_PRO_NODES = [("briefcase-business", 68, 215, 96, "t"), ("code-xml", 262, 190, 100, "w"), ("brain-circuit", 850, 190, 92, "t"),
+              ("rocket", 1012, 226, 84, "a"), ("graduation-cap", 996, 904, 92, "a"),
+              ("sparkles", 556, 146, 52, "m"), ("cog", 1046, 566, 52, "m"), ("database", 35, 372, 52, "m"), ("chart-line", 35, 650, 52, "m")]
+_PRO_ARCS = [(0, 1, -26), (1, 2, -88), (2, 3, -30), (3, 4, -84), (0, 7, 24), (7, 8, 10)]
+POSTS["en-pro-training"] = dict(
+    dir="ltr", photo="pro-workshop-illustration", top=0, zoom=1.25, cx=0.56, seed=21, h1=68,
+    nodes=_PRO_NODES, arcs=_PRO_ARCS,
+    fx=dict(seed=8, sparkles=16,
+            net=dict(zone=[0.20, 0.01, 0.62, 0.16], n=12),
+            frames=[dict(obj=1, pos="bottom")],
+            holo=[dict(card=[860, 600], icon="brain-circuit", h=100, r=28)],
+            panels=[dict(card=[156, 120], type="dev", w=212, tilt=-4), dict(card=[868, 520], type="ai", w=150, tilt=3)]),
+    kicker="Professional training",
+    headline="AI skills for<br>professionals and teams.",
+    body="""<div class="chips">
+  <span class="chip"><i>{ic_brief}</i>Professionals</span>
+  <span class="chip am"><i>{ic_code}</i>Developers</span>
+  <span class="chip"><i>{ic_bldg}</i>Organizations</span>
+</div>
+<p class="line">Machine learning · Data science · AI integration · Full-stack</p>""",
+    foot_a='<span class="site lat">aiaj.xyz</span>',
+    foot_b='<span class="where">ai.academy.jerusalem@gmail.com</span>',
+)
+POSTS["en-pro-teams"] = dict(
+    dir="ltr", photo="pro-workshop-illustration", top=40, zoom=1.7, cx=0.74, seed=29, h1=68,
+    nodes=[("users", 68, 215, 96, "t"), ("presentation", 262, 190, 100, "w"), ("target", 850, 190, 92, "a"),
+           ("workflow", 1012, 226, 84, "t"), ("award", 996, 904, 92, "a"),
+           ("sparkles", 556, 146, 52, "m"), ("cog", 1046, 566, 52, "m"), ("lightbulb", 35, 372, 52, "m"), ("chart-line", 35, 650, 52, "m")],
+    arcs=_PRO_ARCS,
+    fx=dict(seed=12, sparkles=14,
+            net=dict(zone=[0.42, 0.06, 0.70, 0.20], n=10),
+            frames=[dict(obj=2, pos="bottom")],
+            holo=[dict(card=[884, 610], icon="bot", h=96, r=26, color="a")],
+            panels=[dict(card=[770, 150], type="dev", w=212, tilt=3), dict(card=[250, 600], type="chart", w=150, tilt=-3)]),
+    kicker="Professional development",
+    headline="Train your team<br>to work with AI.",
+    body="""<div class="chips">
+  <span class="chip"><i>{ic_users}</i>Team workshops</span>
+  <span class="chip am"><i>{ic_target}</i>Tailored programs</span>
+  <span class="chip"><i>{ic_flow}</i>AI adoption</span>
+</div>
+<p class="line">Hands-on · Built for your team's level and field</p>""",
+    foot_a='<span class="site lat">aiaj.xyz</span>',
+    foot_b='<span class="where">ai.academy.jerusalem@gmail.com</span>',
+)
 
 def arcs_svg(nodes, arcs, seed):
     out = ['<svg class="arcs" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#gl)" fill="none" stroke-linecap="round">']
@@ -582,7 +637,9 @@ def page(lang):
     layer, heads = fx_html(p["fx"], T, photo_meta(src), p.get("lang", lang)) if p.get("fx") else ("", head_boxes(T, photo_meta(src)))
     HEADS[lang] = [[h[0] + CARD["x"], h[1] + CARD["y"], h[2] + CARD["x"], h[3] + CARD["y"]] for h in heads]
     body = p["body"].format(ic_blocks=icon("blocks"), ic_cap=icon("graduation-cap"), ic_cog=icon("cog"),
-                            ic_zap=icon("zap"), ic_bot=icon("bot"), ic_code=icon("code-xml"))
+                            ic_zap=icon("zap"), ic_bot=icon("bot"), ic_code=icon("code-xml"),
+                            ic_brief=icon("briefcase-business"), ic_bldg=icon("building-2"), ic_users=icon("users"),
+                            ic_target=icon("target"), ic_flow=icon("workflow"))
     h1s = f' style="font-size:{p["h1"]}px"' if "h1" in p else ""
     nodes = "".join(f'<div class="ic {c}" data-n="node{i}:{n}" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px"><span>{icon(n)}</span></div>' for i, (n, x, y, s, c) in enumerate(p["nodes"]))
     return f"""<!doctype html><html lang="{p.get('lang', lang)}"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
