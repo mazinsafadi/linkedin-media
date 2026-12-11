@@ -1,5 +1,5 @@
 {
-  "_about": "Titles and post links for the gallery on aiaj.xyz. One entry per post image: the key is the date folder, a slash, and the file name without 'academy-', the platform word (facebook, linkedin), '-story', '-cover' and '.jpg'. Example: 2026-12-06/academy-sound-facebook-ar-story.jpg -> 2026-12-06/sound-ar. Every new post image gets a creative Arabic and English title here in the same commit; the site shows only images that have an entry here. Once a post is published, add its live URL under links.facebook or links.linkedin. Set hidden to true for any image that shows or mentions Nabeeh.",
+  "_about": "Titles and post links for the gallery on aiaj.xyz. One entry per post image: the key is the date folder, a slash, and the file name without 'academy-', the platform word (facebook, linkedin), '-story', '-cover' and '.jpg'. Example: 2026-12-06/academy-sound-facebook-ar-story.jpg -> 2026-12-06/sound-ar. Every new post image gets a creative Arabic and English title here in the same commit; the site shows only images that have an entry here. Once a post is published, add its live URL under links.facebook or links.linkedin. Set hidden to true for any image that shows or mentions Nabeeh, and for graphic-only or illustrated images: the gallery shows only real photos from Academy activities.",
   "2026-11-28/future-scientists-ar": {
     "ar": "علماء صغار يسألون: ما هو الذكاء؟",
     "en": "Little Scientists Ask: What Is AI?",
@@ -76,24 +76,28 @@
   },
   "2026-12-09/pro-developer-en": {
     "ar": "من الفكرة إلى الإنتاج في 14 أسبوعًا",
-    "en": "From Idea to Production in 14 Weeks"
+    "en": "From Idea to Production in 14 Weeks",
+    "hidden": true
   },
   "2026-12-09/pro-teams-en": {
     "ar": "فريقك يلتقي زميله الذكي الجديد",
-    "en": "Your Team Meets Its New AI Teammate"
+    "en": "Your Team Meets Its New AI Teammate",
+    "hidden": true
   },
   "2026-12-09/pro-training-en": {
     "ar": "مهارات الغد في قاعة اليوم",
     "en": "Tomorrow's Skills in Today's Classroom",
     "links": {
       "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7536391821514436608"
-    }
+    },
+    "hidden": true
   },
   "2026-12-09/yt-agi-ar": {
     "ar": "الذكاء العام: تعايش أم سيطرة؟",
     "en": "AGI: Coexistence or Control?",
     "links": {
       "facebook": "https://www.facebook.com/122216304770472940/posts/122216753456472940"
-    }
+    },
+    "hidden": true
   }
 }
