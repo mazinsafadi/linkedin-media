@@ -100,3 +100,11 @@ in `academy/gallery-titles.json`, in the same commit as the image. The key is th
 the file name without `academy-`, the platform word, `-story`, `-cover` and `.jpg`, so a post and
 its story share one title: `2026-12-06/academy-sound-facebook-ar.jpg` -> `2026-12-06/sound-ar`.
 Only published images go in the dated folders, so only blurred faces reach the gallery.
+
+The gallery shows only images that have an entry in that file. Two more fields per entry:
+
+- `links`: once the post is published, add its live URL, `{"facebook": "...", "linkedin": "..."}`.
+  The Facebook and LinkedIn icons on the image open these posts; with no URL the icon shows without a link.
+  Buffer's `get_post` gives the URL as `externalLink` after the post is sent.
+- `hidden: true`: for any image that shows or mentions Nabeeh, and for graphic-only or AI-illustrated images
+  (cards, carousels, YouTube promos). The gallery shows only real photos from Academy activities, and nothing about Nabeeh.
