@@ -91,3 +91,12 @@ A game-style journey per episode: a "level 0" title card (the cover frame), thre
 photos (focus and zoom per card, crop on hands and kits rather than faces), stars and an XP bar filling, a hero moment
 with confetti, and the contact card. Episodes live in `EPISODES` in hero.py; add new ones for each week
 (a new skill per episode, Arabic only). Every face in the photos is already blurred.
+
+## Gallery titles (aiaj.xyz)
+
+Every Academy post image in a dated folder shows up by itself in the post gallery on aiaj.xyz
+(home page section and `/gallery`). Give each new image a creative title, in Arabic and English,
+in `academy/gallery-titles.json`, in the same commit as the image. The key is the date folder and
+the file name without `academy-`, the platform word, `-story`, `-cover` and `.jpg`, so a post and
+its story share one title: `2026-12-06/academy-sound-facebook-ar.jpg` -> `2026-12-06/sound-ar`.
+Only published images go in the dated folders, so only blurred faces reach the gallery.
