@@ -236,5 +236,243 @@
     return s;
   };
 
+  // ------------------------------------------------------------------ shared indoor helpers (episodes 8-12)
+  function room(id, top = '#eaf4ff', bot = '#cfe2f6', floor = '#e8d3b0') {
+    let s = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs>` +
+      `<rect width="876" height="736" fill="url(#${id})"/><rect x="0" y="560" width="876" height="176" fill="${floor}"/>`;
+    for (let i = 0; i < 9; i++) s += `<line x1="${i * 120}" y1="560" x2="${i * 120 - 70}" y2="736" stroke="#000" stroke-opacity="0.07" stroke-width="4"/>`;
+    return s + `<rect x="0" y="550" width="876" height="12" fill="#000" fill-opacity="0.12"/>`;
+  }
+  function win(x, y, w, h) {
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#9fd8ff" stroke="#fff" stroke-width="10"/>` +
+      `<line x1="${x + w / 2}" y1="${y}" x2="${x + w / 2}" y2="${y + h}" stroke="#fff" stroke-width="8"/><line x1="${x}" y1="${y + h / 2}" x2="${x + w}" y2="${y + h / 2}" stroke="#fff" stroke-width="8"/>` +
+      cloud(x + 20, y + 40, 0.45);
+  }
+  function wire(x1, y1, x2, y2, col = '#0e1530') {
+    return `<path d="M${x1},${y1} C${x1},${(y1 + y2) / 2 + 40} ${x2},${(y1 + y2) / 2 - 40} ${x2},${y2}" stroke="${col}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  }
+  // an arm coming in from the right edge, hand at (x, y); holding a crumpled paper ball or not
+  function arm(x, y, holding) {
+    let s = `<path d="M${x + 150},${y + 18} L960,${y + 60}" stroke="#4C97FF" stroke-width="74" stroke-linecap="round"/>` +
+            `<path d="M${x + 20},${y + 6} L${x + 160},${y + 20}" stroke="#f1c27d" stroke-width="52" stroke-linecap="round"/>` +
+            `<circle cx="${x}" cy="${y}" r="38" fill="#f1c27d"/>`;
+    for (let k = 0; k < 4; k++) s += `<ellipse cx="${x - 30}" cy="${y - 24 + k * 16}" rx="16" ry="9" fill="#e9b36a"/>`;
+    if (holding) s += `<g transform="translate(${x - 44} ${y + 26})"><circle r="26" fill="#fdfdfd" stroke="#b8c2d6" stroke-width="3"/>` +
+                      `<path d="M-14,-6 l9,7 l7,-9 l10,8 M-12,9 l11,-4 l8,6" stroke="#b8c2d6" stroke-width="3" fill="none"/></g>`;
+    return s;
+  }
+
+  // ------------------------------------------------------------------ smart bin (lid opens when a hand comes near)
+  SC.bin = (t, st) => {
+    const hero = st === 'hero';
+    let s = room('rmb') + win(90, 90, 190, 150);
+    s += `<rect x="640" y="150" width="150" height="190" rx="14" fill="#fff" stroke="#9fb4d6" stroke-width="5"/>` +
+         `<path d="M715,190 l34,58 h-68Z" fill="none" stroke="#2fb36b" stroke-width="9" stroke-linejoin="round"/>` +
+         `<rect x="668" y="276" width="94" height="12" rx="6" fill="#d7e1f0"/><rect x="684" y="300" width="62" height="12" rx="6" fill="#d7e1f0"/>`;
+    // timeline (hero): the hand comes in, the lid opens, the paper drops in, the hand leaves, the lid closes
+    const hx = hero ? 980 - 400 * eo((t - 0.2) / 1.0) + 400 * eo((t - 2.3) / 0.8) : 980;
+    const open = hero ? eo((t - 1.05) / 0.45) * (1 - eo((t - 3.3) / 0.45)) : 0;
+    const near = hero && hx < 700 && t < 3.3;
+    const drop = hero ? clamp((t - 1.6) / 0.6) : 0, holding = hero && t < 1.6;
+    // the paper ball falling inside (drawn before the body, so the bin front hides it once it is in)
+    if (hero && t >= 1.6 && drop < 1) { const px = 536 - 80 * drop, py = 286 + 150 * drop * drop;
+      s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="26" fill="#fdfdfd" stroke="#b8c2d6" stroke-width="3"/>`; }
+    // bin body
+    s += `<path d="M330,340 L560,340 L540,620 L350,620Z" fill="#2fb36b"/>` +
+         [0, 1, 2, 3].map(i => `<line x1="${376 + i * 46}" y1="380" x2="${380 + i * 43}" y2="590" stroke="#23935a" stroke-width="10" stroke-linecap="round"/>`).join('') +
+         `<rect x="345" y="612" width="200" height="16" rx="8" fill="#1d7a4b"/>`;
+    // lid, hinged at its left end
+    s += `<g transform="rotate(${(-78 * open).toFixed(1)} 320 330)"><rect x="316" y="310" width="258" height="34" rx="14" fill="#23935a"/>` +
+         `<rect x="410" y="300" width="70" height="14" rx="7" fill="#1d7a4b"/>` +
+         `<rect x="472" y="318" width="64" height="22" rx="5" fill="#1f5fb8"/><circle cx="488" cy="329" r="8" fill="#dfe6f2"/><circle cx="520" cy="329" r="8" fill="#dfe6f2"/></g>`;
+    // sensor waves while the hand is near
+    if (near) for (let k = 0; k < 3; k++) { const p = (t * 1.6 + k / 3) % 1, r = 18 + p * 90;
+      s += `<path d="M${(536 + r * 0.6).toFixed(1)},${(300 - r * 0.7).toFixed(1)} a${(r * 0.8).toFixed(1)},${(r * 0.6).toFixed(1)} 0 0 1 ${(r * 0.9).toFixed(1)},${(r * 0.5).toFixed(1)}" stroke="#2EE6C5" stroke-width="5" fill="none" opacity="${(1 - p).toFixed(2)}"/>`; }
+    s += wire(160, 600, 350, 600) + board(160, 640, t, hero);
+    if (hero) s += arm(hx, 236, holding);
+    if (!hero) { s += pulse(504, 329, 30, t, '#FFB547'); s += lab(504, 238, 'مستشعر الاقتراب', '#FFB547'); }
+    else {
+      s += lab(445, 60, 'مستشعر الاقتراب', '#2EE6C5', eo(t / 0.5));
+      if (t > 2.3) s += lab(700, 450, 'نظيف وبلا لمس!', '#2EE6C5', eo((t - 2.3) / 0.5));
+      else if (open > 0.6) s += lab(700, 450, 'الغطاء يفتح وحده', '#FFB547', eo((t - 1.4) / 0.4));
+    }
+    return s;
+  };
+
+  // ------------------------------------------------------------------ smart parking (counts the free places)
+  function carTop(x, y, col, ang) {
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})">` +
+      `<rect x="-38" y="-62" width="76" height="124" rx="22" fill="${col}"/>` +
+      `<path d="M-30,-30 Q0,-46 30,-30 L26,-10 L-26,-10Z" fill="#cfefff"/><path d="M-26,34 L26,34 L30,46 Q0,54 -30,46Z" fill="#cfefff"/>` +
+      `<rect x="-26" y="-8" width="52" height="40" rx="8" fill="#000" fill-opacity="0.12"/>` +
+      `<rect x="-44" y="-44" width="8" height="22" rx="3" fill="#222"/><rect x="36" y="-44" width="8" height="22" rx="3" fill="#222"/>` +
+      `<rect x="-44" y="24" width="8" height="22" rx="3" fill="#222"/><rect x="36" y="24" width="8" height="22" rx="3" fill="#222"/>` +
+      `<circle cx="-22" cy="-60" r="6" fill="#fff59d"/><circle cx="22" cy="-60" r="6" fill="#fff59d"/></g>`;
+  }
+  SC.parking = (t, st) => {
+    const hero = st === 'hero';
+    let s = `<rect width="876" height="736" fill="#4a5160"/><rect x="0" y="0" width="876" height="96" fill="#8fd17a"/><rect x="0" y="672" width="876" height="64" fill="#8fd17a"/>`;
+    [70, 190, 330, 470, 610, 760].forEach((x, i) => { s += `<circle cx="${x}" cy="${46 + (i % 2) * 10}" r="${34 + (i % 3) * 6}" fill="#4caf50"/><circle cx="${x - 12}" cy="${36 + (i % 2) * 10}" r="12" fill="#66c46a"/>`; });
+    const BX = [135, 295, 455, 615];          // bay centres
+    for (let i = 0; i <= 4; i++) s += `<rect x="${55 + i * 160 - 4}" y="140" width="8" height="250" fill="#f5f7ff"/>`;
+    s += `<rect x="51" y="386" width="648" height="8" fill="#f5f7ff"/>`;
+    for (let i = 0; i < 8; i++) s += `<rect x="${i * 115 + 10}" y="566" width="64" height="10" rx="5" fill="#f5f7ff" opacity="0.9"/>`;
+    // cars: two parked; in the hero two more arrive (road -> turn -> into the bay)
+    const cars = [{ x: BX[0], y: 265, a: 0, c: '#6EC8FF' }, { x: BX[2], y: 265, a: 0, c: '#9b8cff' }];
+    const arrive = (bx, t0, col) => {
+      if (!hero || t < t0) return null;
+      const u1 = clamp((t - t0) / 1.0), u2 = clamp((t - t0 - 1.0) / 0.35), u3 = clamp((t - t0 - 1.35) / 0.7);
+      const x = -120 + (bx - -120) * eo(u1), y = 600 - 335 * eo(u3) - 20 * u2;
+      return { x, y, a: 90 - 90 * eo(u2), c: col };
+    };
+    const A = arrive(BX[1], 0.5, '#FF6FAE'), B = arrive(BX[3], 2.3, '#FFB547');
+    if (A) cars.push(A); if (B) cars.push(B);
+    const occ = BX.map(bx => cars.some(c => Math.abs(c.x - bx) < 30 && c.y < 330));
+    const free = occ.filter(o => !o).length;
+    cars.forEach(c => { s += carTop(c.x, c.y, c.c, c.a); });
+    // one sensor per bay
+    BX.forEach((bx, i) => { const col = !hero ? (i === 1 ? '#FFB547' : '#8a93a6') : occ[i] ? '#ff4d4d' : '#2fe07a';
+      if (hero) s += `<circle cx="${bx}" cy="122" r="26" fill="${col}" opacity="0.3"/>`;
+      s += `<rect x="${bx - 22}" y="104" width="44" height="36" rx="8" fill="#23262e"/><circle cx="${bx}" cy="122" r="11" fill="${col}"/>`; });
+    // the sign
+    s += `<rect x="770" y="250" width="12" height="160" fill="#7b8399"/><rect x="712" y="120" width="128" height="160" rx="16" fill="#14213d" stroke="${!hero ? '#5b6478' : free ? '#2fe07a' : '#ff4d4d'}" stroke-width="5"/>`;
+    s += `<text x="776" y="164" text-anchor="middle" ${F} font-size="24" fill="#cfd8ee">أماكن</text><text x="776" y="192" text-anchor="middle" ${F} font-size="24" fill="#cfd8ee">فارغة</text>`;
+    s += hero ? (free ? `<text x="776" y="262" text-anchor="middle" ${F} font-size="72" fill="#2fe07a">${free}</text>`
+                      : `<text x="776" y="250" text-anchor="middle" ${F} font-size="34" fill="#ff4d4d">ممتلئ</text>`)
+              : `<text x="776" y="258" text-anchor="middle" ${F} font-size="60" fill="#5b6478">--</text>`;
+    s += wire(800, 640, 776, 410, '#23262e') + board(800, 688, t, hero);
+    if (!hero) { s += pulse(BX[1], 122, 26, t, '#FFB547'); s += lab(295, 470, 'مستشعر لكل موقف', '#FFB547'); }
+    else { s += lab(380, 470, free ? 'العدّاد يتغيّر وحده' : 'الموقف ممتلئ!', free ? '#2fe07a' : '#ff4d4d', eo((t - 0.4) / 0.5)); }
+    return s;
+  };
+
+  // ------------------------------------------------------------------ smart pet feeder (food on time)
+  function catDraw(x, y, awake, t, eating) {
+    const sw = 14 * Math.sin(t * 3), bob = eating ? 8 * Math.abs(Math.sin(t * 5)) : 0, col = '#f4a261', dk = '#d9843f';
+    let s = `<path d="M${x + 70},${y + 10} Q${x + 130},${y - 10} ${x + 120 + sw},${y - 70}" stroke="${col}" stroke-width="18" fill="none" stroke-linecap="round"/>`;
+    s += `<ellipse cx="${x}" cy="${y + 14}" rx="86" ry="52" fill="${col}"/><path d="M${x - 30},${y - 30} q20,30 0,80 M${x + 10},${y - 34} q20,30 0,86" stroke="${dk}" stroke-width="8" fill="none" opacity="0.6"/>`;
+    const hx = x - 86, hy = y - 30 + bob;
+    s += `<path d="M${hx - 34},${hy - 22} l8,-42 l26,28Z M${hx + 34},${hy - 22} l-8,-42 l-26,28Z" fill="${col}"/>`;
+    s += `<circle cx="${hx}" cy="${hy}" r="44" fill="${col}"/>`;
+    if (awake) s += `<circle cx="${hx - 16}" cy="${hy - 6}" r="8" fill="#1d1d1d"/><circle cx="${hx + 16}" cy="${hy - 6}" r="8" fill="#1d1d1d"/><circle cx="${hx - 14}" cy="${hy - 9}" r="3" fill="#fff"/><circle cx="${hx + 18}" cy="${hy - 9}" r="3" fill="#fff"/>`;
+    else s += `<path d="M${hx - 24},${hy - 4} q8,8 16,0 M${hx + 8},${hy - 4} q8,8 16,0" stroke="#1d1d1d" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    s += `<path d="M${hx - 6},${hy + 10} h12 l-6,7Z" fill="#ff8fa3"/>`;
+    [-1, 1].forEach(d => { s += `<path d="M${hx + d * 12},${hy + 16} l${d * 40},-6 M${hx + d * 12},${hy + 22} l${d * 40},6" stroke="#7a4b20" stroke-width="3"/>`; });
+    if (!awake) for (let k = 0; k < 3; k++) { const p = (t * 0.6 + k / 3) % 1;
+      s += `<text x="${hx + 40 + p * 50}" y="${hy - 50 - p * 70}" ${F} font-size="${24 + k * 6}" fill="#5b6478" opacity="${(1 - p).toFixed(2)}">z</text>`; }
+    return s;
+  }
+  SC.feeder = (t, st) => {
+    const hero = st === 'hero';
+    let s = room('rmf', '#fff4e0', '#ffe3bf', '#e7c9a0');
+    const time = hero && t >= 0.8 ? '8:00' : hero ? '7:59' : '7:45', ring = hero && t >= 0.8 && t < 2.2;
+    s += `<rect x="70" y="80" width="200" height="96" rx="18" fill="#14213d" stroke="${ring ? '#2EE6C5' : '#5b6478'}" stroke-width="5"/>` +
+         `<text x="170" y="148" text-anchor="middle" font-family="Grotesk" font-weight="500" font-size="56" fill="${ring && Math.floor(t * 4) % 2 ? '#2EE6C5' : '#fff'}">${time}</text>`;
+    // feeder: hopper, motor with a gear, chute, bowl
+    const level = hero ? 1 - 0.25 * clamp((t - 0.9) / 1.4) : 1;
+    s += `<rect x="300" y="${(330 - 150 * level).toFixed(1)}" width="140" height="${(150 * level).toFixed(1)}" fill="#b5651d" opacity="0.85"/>`;
+    for (let k = 0; k < 14; k++) s += `<circle cx="${312 + (k * 37) % 120}" cy="${(326 - (k * 23) % Math.max(10, 140 * level)).toFixed(1)}" r="8" fill="#8a4b14"/>`;
+    s += `<rect x="296" y="170" width="148" height="164" rx="16" fill="#cfefff" fill-opacity="0.35" stroke="#7aa7d6" stroke-width="5"/><rect x="290" y="156" width="160" height="22" rx="10" fill="#7aa7d6"/>`;
+    s += `<rect x="286" y="334" width="168" height="84" rx="14" fill="#3b4a6b"/>`;
+    const ga = hero && t >= 0.9 && t < 2.3 ? t * 360 : 0;
+    s += `<g transform="rotate(${ga.toFixed(1)} 370 376)">` + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<rect x="364" y="342" width="12" height="16" rx="3" fill="#FFB547" transform="rotate(${a} 370 376)"/>`).join('') +
+         `<circle cx="370" cy="376" r="26" fill="#FFB547"/><circle cx="370" cy="376" r="9" fill="#3b4a6b"/></g>`;
+    s += `<path d="M454,392 L560,520" stroke="#7aa7d6" stroke-width="30" stroke-linecap="round"/><path d="M454,392 L560,520" stroke="#cfefff" stroke-width="18" stroke-linecap="round"/>`;
+    // falling kibble
+    if (hero) for (let k = 0; k < 10; k++) { const p = (t - 1.0 - k * 0.12) / 0.5; if (p > 0 && p < 1) {
+      s += `<circle cx="${(458 + 104 * p).toFixed(1)}" cy="${(396 + 128 * p + 40 * p * p).toFixed(1)}" r="8" fill="#8a4b14"/>`; } }
+    const pile = hero ? clamp((t - 1.3) / 1.2) : 0;
+    s += `<ellipse cx="575" cy="600" rx="${(10 + 56 * pile).toFixed(1)}" ry="${(4 + 16 * pile).toFixed(1)}" fill="#8a4b14"/>`;
+    s += `<path d="M495,590 L655,590 L635,640 L515,640Z" fill="#ff6fae"/><ellipse cx="575" cy="590" rx="80" ry="14" fill="#ff8fc0"/>`;
+    // the cat: asleep, then wakes and comes to eat
+    const awake = hero && t > 1.4, cx = hero ? 790 - 70 * eo((t - 1.6) / 1.0) : 790;
+    s += catDraw(cx, 560, awake, t, hero && t > 2.7);
+    s += wire(160, 600, 300, 380) + board(160, 640, t, hero);
+    if (!hero) { s += pulse(370, 376, 40, t, '#FFB547'); s += lab(370, 470, 'المحرّك والمؤقّت', '#FFB547'); }
+    else {
+      s += lab(570, 110, 'الثامنة: وقت الطعام!', '#2EE6C5', eo((t - 0.8) / 0.4));
+      if (t > 2.6) s += lab(680, 300, 'في موعده تماماً', '#FFB547', eo((t - 2.6) / 0.5));
+    }
+    return s;
+  };
+
+  // ------------------------------------------------------------------ recycling sorter (by colour)
+  const ITEM = { b: '#3FA3FF', g: '#2fb36b', y: '#FFC93C' }, ITEM_AR = { b: 'أزرق', g: 'أخضر', y: 'أصفر' };
+  function item(k, x, y) {
+    if (k === 'b') return `<rect x="${x - 16}" y="${y - 52}" width="32" height="52" rx="10" fill="${ITEM.b}"/><rect x="${x - 7}" y="${y - 64}" width="14" height="14" rx="3" fill="#1f6fd1"/><rect x="${x - 16}" y="${y - 36}" width="32" height="12" fill="#fff" opacity="0.6"/>`;
+    if (k === 'g') return `<rect x="${x - 20}" y="${y - 46}" width="40" height="46" rx="12" fill="${ITEM.g}" opacity="0.92"/><rect x="${x - 16}" y="${y - 56}" width="32" height="12" rx="4" fill="#1d7a4b"/><rect x="${x - 12}" y="${y - 38}" width="8" height="26" rx="4" fill="#fff" opacity="0.5"/>`;
+    return `<rect x="${x - 18}" y="${y - 50}" width="36" height="50" rx="6" fill="${ITEM.y}"/><ellipse cx="${x}" cy="${y - 50}" rx="18" ry="6" fill="#e0a800"/><rect x="${x - 18}" y="${y - 32}" width="36" height="10" fill="#d6492f"/>`;
+  }
+  SC.sorter = (t, st) => {
+    const hero = st === 'hero';
+    let s = room('rms') + win(80, 70, 170, 130);
+    const BIN = { b: 560, g: 690, y: 815 }, BY = 540, P = [612, 336], V = 330, X0 = 50, X1 = 600, SX = 410;
+    // conveyor
+    s += `<rect x="40" y="330" width="560" height="34" rx="17" fill="#2d3446"/>`;
+    const off = hero ? (t * V) % 40 : 0;
+    for (let k = 0; k < 15; k++) { const x = 60 + ((k * 40 + off) % 540); s += `<rect x="${x.toFixed(1)}" y="334" width="18" height="6" rx="3" fill="#5b6478"/>`; }
+    [70, 320, 570].forEach(x => { s += `<circle cx="${x}" cy="347" r="15" fill="#5b6478"/><circle cx="${x}" cy="347" r="5" fill="#23262e"/>`; });
+    s += `<rect x="90" y="364" width="14" height="196" fill="#5b6478"/><rect x="520" y="364" width="14" height="196" fill="#5b6478"/>`;
+    // colour sensor above the belt
+    const items = 'bgybgy'.split('').map((k, i) => ({ k, t0: 0.15 + i * 0.85 }));
+    let under = null, count = { b: 0, g: 0, y: 0 }, next = null, drawn = '';
+    if (hero) items.forEach(it => {
+      const u = t - it.t0, travel = (X1 - X0) / V;
+      if (u < 0) return;
+      if (u < travel) { const x = X0 + V * u; drawn += item(it.k, x, 330); if (Math.abs(x - SX) < 34) under = it.k; if (!next) next = it.k; }
+      else if (u < travel + 0.55) { const p = (u - travel) / 0.55, x = P[0] + (BIN[it.k] - P[0]) * p, y = P[1] + (BY - P[1]) * p * p;
+        drawn += item(it.k, x, y); if (!next) next = it.k; }
+      else count[it.k]++;
+    });
+    if (!hero) { drawn = item('g', SX, 330) + item('b', 200, 330); under = null; }
+    const beam = hero && under ? ITEM[under] : '#ffffff';
+    s += `<path d="M${SX - 16},244 L${SX - 44},316 L${SX + 44},316 L${SX + 16},244Z" fill="${beam}" opacity="${hero && under ? 0.45 : 0.18}"/>`;
+    s += `<rect x="${SX - 44}" y="190" width="88" height="56" rx="12" fill="#14213d"/><circle cx="${SX}" cy="232" r="13" fill="#6EC8FF"/><circle cx="${SX}" cy="232" r="5" fill="#fff"/>` +
+         `<rect x="${SX - 6}" y="120" width="12" height="70" fill="#7b8399"/>`;
+    // diverter at the end of the belt points to the right bin
+    const ang = k => Math.atan2(BY - P[1], BIN[k] - P[0]) * 180 / Math.PI;
+    const a = hero && next ? ang(next) : 75;
+    s += `<g transform="rotate(${a.toFixed(1)} ${P[0]} ${P[1]})"><rect x="${P[0]}" y="${P[1] - 8}" width="130" height="16" rx="8" fill="#FF6FAE"/></g><circle cx="${P[0]}" cy="${P[1]}" r="14" fill="#c2185b"/>`;
+    s += drawn;
+    // bins
+    [['b', 'بلاستيك'], ['g', 'زجاج'], ['y', 'معادن']].forEach(([k, nm]) => { const x = BIN[k];
+      s += `<path d="M${x - 58},${BY} L${x + 58},${BY} L${x + 48},${BY + 150} L${x - 48},${BY + 150}Z" fill="${ITEM[k]}"/><rect x="${x - 64}" y="${BY - 10}" width="128" height="18" rx="8" fill="#000" fill-opacity="0.18"/>` +
+           `<text x="${x}" y="${BY + 70}" text-anchor="middle" ${F} font-size="26" fill="#fff">${nm}</text>` +
+           (hero ? `<text x="${x}" y="${BY + 128}" text-anchor="middle" font-family="Grotesk" font-weight="500" font-size="40" fill="#fff">${count[k]}</text>` : ''); });
+    s += board(200, 640, t, hero);
+    if (!hero) { s += pulse(SX, 220, 44, t, '#FFB547'); s += lab(SX, 90, 'مستشعر الألوان', '#FFB547'); }
+    else { s += lab(SX, 90, under ? 'اللون: ' + ITEM_AR[under] : 'مستشعر الألوان', under ? ITEM[under] : '#2EE6C5');
+           if (t > 2.0) s += lab(690, 180, 'كل قطعة إلى صندوقها', '#FFB547', eo((t - 2.0) / 0.5), 30); }
+    return s;
+  };
+
+  // ------------------------------------------------------------------ solar tracker (turns towards the sun)
+  SC.solar = (t, st) => {
+    const hero = st === 'hero';
+    const u = hero ? clamp(t / 4.6) : 0.18, th = (160 - 140 * u) * Math.PI / 180;
+    const sx = 438 + 320 * Math.cos(th), sy = 400 - 300 * Math.sin(th);
+    let s = sky('sko', '#7cc8ff', '#e6f6ff') + cloud(60 + (t * 25) % 900, 170, 0.7) + cloud(500 + 15 * Math.sin(t), 230, 0.6);
+    s += sun(sx, sy, t, 46) + hills();
+    // panel on a pivot, tilted towards the sun (it lags a little)
+    const PX = 438, PY = 430, want = (Math.atan2(sy - PY, sx - PX) * 180 / Math.PI) + 90;
+    const tilt = hero ? Math.max(-55, Math.min(55, want)) : 0;
+    if (hero) for (let k = 0; k < 3; k++) s += `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${(PX - 60 + k * 60).toFixed(1)}" y2="${PY}" stroke="#FFD54A" stroke-width="6" stroke-dasharray="14 12" stroke-dashoffset="${(-t * 60).toFixed(1)}" opacity="0.7"/>`;
+    s += `<rect x="${PX - 10}" y="${PY}" width="20" height="170" fill="#7b8399"/><rect x="${PX - 60}" y="596" width="120" height="22" rx="10" fill="#5b6478"/>`;
+    s += `<g transform="rotate(${tilt.toFixed(1)} ${PX} ${PY})"><rect x="${PX - 150}" y="${PY - 70}" width="300" height="70" rx="8" fill="#1c3f8a" stroke="#cfd8ee" stroke-width="5"/>` +
+         [1, 2, 3, 4, 5].map(i => `<line x1="${PX - 150 + i * 50}" y1="${PY - 70}" x2="${PX - 150 + i * 50}" y2="${PY}" stroke="#7aa3ff" stroke-width="2"/>`).join('') +
+         `<line x1="${PX - 150}" y1="${PY - 35}" x2="${PX + 150}" y2="${PY - 35}" stroke="#7aa3ff" stroke-width="2"/>` +
+         `<circle cx="${PX - 150}" cy="${PY - 86}" r="13" fill="#ff8a3d" stroke="#fff" stroke-width="3"/><circle cx="${PX + 150}" cy="${PY - 86}" r="13" fill="#ff8a3d" stroke="#fff" stroke-width="3"/></g>`;
+    s += `<circle cx="${PX}" cy="${PY}" r="14" fill="#23262e"/>`;
+    // battery
+    const pct = hero ? Math.round(20 + 80 * eo((t - 0.4) / 4.0)) : 20;
+    s += `<rect x="700" y="500" width="130" height="70" rx="12" fill="#fff" stroke="#0b1530" stroke-width="5"/><rect x="830" y="522" width="12" height="26" rx="4" fill="#0b1530"/>` +
+         `<rect x="708" y="508" width="${(114 * pct / 100).toFixed(1)}" height="54" rx="8" fill="${pct < 40 ? '#FFB547' : '#2fe07a'}"/>` +
+         `<text x="765" y="616" text-anchor="middle" font-family="Grotesk" font-weight="500" font-size="40" fill="#0b1530">${pct}%</text>`;
+    s += wire(PX + 10, 560, 700, 540) + board(110, 680, t, hero);
+    if (!hero) { s += pulse(PX - 150, PY - 86, 24, t, '#FFB547'); s += pulse(PX + 150, PY - 86, 24, t + 0.3, '#FFB547'); s += lab(438, 250, 'مستشعرا الضوء', '#FFB547'); }
+    else { s += lab(230, 590, 'يلتفت نحو الشمس', '#2EE6C5', eo((t - 0.3) / 0.5)); if (pct > 60) s += lab(700, 440, 'البطارية تُشحن', '#2fe07a', eo((t - 2.2) / 0.5), 30); }
+    return s;
+  };
+
   window.SCENES = SC;
 })();

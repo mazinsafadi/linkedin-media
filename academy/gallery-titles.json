@@ -42,7 +42,10 @@
   },
   "2026-12-06/certificates-ar": {
     "ar": "يوم حصاد الأحلام",
-    "en": "Harvest Day for Big Dreams"
+    "en": "Harvest Day for Big Dreams",
+    "links": {
+      "facebook": "https://www.facebook.com/122216304770472940/posts/122217073634472940"
+    }
   },
   "2026-12-06/light-ar": {
     "ar": "دارة تفتح عينيها للضوء",
@@ -60,7 +63,10 @@
   },
   "2026-12-06/snap-circuit-ar": {
     "ar": "مهندسات يرسمن المستقبل بالأسلاك",
-    "en": "Young Engineers Wiring the Future"
+    "en": "Young Engineers Wiring the Future",
+    "links": {
+      "facebook": "https://www.facebook.com/122216304770472940/posts/122216978096472940"
+    }
   },
   "2026-12-06/sound-ar": {
     "ar": "عندما تُصغي الأسلاك",
@@ -98,6 +104,27 @@
     "links": {
       "facebook": "https://www.facebook.com/122216304770472940/posts/122216753456472940"
     },
+    "hidden": true
+  },
+  "2026-12-13/myrobot-ar": {
+    "ar": "روبوتٌ صنعته يداي",
+    "en": "The Robot My Own Hands Built"
+  },
+  "2026-12-13/imagine-ar": {
+    "ar": "حين يُكمل الخيالُ ما بدأه الدليل",
+    "en": "Where the Manual Ends, Imagination Begins"
+  },
+  "2026-12-13/debug-ar": {
+    "ar": "كل خطأٍ خطوةٌ نحو الحل",
+    "en": "Every Bug Is a Step Forward"
+  },
+  "2026-12-13/team-ar": {
+    "ar": "أيادٍ كثيرة… ودارةٌ واحدة",
+    "en": "Many Hands, One Circuit"
+  },
+  "2026-12-13/yt-riemann-ar": {
+    "ar": "لغز ريمان في عصر الذكاء الاصطناعي",
+    "en": "The Riemann Riddle Meets AI",
     "hidden": true
   }
 }

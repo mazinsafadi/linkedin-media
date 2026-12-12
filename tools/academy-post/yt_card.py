@@ -3,7 +3,7 @@
 «جسر المعرفة» in the Academy look: an illustrated "video" card with AI effects instead of a
 photo, then the title block, chips and the standard footer. No faces, no photo needed.
 
-usage: yt_card.py OUT.jpg   (edit VIDEO below for another video)"""
+usage: yt_card.py OUT.jpg [KEY]   (KEY from VIDEOS below; add an entry for each new video)"""
 import re
 import sys
 from pathlib import Path
@@ -14,16 +14,31 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 ICONS = HERE / "node_modules/lucide-static/icons"
 
-VIDEO = dict(
-    kicker="من قناة جسر المعرفة على يوتيوب",
-    title="الذكاء الاصطناعي العام",
-    sub="مفترق طرق بين التعايش والسيطرة",
-    duration="2:44",
-    left=("handshake", "التعايش"),      # teal branch
-    right=("lock", "السيطرة"),          # amber branch
-    node="الذكاء الاصطناعي العام",
-    chips=[("sparkles", "الإمكانيات", ""), ("mountain", "التحديات", "am"), ("scale", "الأسئلة الأخلاقية", "")],
-)
+VIDEOS = {
+    # Wed 9 Dec 2026
+    "agi": dict(
+        kicker="من قناة جسر المعرفة على يوتيوب",
+        title="الذكاء الاصطناعي العام",
+        sub="مفترق طرق بين التعايش والسيطرة",
+        duration="2:44",
+        left=("handshake", "التعايش"),      # teal branch
+        right=("lock", "السيطرة"),          # amber branch
+        node="الذكاء الاصطناعي العام",
+        chips=[("sparkles", "الإمكانيات", ""), ("mountain", "التحديات", "am"), ("scale", "الأسئلة الأخلاقية", "")],
+    ),
+    # Tue 15 Dec 2026 (YMw8-9DcVtw)
+    "riemann": dict(
+        kicker="من قناة جسر المعرفة على يوتيوب",
+        title="لغز عمره 167 سنة",
+        sub="هل حلَّه الذكاء الاصطناعي؟",
+        duration="2:49",
+        left=("sigma", "الأعداد الأولية"),
+        right=("brain-circuit", "الذكاء الاصطناعي"),
+        node="فرضية ريمان",
+        chips=[("calculator", "الرياضيات", ""), ("lightbulb", "الفضول العلمي", "am"), ("infinity", "أسرار الأعداد", "")],
+    ),
+}
+VIDEO = VIDEOS["agi"]
 
 
 def icon(name):
@@ -137,4 +152,5 @@ def build(out):
 
 
 if __name__ == "__main__":
+    VIDEO = VIDEOS[sys.argv[2] if len(sys.argv) > 2 else "agi"]
     build(sys.argv[1])

@@ -452,6 +452,65 @@ POSTS["fb-cert"] = dict(_FB, photo="class-certificates", top=120,
 </div>
 <p class="line">يوم ختامي يعرض فيه الطلاب مشاريعهم</p>""")
 
+# Week of 13-19 Dec 2026 (Arabic, Facebook; every post also a story)
+POSTS["fb-myrobot"] = dict(_FB, photo="girl-wedo-robot-2", top=560, zoom=1.3, cx=0.38,
+    nodes=[("puzzle", 1012, 600, 96, "a"), ("bot", 330, 165, 100, "t"), ("flask-conical", 68, 236, 84, "t"), ("rocket", 84, 904, 92, "a"),
+           ("code-xml", 1012, 420, 88, "t"), ("sparkles", 560, 146, 52, "m"), ("cog", 35, 720, 52, "m"), ("cpu", 1045, 790, 52, "m")],
+    arcs=[(2, 1, -30), (1, 5, -20), (2, 6, 20), (6, 3, 10), (4, 0, -20), (0, 7, -16)],
+    fx=dict(seed=21, sparkles=12,
+            frames=[dict(obj=0, pos="bottom")],
+            holo=[dict(card=[580, 340], icon="bot", h=100, r=30)],
+            panels=[dict(card=[740, 300], type="code", w=170, tilt=3), dict(card=[110, 80], type="ai", w=150, tilt=-3)]),
+    headline="هذا روبوتي!",
+    body="""<div class="chips">
+  <span class="chip"><i>{ic_bot}</i>روبوتات</span>
+  <span class="chip am"><i>{ic_blocks}</i>بناء</span>
+  <span class="chip"><i>{ic_code}</i>برمجة</span>
+</div>
+<p class="line">من قطع متفرّقة إلى روبوت يتحرّك ببرنامج يكتبه الطلاب بأنفسهم</p>""")
+POSTS["fb-imagine"] = dict(_FB, photo="lego-wedo-table", top=600, zoom=1.45, cx=0.40, h1=72,
+    nodes=[("puzzle", 580, 150, 96, "a"), ("bot", 200, 160, 100, "t"), ("flask-conical", 68, 300, 84, "t"), ("rocket", 84, 904, 92, "a"),
+           ("code-xml", 770, 174, 88, "t"), ("sparkles", 400, 138, 52, "m"), ("cog", 35, 720, 52, "m"), ("cpu", 1040, 815, 52, "m")],
+    arcs=[(1, 5, -20), (5, 0, -20), (0, 4, -20), (2, 1, -30), (2, 6, 20), (6, 3, 10)],
+    fx=dict(seed=24, sparkles=12,
+            frames=[dict(obj=0, pos="top"), dict(obj=1, pos="top")],
+            holo=[dict(card=[150, 300], icon="lightbulb", h=96, r=28, color="a")],
+            panels=[dict(card=[40, 470], type="code", w=170, tilt=-3), dict(card=[400, 90], type="ai", w=150, tilt=3)]),
+    headline="نبدأ بالدليل… ونكمل بالخيال",
+    body="""<div class="chips">
+  <span class="chip"><i>{ic_blocks}</i>بناء</span>
+  <span class="chip am"><i>{ic_idea}</i>خيال</span>
+  <span class="chip"><i>{ic_code}</i>برمجة</span>
+</div>
+<p class="line">نتبع خطوات البناء أولاً، ثم نضيف أفكارنا الخاصة</p>""")
+POSTS["fb-debug"] = dict(_FB, photo="girls-sound-kit-build", top=760, zoom=1.4, cx=0.42,
+    fx=dict(seed=27, sparkles=12,
+            frames=[dict(obj=0, pos="bottom")],
+            holo=[dict(card=[720, 380], icon="wrench", h=96, r=28, color="a")],
+            panels=[dict(card=[700, 150], type="code", w=170, tilt=3), dict(card=[40, 430], type="wave", w=160, tilt=-3)]),
+    headline="نجرّب… نخطئ… ونصلح",
+    body="""<div class="chips">
+  <span class="chip"><i>{ic_zap}</i>تجربة</span>
+  <span class="chip am"><i>{ic_fix}</i>إصلاح</span>
+  <span class="chip"><i>{ic_cog}</i>تفكير منطقي</span>
+</div>
+<p class="line">كل خطأ في الدارة درس جديد في التفكير</p>""")
+POSTS["fb-team"] = dict(_FB, photo="girls-circuit-board", top=506, zoom=1.6, cx=0.58, h1=76,
+    nodes=[("puzzle", 1012, 215, 96, "a"), ("bot", 1000, 620, 100, "t"), ("flask-conical", 68, 236, 84, "t"), ("rocket", 84, 904, 92, "a"),
+           ("code-xml", 1012, 420, 88, "t"), ("sparkles", 60, 480, 52, "m"), ("cog", 35, 720, 52, "m"), ("cpu", 1045, 780, 52, "m")],
+    arcs=[(0, 4, -24), (4, 1, -20), (1, 7, -16), (2, 5, 20), (5, 6, 20), (6, 3, 10)],
+    fx=dict(seed=30, sparkles=12,
+            frames=[dict(obj=0, pos="bottom")],
+            holo=[dict(card=[860, 300], icon="users", h=96, r=28)],
+            panels=[dict(card=[20, 300], type="ai", w=150, tilt=-3), dict(card=[760, 520], type="chart", w=150, tilt=3)]),
+    headline="فريق واحد… وأدوار كثيرة",
+    body="""<div class="chips">
+  <span class="chip"><i>{ic_users}</i>عمل جماعي</span>
+  <span class="chip am"><i>{ic_cog}</i>تصميم</span>
+  <span class="chip"><i>{ic_zap}</i>دارات</span>
+</div>
+<p class="line">من يصمّم، ومن يوصل الأسلاك، ومن يعرض النتيجة</p>""")
+
 CSS = """
 @font-face{font-family:"Plex Arabic";font-weight:400;src:url("node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Plex Arabic";font-weight:500;src:url("node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2")}
@@ -639,7 +698,8 @@ def page(lang):
     body = p["body"].format(ic_blocks=icon("blocks"), ic_cap=icon("graduation-cap"), ic_cog=icon("cog"),
                             ic_zap=icon("zap"), ic_bot=icon("bot"), ic_code=icon("code-xml"),
                             ic_brief=icon("briefcase-business"), ic_bldg=icon("building-2"), ic_users=icon("users"),
-                            ic_target=icon("target"), ic_flow=icon("workflow"))
+                            ic_target=icon("target"), ic_flow=icon("workflow"),
+                            ic_idea=icon("lightbulb"), ic_fix=icon("wrench"))
     h1s = f' style="font-size:{p["h1"]}px"' if "h1" in p else ""
     nodes = "".join(f'<div class="ic {c}" data-n="node{i}:{n}" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px"><span>{icon(n)}</span></div>' for i, (n, x, y, s, c) in enumerate(p["nodes"]))
     return f"""<!doctype html><html lang="{p.get('lang', lang)}"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
