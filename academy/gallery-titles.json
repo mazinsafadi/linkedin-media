@@ -108,7 +108,10 @@
   },
   "2026-12-13/myrobot-ar": {
     "ar": "روبوتٌ صنعته يداي",
-    "en": "The Robot My Own Hands Built"
+    "en": "The Robot My Own Hands Built",
+    "links": {
+      "facebook": "https://www.facebook.com/122216304770472940/posts/122217192614472940"
+    }
   },
   "2026-12-13/imagine-ar": {
     "ar": "حين يُكمل الخيالُ ما بدأه الدليل",
