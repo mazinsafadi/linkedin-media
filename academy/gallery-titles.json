@@ -122,7 +122,10 @@
   },
   "2026-12-13/debug-ar": {
     "ar": "كل خطأٍ خطوةٌ نحو الحل",
-    "en": "Every Bug Is a Step Forward"
+    "en": "Every Bug Is a Step Forward",
+    "links": {
+      "facebook": "https://www.facebook.com/122216304770472940/posts/122217483290472940"
+    }
   },
   "2026-12-13/team-ar": {
     "ar": "أيادٍ كثيرة… ودارةٌ واحدة",
