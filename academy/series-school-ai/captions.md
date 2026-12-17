@@ -17,8 +17,8 @@ Files: `epNN/school-ai-epNN-f916.mp4` (reel, story), `epNN/school-ai-epNN-f45.mp
 Video title in Buffer: «المدرسة في عصر الذكاء الاصطناعي · الحلقة N: <title>». Story text: «الحلقة N من «المدرسة في عصر الذكاء الاصطناعي»».
 Every caption: the episode line, one sentence, a question to the audience, the share line, then the contact lines and the hashtags (Mazin, 8 Dec 2026: more likes). Facebook's @followers tag cannot be sent through Buffer (it only works when picked in Facebook's own post box), so it is not in the captions.
 
-Contact lines:
-للتواصل: 054-878-8550
+Contact lines (the phone is wrapped in U+2066/U+2069 so it reads left to right in Arabic text):
+للتواصل: ⁦054-878-8550⁩
 https://www.aiaj.xyz
 
 ## ep1 — طلابُنا يستخدمونه… فهل يفهمونه؟

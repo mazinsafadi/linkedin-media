@@ -34,7 +34,7 @@ Swipe through the 8 pages for the full picture. 👉
 
 - Video: nabeeh-calls-first-ar.mp4 (1080x1350, 30 fps, with music), title «نبيه يتّصل أولاً», thumbnail at 3.2 s (nabeeh-calls-first-ar-cover.jpg)
 - Built with tools/nabeeh-post/film.py from tools/nabeeh-post/film_ar.html; music from tools/nabeeh-post/audio_calls_first.py
-- Arabic hashtags are written in LinkedIn's {hashtag|#|...} form, as in earlier Arabic posts
+- (Old note, replaced 17 Dec 2026) Arabic hashtags are now plain #tags; the {hashtag|#|...} form showed as raw text. See tools/academy-post/README.md, Caption text rules
 
 ```
 لم يتّصل المريض بعد… لكنّ نبيه اتّصل به. 📞

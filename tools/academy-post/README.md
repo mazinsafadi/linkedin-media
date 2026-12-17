@@ -108,3 +108,8 @@ The gallery shows only images that have an entry in that file. Two more fields p
   Buffer's `get_post` gives the URL as `externalLink` after the post is sent.
 - `hidden: true`: for any image that shows or mentions Nabeeh, and for graphic-only or AI-illustrated images
   (cards, carousels, YouTube promos). The gallery shows only real photos from Academy activities, and nothing about Nabeeh.
+
+## Caption text rules (Mazin, 17 Dec 2026)
+
+- Hashtags: write plain `#tag` on every platform (LinkedIn, Facebook, Instagram). Never use LinkedIn's `{hashtag|#|...}` form: through Buffer it shows as raw text. Buffer turns plain `#tags` into real LinkedIn hashtags.
+- Phone numbers and other Latin or number runs inside Arabic text: wrap them in LTR isolation, U+2066 before and U+2069 after, e.g. `للتواصل: \u2066054-878-8550\u2069` in Python. Otherwise RTL captions show the number reversed (8550-878-054).
