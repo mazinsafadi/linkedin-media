@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>نبيه · وكيل معاودة الاتصال</title>
+<link rel="stylesheet" href="film_kit.css">
+</head>
+<body>
+<div id="stage" dir="rtl">
+  <div id="bg"><div id="glow"></div><svg id="rings" class="abs" width="1080" height="1350"></svg></div>
+  <canvas id="grain" width="1080" height="1350"></canvas>
+  <header id="hdr">
+    <div class="lock"><img src="assets/logo_mark.png" alt=""><span class="bA">نبيه</span><span class="sep"></span><span class="bB">Nabeeh</span></div>
+    <div id="pill"></div>
+  </header>
+  <div id="scenes"></div>
+  <div id="endc"><img src="assets/logo_full.png" alt="Nabeeh"><div class="sl">More than answers. It acts.</div><div class="ul">nabeehagent.ai</div></div>
+  <footer id="ftr"><div class="rule"></div><div class="row"><span class="url">nabeehagent.ai</span><span>More than answers. It acts.</span></div></footer>
+</div>
+<script>
+window.FILM = {
+  dur: 22.0, end: 19.6, dir: 'rtl', ill: 'توضيح',
+  check: `{{icon:circle-check}}`,
+  pill: `{{icon:bell-ring}}تذكير بالمواعيد`,
+  scenes: [
+    { t0: 0.0, t1: 5.0, kicker: 'نبيه الطبي · وكيل معاودة الاتصال', h: 'قبل موعدك…<br><span class="cy">مكالمة من نبيه.</span>',
+      vis: { type: 'ripple', y: 330, icon: `{{icon:calendar-clock}}`, tags: [{ html: `{{icon:phone-outgoing}}مكالمة تذكير`, at: 1.7 }] } },
+    { t0: 4.8, t1: 10.8, kicker: 'كيف يعمل', h: 'من نظام العيادة<br><span class="cy">إلى هاتف المريض.</span>',
+      vis: { type: 'steps', y: 300, h: 400, items: [
+        { icon: `{{icon:database}}`, html: 'يقرأ المواعيد من نظام العيادة', at: 1.3 },
+        { icon: `{{icon:phone-outgoing}}`, html: 'يتصل بالمريض قبل موعده', at: 2.3 },
+        { icon: `{{icon:calendar-check}}`, html: 'يذكره بموعده: اليوم والساعة', at: 3.3 } ] } },
+    { t0: 10.6, t1: 16.4, kicker: 'وحين يتصل المريض بالعيادة', h: 'يعلن الوكيل الصوتي<br><span class="cy">موعده.</span>',
+      sub: 'فيؤكده المريض، أو يطلب سماعه مرة أخرى، أو يلغيه.',
+      vis: { type: 'callcard', y: 420, dir: 'in', title: 'مكالمة واردة', a: { icon: `{{icon:user-round}}`, html: 'المريض' }, b: { icon: 'logo', html: 'نبيه' },
+        tags: [{ html: `{{icon:check}}تأكيد`, at: 2.1 }, { html: `{{icon:repeat}}إعادة السماع`, at: 2.5 }, { html: `{{icon:x}}إلغاء`, at: 2.9, cls: 'am' }] } },
+    { t0: 16.2, t1: 19.9, kicker: 'جزء من شبكة نبيه', h: 'تذكير قبل الموعد.<br><span class="cy">وإعلان عند الاتصال.</span>',
+      vis: { type: 'chain', y: 460, packet: [17.4, 19.3], nodes: [
+        { icon: `{{icon:phone}}`, html: 'وكلاء صوتيون', at: 0.6 }, { icon: `{{icon:bell-ring}}`, html: 'وكيل معاودة<br>الاتصال', at: 0.8 },
+        { icon: `{{icon:message-circle}}`, html: 'واتساب', at: 1.0 }, { icon: `{{icon:database}}`, html: '<span class="lat">CRM</span> مشترك', at: 1.2 } ] } },
+  ],
+};
+</script>
+<script src="film_kit.js"></script>
+</body>
+</html>

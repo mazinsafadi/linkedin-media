@@ -37,6 +37,17 @@ VIDEOS = {
         node="فرضية ريمان",
         chips=[("calculator", "الرياضيات", ""), ("lightbulb", "الفضول العلمي", "am"), ("infinity", "أسرار الأعداد", "")],
     ),
+    # Tue 22 Dec 2026 (f3n7K3N9kKY)
+    "mammoth": dict(
+        kicker="من قناة جسر المعرفة على يوتيوب",
+        title="هل يعود الماموث؟",
+        sub="مشروع علمي لإحياء الفيل الصوفي العملاق",
+        duration="2:32",
+        left=("dna", "علم الجينات"),
+        right=("brain-circuit", "الذكاء الاصطناعي"),
+        node="الماموث الصوفي",
+        chips=[("microscope", "علوم الحياة", ""), ("snowflake", "العصر الجليدي", "am"), ("lightbulb", "فضول علمي", "")],
+    ),
 }
 VIDEO = VIDEOS["agi"]
 

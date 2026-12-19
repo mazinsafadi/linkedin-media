@@ -138,5 +138,37 @@
     "ar": "لغز ريمان في عصر الذكاء الاصطناعي",
     "en": "The Riemann Riddle Meets AI",
     "hidden": true
+  },
+  "2026-12-20/proud-ar": {
+    "ar": "شهادةٌ بيد… ومشروعٌ في الرأس",
+    "en": "A Certificate in Hand, a Project in Mind"
+  },
+  "2026-12-20/quiz-range-ar": {
+    "ar": "كيف يشعر الروبوت بالعائق؟",
+    "en": "How Does a Robot Sense an Obstacle?",
+    "hidden": true
+  },
+  "2026-12-20/inside-kit-ar": {
+    "ar": "أربعة أجزاء… ودارةٌ تعمل",
+    "en": "Four Parts, One Working Circuit"
+  },
+  "2026-12-20/team-table-ar": {
+    "ar": "كلُّ يدٍ تضيف قطعة",
+    "en": "Every Hand Adds a Piece"
+  },
+  "2026-12-20/yt-mammoth-ar": {
+    "ar": "هل يعود الماموث؟",
+    "en": "Will the Mammoth Return?",
+    "hidden": true
+  },
+  "2026-12-20/pro-portfolio-en": {
+    "ar": "ملفّ أعمال يتحدّث عنك",
+    "en": "A Portfolio That Speaks for You",
+    "hidden": true
+  },
+  "2026-12-20/pro-ai-app-en": {
+    "ar": "تطبيق ذكاء اصطناعي يتشكّل",
+    "en": "An AI App Takes Shape",
+    "hidden": true
   }
 }

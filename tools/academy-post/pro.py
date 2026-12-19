@@ -346,9 +346,52 @@ def dev_pages():
     return [frame("en", p, seed=40 + i, net_box=boxes[i], net_n=22) for i, p in enumerate((p1, p2, p3, p4, p5, p6))]
 
 
+
+# ---------------------------------------------------------------- Mon 21 Dec 2026: a portfolio to show (career change angle)
+
+def folio_card(rot, ic, col, title, line, phase, mock):
+    return (f'<div class="glass" style="position:relative;height:296px;padding:0;overflow:hidden;transform:rotate({rot}deg)">'
+            '<div style="display:flex;align-items:center;gap:9px;height:44px;padding:0 20px;border-bottom:1.5px solid rgba(169,182,211,.22);background:rgba(255,255,255,.03)">'
+            '<span style="width:13px;height:13px;border-radius:50%;background:#FF6B6B"></span><span style="width:13px;height:13px;border-radius:50%;background:#FFB547"></span>'
+            f'<span style="width:13px;height:13px;border-radius:50%;background:#2EE6C5"></span><span style="margin-left:auto;font-size:19px;font-weight:700;letter-spacing:.12em;color:#A9B6D3">{phase}</span></div>'
+            f'<div style="height:124px;position:relative;overflow:hidden;border-bottom:1.5px dashed rgba(169,182,211,.18)">{mock}</div>'
+            f'<div style="display:flex;align-items:center;gap:18px;padding:14px 22px">'
+            f'<div class="ring {col}" style="width:68px;height:68px">{icon(ic)}</div>'
+            f'<div style="min-width:0"><div style="font-size:30px;font-weight:700;line-height:1.15;color:#fff">{title}</div>'
+            f'<div style="margin-top:6px;font-size:22px;font-weight:500;line-height:1.3;color:#C9D3E6">{line}</div></div></div></div>')
+
+
+def page_portfolio_en():
+    bar = lambda x, y, w, h, c, o=1: f'<span style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:{min(h, 10)}px;background:{c};opacity:{o}"></span>'
+    web = (bar(26, 18, 380, 22, "rgba(46,230,197,.35)") + bar(26, 52, 170, 66, "rgba(122,167,255,.30)") + bar(210, 52, 196, 14, "rgba(242,245,250,.45)")
+           + bar(210, 76, 150, 14, "rgba(242,245,250,.25)") + bar(210, 100, 120, 18, "rgba(255,181,71,.7)"))
+    ai = (f'<span style="position:absolute;left:26px;top:20px;padding:10px 18px;border-radius:16px 16px 16px 4px;background:rgba(242,245,250,.12);font-size:20px;color:#F2F5FA">Summarise this report</span>'
+          f'<span style="position:absolute;right:26px;top:72px;display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:16px 16px 4px 16px;background:rgba(46,230,197,.18);border:1.5px solid rgba(46,230,197,.6);font-size:20px;color:#2EE6C5">'
+          f'<span style="width:22px;height:22px;display:block">{icon("sparkles")}</span>Done, 3 key points</span>')
+    iot = (f'<span style="position:absolute;left:50%;top:16px;width:90px;height:90px;margin-left:-45px;color:#7FF2DD;display:block">{icon("cpu")}</span>'
+           + "".join(f'<span style="position:absolute;left:50%;top:{61 - r}px;width:{2 * r}px;height:{2 * r}px;margin-left:{-r}px;border-radius:50%;border:2px solid rgba(46,230,197,{a})"></span>' for r, a in ((70, .35), (100, .2), (130, .1))))
+    cap = (bar(40, 22, 340, 96, "rgba(242,245,250,.06)") + bar(70, 84, 34, 22, "rgba(46,230,197,.75)") + bar(120, 66, 34, 40, "rgba(46,230,197,.75)")
+           + bar(170, 48, 34, 58, "rgba(255,181,71,.8)") + bar(220, 34, 34, 72, "rgba(46,230,197,.9)") + bar(290, 40, 70, 12, "rgba(242,245,250,.45)") + bar(290, 62, 56, 12, "rgba(242,245,250,.25)"))
+    cards = [
+        folio_card(-1.6, "layers", "t", "Full-stack web app", "Built and deployed", "PHASE 1", web),
+        folio_card(1.4, "brain-circuit", "w", "AI integration", "LLM APIs, RAG, LangChain", "PHASE 2", ai),
+        folio_card(1.2, "cpu", "t", "IoT and smart systems", "Arduino and sensors", "PHASE 3", iot),
+        folio_card(-1.4, "presentation", "a", "Capstone project", "Presented, with a portfolio", "PHASE 4", cap),
+    ]
+    grid = (f'<div style="position:absolute;left:64px;right:64px;top:532px;display:grid;grid-template-columns:1fr 1fr;gap:24px 26px">{"".join(cards)}</div>')
+    body = (header("en", "briefcase-business", "Professional training")
+            + '<div style="position:absolute;left:64px;right:64px;top:176px">'
+              '<div class="kicker">A career in tech</div>'
+              '<h1>Start your tech career<br>with a <em>portfolio</em> to show</h1>'
+              '<p class="sub">Professional AI Developer: four phases, 340 hours,<br>14 weeks. You finish with a capstone you present.</p></div>'
+            + grid
+                        + footer('<span class="site">aiaj.xyz</span>', '<span class="mail">Basic computer skills are enough to start</span>'))
+    return frame("en", body, seed=31, net_box=(640, 112, 1060, 260), net_n=18)
+
 PAGES = {
     "paths-en": page_paths_en,
     "builders-en": page_builders_en,
+    "portfolio-en": page_portfolio_en,
 }
 DECKS = {
     "developer-en": (dev_pages, "Professional AI Developer · 340 hours"),

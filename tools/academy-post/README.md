@@ -92,6 +92,20 @@ photos (focus and zoom per card, crop on hands and kits rather than faces), star
 with confetti, and the contact card. Episodes live in `EPISODES` in hero.py; add new ones for each week
 (a new skill per episode, Arabic only). Every face in the photos is already blurred.
 
+## New Facebook style (fb2.py, from 20 Dec 2026)
+
+```bash
+python3 fb2.py plan KEY      # /tmp/fb2_plan_KEY.jpg: the photo crop with face boxes and a 100 px grid
+python3 fb2.py KEY           # out/academy-KEY.jpg (quizzes also write KEY-answer for the story)
+```
+
+A full-bleed photo with an AI-vision layer, a big headline with a marked word, one line, and a comment
+bubble with the post's question (more comments). Layouts in `POSTS`: `moment` (stamp sticker, confetti and
+sparkles off the heads), `anatomy` (callouts from kit parts to glass tags; label only parts you can see),
+`quiz` (three answers; the story uses the `-answer` image). Photos whose faces are covered by emoji stickers
+(group-table, teens-certificates) need their heads listed in `heads` (page coordinates from the plan), since
+the JSON lists only blurred faces. The script prints `on_faces`, `over` and `coll`; all must be empty.
+
 ## Gallery titles (aiaj.xyz)
 
 Every Academy post image in a dated folder shows up by itself in the post gallery on aiaj.xyz

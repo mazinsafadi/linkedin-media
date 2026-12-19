@@ -474,5 +474,207 @@
     return s;
   };
 
+  // ------------------------------------------------------------------ smart greenhouse: the roof window opens and the fan starts when it gets hot
+  function fan(x, y, r, ang) {
+    let s = `<circle cx="${x}" cy="${y}" r="${r}" fill="#e8f4ff" stroke="#0b1530" stroke-width="4"/>`;
+    for (let i = 0; i < 3; i++) s += `<ellipse cx="${x}" cy="${(y - r * 0.45).toFixed(1)}" rx="${(r * 0.24).toFixed(1)}" ry="${(r * 0.5).toFixed(1)}" fill="#6EC8FF" transform="rotate(${(ang + i * 120).toFixed(1)} ${x} ${y})"/>`;
+    return s + `<circle cx="${x}" cy="${y}" r="${(r * 0.18).toFixed(1)}" fill="#0b1530"/>`;
+  }
+  SC.greenhouse = (t, st) => {
+    const hero = st === 'hero';
+    const temp = hero ? Math.round(t < 1.2 ? 25 + 9 * eo(t / 1.2) : 34 - 7 * eo((t - 1.7) / 2.3)) : 25;
+    const on = hero && t > 1.2, open = hero ? eo((t - 1.2) / 0.6) : 0, heat = hero ? clamp(t / 0.6) * (1 - eo((t - 1.8) / 1.6)) : 0;
+    let s = hero ? sky('skgh', '#7cc8ff', mix('e6f6ff', 'ffd9a0', heat)) : sky('skgb', '#7cc8ff', '#e6f6ff');
+    s += cloud(560 + 14 * Math.sin(t * 0.5), 70, 0.7) + sun(120, 105, t, 52 + 8 * heat) + hills();
+    s += `<rect x="0" y="596" width="876" height="140" fill="#74c463"/>`;
+    s += `<rect x="150" y="300" width="550" height="300" fill="#bfe9ff" fill-opacity="0.55" stroke="#ffffff" stroke-width="8"/>`;
+    s += `<path d="M150,300 L425,150 L700,300Z" fill="#bfe9ff" fill-opacity="0.5" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>`;
+    [260, 370, 480, 590].forEach(x => { s += `<line x1="${x}" y1="300" x2="${x}" y2="600" stroke="#ffffff" stroke-width="5"/>`; });
+    s += `<line x1="150" y1="450" x2="700" y2="450" stroke="#ffffff" stroke-width="5"/><line x1="425" y1="150" x2="425" y2="300" stroke="#ffffff" stroke-width="5"/>`;
+    // hot air leaving through the open roof window (drawn behind the panel)
+    if (open > 0.3) for (let k = 0; k < 3; k++) { const p = (t * 0.9 + k / 3) % 1, x0 = 505 + k * 45, y0 = 150 + 0.545 * (x0 - 425) - 12 - p * 90;
+      s += `<path d="M${x0},${y0.toFixed(1)} q8,-12 0,-24 q-8,-12 0,-24" stroke="#ff8a3d" stroke-width="6" fill="none" stroke-linecap="round" opacity="${((1 - p) * open).toFixed(2)}"/>`; }
+    // roof window, hinged at its upper end
+    const A = [470, 174.5], B = [620, 256.3], n = [0.4792, -0.8777], th = 16, P = (q, k) => `${(q[0] + n[0] * k).toFixed(1)},${(q[1] + n[1] * k).toFixed(1)}`;
+    s += `<path d="M${A[0]},${A[1]} L${B[0]},${B[1]}" stroke="#0b1530" stroke-opacity="${(0.2 + 0.5 * open).toFixed(2)}" stroke-width="12"/>`;
+    s += `<g transform="rotate(${(-34 * open).toFixed(1)} ${A[0]} ${A[1]})"><path d="M${A[0]},${A[1]} L${B[0]},${B[1]} L${P(B, th)} L${P(A, th)}Z" fill="#2EE6C5" stroke="#0b1530" stroke-width="4" stroke-linejoin="round"/></g>`;
+    // fan on the right wall
+    const FX = 640, FY = 400;
+    s += `<rect x="${FX + 36}" y="${FY - 6}" width="${700 - FX - 36}" height="12" fill="#7b8399"/>` + fan(FX, FY, 40, on ? t * 900 : 20);
+    if (on) for (let k = 0; k < 3; k++) { const p = (t * 1.2 + k / 3) % 1;
+      s += `<path d="M${(FX - 56 - p * 90).toFixed(1)},${FY - 26 + k * 26} q-20,-10 -40,0" stroke="#6EC8FF" stroke-width="5" fill="none" opacity="${(1 - p).toFixed(2)}" stroke-linecap="round"/>`; }
+    // soil and plants
+    s += `<rect x="270" y="565" width="360" height="35" rx="10" fill="#8b5a2b"/>`;
+    [330, 440, 550].forEach((x, i) => { s += plant(x, 568, 0.95, t, i); });
+    if (heat > 0.02) for (let k = 0; k < 4; k++) { const p = (t * 0.8 + k / 4) % 1, x0 = 290 + k * 90;
+      s += `<path d="M${x0},${(540 - p * 160).toFixed(1)} q10,-14 0,-28 q-10,-14 0,-28" stroke="#ff8a3d" stroke-width="5" fill="none" stroke-linecap="round" opacity="${(heat * (1 - p) * 0.8).toFixed(2)}"/>`; }
+    // temperature display and sensor on the left wall
+    s += `<rect x="168" y="322" width="124" height="74" rx="14" fill="#fff" stroke="#0b1530" stroke-width="4"/>` +
+         `<text x="230" y="375" text-anchor="middle" font-family="Grotesk" font-weight="700" font-size="44" fill="${temp > 30 ? '#e03131' : '#0b1530'}">${temp}°</text>`;
+    s += `<line x1="230" y1="396" x2="230" y2="430" stroke="#0e1530" stroke-width="5"/><rect x="212" y="430" width="36" height="28" rx="8" fill="#14213d"/><circle cx="230" cy="444" r="7" fill="${hero ? '#2EE6C5' : '#3b4a6b'}"/>`;
+    s += wire(700, 560, 760, 640) + board(800, 668, t, hero);
+    if (!hero) { s += pulse(230, 444, 30, t, '#FFB547'); s += lab(250, 255, 'مستشعر الحرارة', '#FFB547'); }
+    else { s += lab(752, 62, 'النافذة تُفتح', '#FFB547', eo((t - 1.4) / 0.5), 30); s += lab(560, 322, 'المروحة تعمل', '#6EC8FF', eo((t - 1.7) / 0.5), 30);
+           if (t > 2.6) s += lab(255, 255, 'الجوّ يعتدل', '#2EE6C5', eo((t - 2.6) / 0.5), 30); }
+    return s;
+  };
+
+  // ------------------------------------------------------------------ smart door: opens for the right card, closes by itself
+  function handCard(x, y) {
+    let s = `<path d="M${x + 150},${y + 18} L960,${y + 60}" stroke="#4C97FF" stroke-width="74" stroke-linecap="round"/>` +
+            `<path d="M${x + 20},${y + 6} L${x + 160},${y + 20}" stroke="#f1c27d" stroke-width="52" stroke-linecap="round"/>`;
+    s += `<g transform="rotate(-8 ${x - 40} ${y})"><rect x="${x - 98}" y="${y - 34}" width="106" height="68" rx="10" fill="#2f6fde" stroke="#fff" stroke-width="4"/>` +
+         `<rect x="${x - 84}" y="${y - 20}" width="26" height="20" rx="4" fill="#FFC93C"/><rect x="${x - 84}" y="${y + 12}" width="60" height="7" rx="3" fill="#fff" opacity="0.7"/></g>`;
+    s += `<circle cx="${x}" cy="${y}" r="38" fill="#f1c27d"/>`;
+    for (let k = 0; k < 4; k++) s += `<ellipse cx="${x - 30}" cy="${y - 24 + k * 16}" rx="16" ry="9" fill="#e9b36a"/>`;
+    return s;
+  }
+  SC.door = (t, st) => {
+    const hero = st === 'hero', cid = hero ? 'drch' : 'drcb';
+    const hx = hero ? 1010 - 320 * eo((t - 0.1) / 0.9) + 320 * eo((t - 2.4) / 0.8) : 1010;
+    const ok = hero && t > 1.15 && t < 3.6, open = hero ? eo((t - 1.3) / 0.7) * (1 - eo((t - 3.6) / 0.7)) : 0;
+    let s = sky(hero ? 'skdh' : 'skdb', '#8fd3ff', '#eaf7ff') + cloud(560 + 12 * Math.sin(t * 0.5), 40, 0.6);
+    s += `<rect x="0" y="120" width="876" height="480" fill="#ffd8a8"/><rect x="0" y="100" width="876" height="40" fill="#c0503f"/>`;
+    s += win(60, 250, 170, 130) + `<rect x="0" y="600" width="876" height="136" fill="#c9ccd4"/>` + [0, 1, 2, 3, 4, 5, 6].map(i => `<line x1="${i * 140}" y1="600" x2="${i * 140 - 60}" y2="736" stroke="#aeb3bd" stroke-width="4"/>`).join('');
+    // the room behind the doorway, and light falling outside when it opens
+    s += `<defs><linearGradient id="${cid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffd27a"/></linearGradient><clipPath id="${cid}"><rect x="330" y="230" width="200" height="370"/></clipPath></defs>`;
+    s += `<rect x="316" y="216" width="228" height="384" rx="6" fill="#ffffff"/><rect x="330" y="230" width="200" height="370" fill="url(#${cid}g)"/>`;
+    s += `<line x1="430" y1="230" x2="430" y2="280" stroke="#7a4b00" stroke-width="4"/><path d="M405,300 Q430,272 455,300Z" fill="#FFB547"/><circle cx="430" cy="306" r="9" fill="#fff59d"/>`;
+    s += `<rect x="350" y="470" width="70" height="130" rx="6" fill="#9b8cff"/><circle cx="480" cy="540" r="34" fill="#2fb36b"/><rect x="468" y="560" width="24" height="40" fill="#8b5a2b"/>`;
+    if (open > 0.02) s += `<path d="M330,600 L530,600 L590,736 L270,736Z" fill="#fff3c4" opacity="${(0.55 * open).toFixed(2)}"/>`;
+    // the door slides into the wall
+    const dx = 330 - 196 * open;
+    s += `<g clip-path="url(#${cid})"><rect x="${dx.toFixed(1)}" y="230" width="200" height="370" fill="#8d5a3b"/>` +
+         `<rect x="${(dx + 26).toFixed(1)}" y="258" width="148" height="140" rx="10" fill="#7a4b2f"/><rect x="${(dx + 26).toFixed(1)}" y="420" width="148" height="150" rx="10" fill="#7a4b2f"/>` +
+         `<circle cx="${(dx + 176).toFixed(1)}" cy="420" r="10" fill="#FFC93C"/></g>`;
+    s += `<rect x="360" y="604" width="140" height="18" rx="8" fill="#5b6478"/>`;
+    // card reader with its light
+    const led = ok ? '#2fe07a' : hero && t > 3.6 ? '#ff5b5b' : '#3b4a6b';
+    s += `<rect x="596" y="320" width="68" height="104" rx="14" fill="#14213d" stroke="#0e1530" stroke-width="4"/><circle cx="630" cy="342" r="9" fill="${led}"/>` +
+         [0, 1, 2].map(k => `<path d="M${612 + k * 9},${372 - k * 6} q${12 + k * 4},${14 + k * 6} 0,${28 + k * 12}" stroke="#6EC8FF" stroke-width="4" fill="none" stroke-linecap="round" transform="rotate(-90 630 386)"/>`).join('');
+    if (hero && t > 1.0 && t < 1.7) for (let k = 0; k < 2; k++) { const p = ((t - 1.0) * 1.6 + k * 0.5) % 1;
+      s += `<circle cx="630" cy="380" r="${(50 + p * 50).toFixed(1)}" fill="none" stroke="#2fe07a" stroke-width="${(6 * (1 - p)).toFixed(1)}" opacity="${(1 - p).toFixed(2)}"/>`; }
+    s += wire(630, 424, 760, 640) + board(800, 668, t, hero);
+    if (hero) s += handCard(hx, 382);
+    if (!hero) { s += pulse(630, 372, 46, t, '#FFB547'); s += lab(630, 262, 'قارئ البطاقات', '#FFB547'); }
+    else { s += lab(640, 262, 'بطاقة صحيحة', '#2fe07a', ok ? eo((t - 1.15) / 0.4) : 0, 30);
+           s += lab(430, 175, t < 3.5 ? 'الباب يُفتح' : 'ويُغلق وحده', '#FFB547', eo((t - 1.4) / 0.5), 30); }
+    return s;
+  };
+
+  // ------------------------------------------------------------------ flood alarm: the water reaches the red line, the alarm sounds
+  SC.flood = (t, st) => {
+    const hero = st === 'hero';
+    const WL = hero ? 590 - 128 * eo((t - 0.3) / 2.0) : 590, alarm = hero && WL <= 474, flash = alarm && Math.floor(t * 4) % 2 === 0;
+    let s = hero ? sky('skfh', '#9fb2c6', '#e2e9f0') : sky('skfb', '#8fd3ff', '#eaf7ff');
+    if (!hero) s += sun(760, 95, t, 46);
+    s += cloud(80 + 12 * Math.sin(t * 0.6), 70, 0.9, hero ? '#8a9bb0' : '#ffffff') + cloud(420 + 10 * Math.sin(t * 0.5), 55, 1.0, hero ? '#7d8ea3' : '#ffffff') + (hero ? cloud(640, 85, 0.8, '#8a9bb0') : '');
+    // water in the river channel, under the ground shape
+    const wv = k => (6 * Math.sin(t * 4 + k)).toFixed(1);
+    s += `<path d="M230,${WL} Q300,${WL - +wv(0)} 370,${WL} T510,${WL} T650,${WL} L650,690 L230,690Z" fill="#3fa9f5"/>`;
+    s += `<path d="M0,420 L250,420 C300,420 300,640 360,640 L540,640 C600,640 600,420 650,420 L876,420 L876,736 L0,736Z" fill="#8fd17a"/>`;
+    s += `<path d="M0,452 L240,452 C282,452 286,672 360,672 L540,672 C614,672 618,452 660,452 L876,452 L876,736 L0,736Z" fill="#74c463"/>`;
+    // the house on the left bank
+    s += `<rect x="60" y="330" width="150" height="90" fill="#fff4e0" stroke="#0b1530" stroke-width="4"/><path d="M48,334 L135,270 L222,334Z" fill="#c0503f"/>` +
+         `<rect x="88" y="356" width="40" height="34" fill="${alarm ? '#fff59d' : '#9fd8ff'}" stroke="#0b1530" stroke-width="3"/><rect x="150" y="364" width="34" height="56" fill="#8d5a3b"/>`;
+    // measuring pole with the red line and the sensor
+    s += `<rect x="440" y="360" width="20" height="290" fill="#ffffff" stroke="#0b1530" stroke-width="3"/>`;
+    for (let k = 0; k < 9; k++) s += `<rect x="440" y="${372 + k * 30}" width="${k % 2 ? 10 : 20}" height="5" fill="#0b1530"/>`;
+    s += `<rect x="412" y="467" width="76" height="8" rx="4" fill="#ff3b3b"/><rect x="462" y="456" width="40" height="30" rx="8" fill="#14213d"/><circle cx="482" cy="471" r="7" fill="${alarm ? '#ff5b5b' : hero ? '#2EE6C5' : '#3b4a6b'}"/>`;
+    // alarm tower on the right bank
+    s += `<rect x="752" y="230" width="16" height="190" fill="#7b8399"/><rect x="726" y="196" width="68" height="44" rx="10" fill="#14213d"/>` +
+         `<path d="M736,196 Q760,150 784,196Z" fill="${flash ? '#ff3b3b' : alarm ? '#ff9a9a' : '#c9d3e8'}"/>`;
+    if (alarm) { s += `<circle cx="760" cy="180" r="${flash ? 46 : 30}" fill="#ff3b3b" opacity="0.25"/>`;
+      for (let k = 0; k < 3; k++) { const p = (t * 1.5 + k / 3) % 1;
+        s += `<path d="M${800 + p * 50},${190 - 10 - p * 14} q${14 + p * 10},${20 + p * 14} 0,${40 + p * 28}" stroke="#ff3b3b" stroke-width="5" fill="none" stroke-linecap="round" opacity="${(1 - p).toFixed(2)}"/>`; } }
+    s += wire(482, 486, 600, 560, '#0e1530') + wire(600, 560, 760, 420, '#0e1530');
+    // rain
+    if (hero && t > 0.2) for (let k = 0; k < 44; k++) { const x = (k * 97 + 30) % 876, y = ((t * 900 + k * 53) % 560) - 40;
+      s += `<line x1="${x}" y1="${y.toFixed(1)}" x2="${x - 6}" y2="${(y + 22).toFixed(1)}" stroke="#4a6a8a" stroke-width="4" stroke-linecap="round" opacity="0.55"/>`; }
+    if (!hero) { s += pulse(482, 471, 30, t, '#FFB547'); s += lab(450, 310, 'مستشعر مستوى الماء', '#FFB547'); }
+    else { if (!alarm) s += lab(450, 310, 'الماء يرتفع', '#6EC8FF', eo((t - 0.6) / 0.5), 30);
+           else { s += lab(450, 310, 'إنذار مبكر!', '#ff5b5b', 1, 34); s += lab(160, 230, 'تحذير للجميع', '#FFB547', eo((t - 2.6) / 0.5), 30); } }
+    return s;
+  };
+
+  // ------------------------------------------------------------------ delivery drone: take off, deliver the parcel, come back
+  function drone(x, y, t, ang, parcel) {
+    let s = `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})">`;
+    if (parcel) s += `<line x1="-16" y1="16" x2="-12" y2="40" stroke="#0b1530" stroke-width="3"/><line x1="16" y1="16" x2="12" y2="40" stroke="#0b1530" stroke-width="3"/>` +
+                     `<rect x="-30" y="40" width="60" height="50" rx="6" fill="#c98b4e" stroke="#7a4b2f" stroke-width="3"/><rect x="-30" y="58" width="60" height="9" fill="#e9b36a"/>`;
+    s += `<rect x="-82" y="-14" width="164" height="10" rx="5" fill="#3b4a6b"/>`;
+    [-75, 75].forEach(px => { const w = 40 + 8 * Math.sin(t * 60 + px);
+      s += `<rect x="${px - 4}" y="-28" width="8" height="18" fill="#3b4a6b"/><ellipse cx="${px}" cy="-30" rx="${w.toFixed(1)}" ry="6" fill="#9fb2c6" opacity="0.65"/><rect x="${px - 30}" y="-32" width="60" height="4" rx="2" fill="#0b1530" opacity="0.8"/>`; });
+    s += `<rect x="-46" y="-20" width="92" height="36" rx="16" fill="#14213d"/><rect x="-36" y="-12" width="72" height="8" rx="4" fill="#2EE6C5"/><circle cx="34" cy="8" r="7" fill="#6EC8FF"/>` +
+         `<line x1="-30" y1="16" x2="-40" y2="34" stroke="#3b4a6b" stroke-width="5" stroke-linecap="round"/><line x1="30" y1="16" x2="40" y2="34" stroke="#3b4a6b" stroke-width="5" stroke-linecap="round"/></g>`;
+    return s;
+  }
+  SC.drone = (t, st) => {
+    const hero = st === 'hero';
+    const BX = 150, BY = 500, TY = 230, HX = 560, DY = 470;
+    let s = sky(hero ? 'skeh' : 'skeb', '#8fd3ff', '#eaf7ff') + cloud(60 + (t * 30) % 900, 90, 0.7) + cloud(470 + 12 * Math.sin(t * 0.5), 60, 0.8) + hills();
+    s += `<rect x="0" y="590" width="876" height="146" fill="#74c463"/>`;
+    // base pad and the blue house with its delivery spot
+    s += `<ellipse cx="${BX}" cy="${BY + 92}" rx="86" ry="20" fill="#5b6478"/><text x="${BX}" y="${BY + 102}" text-anchor="middle" font-family="Grotesk" font-weight="700" font-size="30" fill="#fff">H</text>`;
+    s += `<rect x="660" y="430" width="160" height="170" fill="#6EC8FF" stroke="#0b1530" stroke-width="4"/><path d="M646,434 L740,360 L834,434Z" fill="#1f6fd1"/><rect x="722" y="520" width="40" height="80" fill="#8d5a3b"/>` +
+         `<rect x="682" y="460" width="40" height="36" fill="#fff59d" stroke="#0b1530" stroke-width="3"/><rect x="762" y="460" width="40" height="36" fill="#fff59d" stroke="#0b1530" stroke-width="3"/>`;
+    s += `<path d="M${HX - 26},${592} L${HX + 26},${612} M${HX + 26},${592} L${HX - 26},${612}" stroke="#ff5b5b" stroke-width="8" stroke-linecap="round"/>`;
+    // the planned route
+    const route = `M${BX},${BY} L${BX},${TY} L${HX},${TY} L${HX},${DY}`;
+    s += `<path d="${route}" stroke="#FFB547" stroke-width="6" fill="none" stroke-dasharray="16 14" stroke-dashoffset="${(-t * 50).toFixed(1)}" opacity="${hero ? 0.45 : 1}"/>`;
+    [[BX, TY, 1], [HX, TY, 2], [HX, DY, 3]].forEach(([x, y, k]) => {
+      s += `<circle cx="${x}" cy="${y}" r="20" fill="#FFB547" opacity="${hero ? 0.5 : 1}"/><text x="${x}" y="${y + 9}" text-anchor="middle" font-family="Grotesk" font-weight="700" font-size="26" fill="#0b1530" opacity="${hero ? 0.6 : 1}">${k}</text>`; });
+    let x = BX, y = BY, ang = 0, parcel = true, drop = -1;
+    if (hero) {
+      const up = eo(t / 0.9), fly = eo((t - 0.9) / 1.4), down = eo((t - 2.3) / 0.6), rise = eo((t - 3.3) / 0.5), back = eo((t - 3.8) / 1.2);
+      x = BX + (HX - BX) * fly - (HX - BX) * back; y = BY - (BY - TY) * up + (DY - TY) * down - (DY - TY) * rise;
+      ang = t > 0.9 && t < 2.3 ? 8 * Math.sin(Math.PI * clamp((t - 0.9) / 1.4)) : t > 3.8 ? -8 * Math.sin(Math.PI * clamp((t - 3.8) / 1.2)) : 0;
+      if (t > 2.9) { parcel = false; drop = clamp((t - 2.9) / 0.35); }
+    }
+    if (drop >= 0) { const py = DY + 40 + (575 - DY - 40) * drop * drop;
+      s += `<rect x="${HX - 30}" y="${py.toFixed(1)}" width="60" height="50" rx="6" fill="#c98b4e" stroke="#7a4b2f" stroke-width="3"/><rect x="${HX - 30}" y="${(py + 18).toFixed(1)}" width="60" height="9" fill="#e9b36a"/>`; }
+    s += drone(x, y, t, ang, parcel);
+    if (!hero) { s += pulse(HX, TY, 24, t, '#FFB547'); s += lab(355, 128, 'مسار الرحلة', '#FFB547'); }
+    else { if (t > 0.9 && t < 3.1) s += lab(355, 128, 'الطرد في الطريق', '#6EC8FF', eo((t - 0.9) / 0.5), 30);
+           if (t >= 3.1) s += lab(355, 128, 'تمّ التوصيل!', '#2EE6C5', eo((t - 3.1) / 0.4), 34); }
+    return s;
+  };
+
+  // ------------------------------------------------------------------ robot artist: repeat 5 times, forward and turn 144 degrees, draws a star
+  function bot(x, y, ang) {
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})">` +
+      `<rect x="-26" y="-56" width="52" height="18" rx="8" fill="#23262e"/><rect x="-26" y="38" width="52" height="18" rx="8" fill="#23262e"/>` +
+      `<circle r="46" fill="#4C97FF" stroke="#0b1530" stroke-width="4"/><circle r="32" fill="#6eb0ff"/>` +
+      `<circle cx="26" cy="-15" r="10" fill="#fff"/><circle cx="26" cy="15" r="10" fill="#fff"/><circle cx="30" cy="-15" r="5" fill="#0b1530"/><circle cx="30" cy="15" r="5" fill="#0b1530"/>` +
+      `<circle r="12" fill="#7048e8" stroke="#fff" stroke-width="4"/></g>`;
+  }
+  SC.draw = (t, st) => {
+    const hero = st === 'hero', L = 400, X0 = 238, Y0 = 330;
+    const pts = [[X0, Y0]]; let a = 0;
+    for (let i = 0; i < 5; i++) { const p = pts[i]; pts.push([p[0] + L * Math.cos(a * Math.PI / 180), p[1] + L * Math.sin(a * Math.PI / 180)]); a += 144; }
+    let s = `<rect width="876" height="736" fill="#e6c79c"/>` + [0, 1, 2, 3, 4, 5].map(i => `<line x1="0" y1="${60 + i * 130}" x2="876" y2="${40 + i * 130}" stroke="#d4b07e" stroke-width="5"/>`).join('');
+    s += `<rect x="118" y="78" width="656" height="590" rx="10" fill="#000" opacity="0.12"/><rect x="108" y="66" width="656" height="590" rx="10" fill="#ffffff"/>`;
+    for (let i = 1; i < 12; i++) s += `<line x1="${108 + i * 54.7}" y1="66" x2="${108 + i * 54.7}" y2="656" stroke="#e3e8f2" stroke-width="2"/>`;
+    for (let i = 1; i < 11; i++) s += `<line x1="108" y1="${66 + i * 53.6}" x2="764" y2="${66 + i * 53.6}" stroke="#e3e8f2" stroke-width="2"/>`;
+    let x = X0, y = Y0, ang = 0, seg = 0, done = false;
+    if (hero) {
+      const u = (t - 0.15) / 0.72; seg = Math.max(0, Math.min(4, Math.floor(u)));
+      const f = u - seg, mv = clamp(f / 0.78), tr = clamp((f - 0.78) / 0.22);
+      if (u >= 5) { done = true; seg = 5; x = pts[5][0]; y = pts[5][1]; ang = 720; }
+      else if (u < 0) { x = X0; y = Y0; }
+      else { const p = pts[seg], q = pts[seg + 1], k = mv * mv * (3 - 2 * mv); x = p[0] + (q[0] - p[0]) * k; y = p[1] + (q[1] - p[1]) * k; ang = 144 * seg + 144 * tr; }
+      let line = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+      for (let i = 1; i <= Math.min(seg, 5); i++) line += ` L${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)}`;
+      if (!done && u >= 0) line += ` L${x.toFixed(1)},${y.toFixed(1)}`;
+      if (done) s += `<path d="M${pts.slice(0, 5).map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L')}Z" fill="#FFD54A" opacity="${(0.6 * eo((t - 3.8) / 0.5)).toFixed(2)}"/>`;
+      s += `<path d="${line}" stroke="#7048e8" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    s += bot(x, y, ang);
+    if (!hero) { s += pulse(X0, Y0, 16, t, '#FFB547'); s += lab(438, 128, 'القلم في وسط الروبوت', '#FFB547'); }
+    else if (!done) s += lab(438, 128, `تكرار ${Math.max(1, Math.min(5, seg + 1))} من 5`, '#4C97FF', eo((t - 0.1) / 0.4), 32);
+    else s += lab(438, 128, 'نجمة كاملة!', '#2EE6C5', eo((t - 3.75) / 0.4), 36);
+    return s;
+  };
+
   window.SCENES = SC;
 })();

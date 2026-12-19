@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Academy MENA · watch an AI app take shape</title>
+<link rel="stylesheet" href="../nabeeh-post/film_kit.css">
+<style>
+@font-face{font-family:"Grotesk";font-weight:500;src:url("node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Grotesk";font-weight:700;src:url("node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Plex Arabic";font-weight:500;src:url("node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2")}
+:root{--bg:#0B1530;--ink:#F2F5FA;--cy:#2EE6C5;--cy2:#7FF2DD;--mut:#C9D3E6;--dim:#A9B6D3;--am:#FFB547;--line:rgba(169,182,211,.28)}
+#stage{font-family:"Grotesk",sans-serif;background:var(--bg)}
+#glow{background:radial-gradient(circle,rgba(46,230,197,.13) 0%,rgba(46,230,197,.04) 34%,rgba(11,21,48,0) 64%)}
+.h{font-family:"Grotesk",sans-serif;font-weight:700;letter-spacing:-0.025em}
+.kicker{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:23px;color:var(--cy)}
+.ic{background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.22),rgba(46,230,197,.28) 46%,rgba(11,21,48,.92) 100%);border-color:rgba(255,255,255,.85);color:#fff;box-shadow:0 0 30px rgba(46,230,197,.45)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.028));border-color:rgba(169,182,211,.30)}
+.tag{background:rgba(46,230,197,.10);border-color:rgba(46,230,197,.7);color:var(--cy);font-family:"Grotesk",sans-serif;font-weight:700}
+.tag.am{background:rgba(255,181,71,.12);border-color:rgba(255,181,71,.8);color:var(--am)}
+.org .ic.hl{border-color:#FFB547;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.3),rgba(255,181,71,.45) 46%,rgba(11,21,48,.92) 100%);box-shadow:0 0 0 8px rgba(255,181,71,.18),0 0 44px rgba(255,181,71,.7)}
+.org span{font-family:"Grotesk",sans-serif;font-weight:500}
+.brand{display:flex;align-items:center;gap:18px}
+.logo{width:78px;height:78px;border-radius:20px;background:#000C7C;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(46,230,197,.45),0 0 26px rgba(46,230,197,.28)}
+.logo img{width:92%;height:auto;display:block}
+.names{display:flex;flex-direction:column;gap:3px}
+.names .n1{font-weight:700;font-size:30px;line-height:1.1}
+.names .n2{font-family:"Plex Arabic",sans-serif;font-weight:500;font-size:21px;color:#A9B6D3;direction:rtl;line-height:1.25;text-align:left}
+#pill{border-color:rgba(46,230,197,.7);background:rgba(46,230,197,.10);color:var(--cy);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:19px}
+#ftr .row{font-family:"Grotesk",sans-serif;font-weight:700}
+#ftr .row span:first-child{color:var(--cy)}
+#ftr .row .url{color:var(--mut);font-weight:500}
+#endc img{width:300px;border-radius:60px;box-shadow:0 0 0 3px rgba(46,230,197,.5),0 0 60px rgba(46,230,197,.35)}
+#endc .sl{font-family:"Grotesk",sans-serif;font-weight:700}
+#endc .ul{font-family:"Grotesk",sans-serif;font-size:32px}
+.msg .mb{font-family:"Grotesk",sans-serif}
+.chead2{color:var(--cy)}
+</style>
+</head>
+<body>
+<div id="stage" dir="ltr">
+  <div id="bg"><div id="glow"></div><svg id="rings" class="abs" width="1080" height="1350"></svg></div>
+  <canvas id="grain" width="1080" height="1350"></canvas>
+  <header id="hdr"><div class="brand"><div class="logo"><img src="logo.png" alt=""></div><div class="names"><span class="n1">AI Academy MENA</span><span class="n2">أكاديمية الذكاء الاصطناعي</span></div></div><div id="pill"></div></header>
+  <div id="scenes"></div>
+  <div id="endc"><img src="logo.png" alt="AI Academy MENA"><div class="sl">AI Academy MENA</div><div class="ul">aiaj.xyz · +972 54-878-8550</div></div>
+  <footer id="ftr"><div class="rule"></div><div class="row"><span>aiaj.xyz</span><span class="url">+972 54-878-8550</span></div></footer>
+</div>
+<script>
+window.FILM = {
+  dur: 22.6, end: 20.0, dir: 'ltr', logo: 'logo.png',
+  check: `{{icon:circle-check}}`,
+  pill: `{{icon:briefcase-business}}Professional training`,
+  scenes: [
+    { t0: 0.0, t1: 4.6, kicker: 'Phase 2 · AI integration', h: 'Watch an AI app<br><span class="cy">take shape.</span>',
+      vis: { type: 'ripple', y: 330, icon: `{{icon:message-square-code}}`, tags: [{ html: 'LLM APIs', at: 1.6 }, { html: 'RAG', at: 1.9 }, { html: 'LangChain', at: 2.2, cls: 'am' }] } },
+    { t0: 4.4, t1: 10.8, kicker: 'Step by step', h: 'Load. Index.<br><span class="cy">Retrieve. Answer.</span>',
+      vis: { type: 'code', y: 330, title: 'assistant.py', at: 1.0, step: 1.05, note: 'Simplified example',
+        lines: ['<span class="v">docs</span> = <span class="f">load_documents</span>(<span class="s">"course_notes/"</span>)',
+                '<span class="v">index</span> = <span class="f">build_index</span>(docs)   <span class="c"># embeddings</span>',
+                '<span class="v">hits</span> = index.<span class="f">search</span>(question, k=<span class="v">3</span>)',
+                '<span class="v">answer</span> = llm.<span class="f">answer</span>(question, context=hits)'] } },
+    { t0: 10.6, t1: 16.2, kicker: 'The result', h: 'An assistant that answers<br><span class="cy">from your own documents.</span>',
+      vis: { type: 'chat', y: 380, title: 'Course assistant · demo', msgs: [
+        { who: 'user', html: 'What does phase 2 cover?', at: 1.3 },
+        { who: 'ai', html: 'LLM APIs, prompt engineering, RAG, LangChain, machine learning, deep learning and data analysis.', at: 3.0 } ] } },
+    { t0: 16.0, t1: 20.2, kicker: 'Phase 2 of 4', h: '120 hours.<br><span class="cy">Core for everyone.</span>',
+      sub: 'Part of the 340-hour Professional AI Developer program.',
+      vis: { type: 'chain', y: 540, logo: 1, packet: [17.2, 19.7], nodes: [
+        { icon: `{{icon:layers}}`, html: 'Phase 1<br>Full-stack', at: 0.7 }, { icon: `{{icon:brain-circuit}}`, html: 'Phase 2<br>AI integration', at: 0.9 },
+        { icon: `{{icon:cpu}}`, html: 'Phase 3<br>IoT', at: 1.1 }, { icon: `{{icon:presentation}}`, html: 'Phase 4<br>Capstone', at: 1.3 } ] } },
+  ],
+};
+</script>
+<script src="../nabeeh-post/film_kit.js"></script>
+</body>
+</html>

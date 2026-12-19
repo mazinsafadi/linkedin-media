@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4 myths about AI in patient services</title>
+<link rel="stylesheet" href="nabeeh.css">
+<style>
+/* myth and fact cards */
+.mf{position:absolute;left:80px;right:80px}
+.myth{top:300px;height:300px;padding:36px 40px;border-radius:30px;background:rgba(255,93,115,.05);border:1.5px dashed rgba(255,93,115,.45)}
+.fact{top:690px;height:460px;padding:36px 40px}
+.lbl{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;font-size:19px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.lbl svg{width:22px;height:22px;stroke-width:2.6}
+.lbl.m{background:rgba(255,93,115,.12);color:var(--red);border:1.5px solid rgba(255,93,115,.55)}
+.lbl.f{background:rgba(55,230,255,.12);color:var(--cy);border:1.5px solid rgba(55,230,255,.5)}
+.num{position:absolute;right:40px;top:34px;font-size:20px;font-weight:700;letter-spacing:.14em;color:var(--dim)}
+.mq{font-size:46px;font-weight:600;line-height:1.3;letter-spacing:-0.02em;color:#c3cbe0;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:5px}
+
+.fq{margin-top:24px;font-size:44px;font-weight:700;line-height:1.2;letter-spacing:-0.025em}
+.fd{margin-top:18px;font-size:27px;line-height:1.5;color:var(--mut)}
+.turn{position:absolute;left:50%;top:612px;width:64px;height:64px;margin-left:-32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0a0f1c;border:2px solid rgba(55,230,255,.8);color:var(--cy);box-shadow:0 0 30px rgba(55,230,255,.35)}
+.turn svg{width:30px;height:30px;stroke-width:2.4}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.chips .tag{font-size:22px;padding:11px 18px}
+
+/* mini visuals inside the fact cards */
+.zones{display:flex;gap:18px;margin-top:28px}
+.zones .z{flex:1;padding:18px 20px;border-radius:18px;background:rgba(55,230,255,.06);border:1.5px solid rgba(55,230,255,.22)}
+.zones .z.lock{background:rgba(163,179,204,.05);border-color:rgba(163,179,204,.2)}
+.zones .zt{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cy2)}
+.zones .zt svg{width:22px;height:22px}
+.zones .zv{margin-top:10px;font-size:23px;font-weight:600}
+.zones i{display:block;height:12px;margin-top:14px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(163,179,204,.45) 0 16px,rgba(163,179,204,.15) 16px 24px)}
+.calls{display:flex;align-items:center;gap:18px;margin-top:26px}
+.calls .ic{width:78px;height:78px;flex:none;border-width:1.5px}
+.calls .ic img{width:46px}
+.calls svg.w{flex:1;height:78px}
+.mlane{display:flex;align-items:center;gap:16px;height:58px;border-top:1px solid rgba(120,180,255,.12);font-size:23px;font-weight:600}
+.mlane:first-of-type{margin-top:22px}
+.mlane .ic{width:42px;height:42px;flex:none;border-width:1.5px}
+.mlane .nm{flex:1}
+.mlane .tag{font-size:18px;padding:7px 14px}
+.ill{position:absolute;right:40px;bottom:22px;font-size:15px;color:var(--dim)}
+
+/* cover */
+#m1 .big{position:absolute;left:80px;top:290px;font-size:104px;font-weight:700;line-height:1.04;letter-spacing:-0.045em}
+#m1 .sub{top:560px}
+#m1 .pair{position:absolute;left:80px;right:80px;top:740px;height:380px}
+#m1 .cm{position:absolute;left:0;top:30px;width:430px;height:300px;padding:30px 32px;border-radius:28px;background:rgba(255,93,115,.05);border:1.5px dashed rgba(255,93,115,.45);transform:rotate(-3deg)}
+#m1 .cf{position:absolute;right:0;top:0;width:470px;height:330px;padding:30px 32px;transform:rotate(2deg)}
+#m1 .cm .mq{font-size:34px}
+#m1 .cf .fq{font-size:34px}
+#m1 .cm .bar,#m1 .cf .bar{height:12px;border-radius:6px;margin-top:16px}
+#m1 .cm .bar{background:rgba(255,93,115,.22)}
+#m1 .cf .bar{background:rgba(55,230,255,.25)}
+
+/* end */
+#m6 .chk{position:absolute;left:80px;right:80px;top:560px}
+#m6 .row{display:flex;align-items:center;gap:24px;height:116px;border-top:1px solid rgba(120,180,255,.14)}
+#m6 .row:first-child{border-top:0}
+#m6 .row .ic{width:76px;height:76px;flex:none;border-width:1.5px}
+#m6 .row .t{flex:1;font-size:33px;font-weight:600;letter-spacing:-0.015em}
+#m6 .row .t small{display:block;margin-top:4px;font-size:22px;font-weight:400;color:var(--mut)}
+#m6 .row .ok{width:44px;height:44px;color:var(--cy)}
+</style>
+</head>
+<body>
+
+<!-- 1 · cover -->
+<section class="slide" id="m1">
+  <div class="glow" style="left:380px;top:60px;width:1300px;height:1300px;background:radial-gradient(circle,rgba(27,108,255,.16) 0%,rgba(40,170,255,.05) 36%,rgba(5,7,13,0) 64%)"></div>
+  {{rings:1080,560}}
+  <div class="grain"></div>
+  {{hdr:MYTH VS FACT}}
+  <div class="kicker" style="top:212px">AI in patient services</div>
+  <div class="big">4 myths.<br><span class="cy">4 facts.</span></div>
+  <p class="sub">What an AI agent in a medical network really does, from a system in production.</p>
+  <div class="pair">
+    <div class="cm"><span class="lbl m">{{icon:x}}Myth</span><div style="margin-top:22px;position:relative"><span class="mq">"It just answers."</span></div><div class="bar" style="width:80%"></div><div class="bar" style="width:56%"></div></div>
+    <div class="card cf"><span class="lbl f">{{icon:check}}Fact</span><div class="fq">It acts.</div><div class="bar" style="width:86%"></div><div class="bar" style="width:70%"></div><div class="bar" style="width:48%"></div></div>
+  </div>
+  {{ftr:swipe}}
+</section>
+
+<!-- 2 · it acts -->
+<section class="slide" id="m2">
+  <div class="glow" style="left:260px;top:420px;width:1300px;height:1300px;background:radial-gradient(circle,rgba(27,108,255,.15) 0%,rgba(40,170,255,.05) 36%,rgba(5,7,13,0) 62%)"></div>
+  <div class="grain"></div>
+  {{hdr:02 / 06}}
+  <div class="kicker" style="top:212px">Myth 1</div>
+  <div class="mf myth"><span class="lbl m">{{icon:x}}Myth</span><span class="num">01</span><div style="margin-top:26px;position:relative;display:inline-block"><span class="mq">"An AI phone agent just answers questions."</span></div></div>
+  <div class="turn">{{icon:arrow-down}}</div>
+  <div class="mf card fact"><span class="lbl f">{{icon:check}}Fact</span>
+    <div class="fq">Nabeeh acts on the request.</div>
+    <div class="fd">It books appointments, moves requests between clinics, hospitals and labs, and calls patients with reminders and updates.</div>
+    <div class="chips"><span class="tag ok">{{icon:calendar-check}}Books</span><span class="tag ok">{{icon:workflow}}Routes</span><span class="tag ok">{{icon:phone-outgoing}}Calls patients</span></div>
+  </div>
+  {{ftr:swipe}}
+</section>
+
+<!-- 3 · minimum data -->
+<section class="slide" id="m3">
+  <div class="glow" style="left:-200px;top:380px;width:1400px;height:1400px;background:radial-gradient(circle,rgba(27,108,255,.14) 0%,rgba(40,170,255,.04) 38%,rgba(5,7,13,0) 62%)"></div>
+  <div class="grain"></div>
+  {{hdr:03 / 06}}
+  <div class="kicker" style="top:212px">Myth 2</div>
+  <div class="mf myth"><span class="lbl m">{{icon:x}}Myth</span><span class="num">02</span><div style="margin-top:26px;position:relative;display:inline-block"><span class="mq">"Automating patient calls means moving more personal data."</span></div></div>
+  <div class="turn">{{icon:arrow-down}}</div>
+  <div class="mf card fact"><span class="lbl f">{{icon:check}}Fact</span>
+    <div class="fq">Only what the next step needs travels.</div>
+    <div class="fd">Personal data stays in the CRM, handled by the clinics' own agents.</div>
+    <div class="zones"><div class="z"><div class="zt">{{icon:workflow}}Travels</div><div class="zv">The request</div></div><div class="z lock"><div class="zt">{{icon:shield-check}}Stays in the CRM</div><i style="width:70%"></i></div></div>
+  </div>
+  {{ftr:swipe}}
+</section>
+
+<!-- 4 · calls first -->
+<section class="slide" id="m4">
+  <div class="glow" style="left:300px;top:260px;width:1300px;height:1300px;background:radial-gradient(circle,rgba(27,108,255,.15) 0%,rgba(40,170,255,.05) 36%,rgba(5,7,13,0) 62%)"></div>
+  {{stars}}
+  <div class="grain"></div>
+  {{hdr:04 / 06}}
+  <div class="kicker" style="top:212px">Myth 3</div>
+  <div class="mf myth"><span class="lbl m">{{icon:x}}Myth</span><span class="num">03</span><div style="margin-top:26px;position:relative;display:inline-block"><span class="mq">"AI waits for the patient to call."</span></div></div>
+  <div class="turn">{{icon:arrow-down}}</div>
+  <div class="mf card fact"><span class="lbl f">{{icon:check}}Fact</span>
+    <div class="fq">Nabeeh calls first.</div>
+    <div class="fd">It predicts when a patient is about to call, and calls them with the update.</div>
+    <div class="calls"><div class="ic"><img src="assets/logo_mark.png" alt=""></div><svg class="w" viewBox="0 0 400 104" preserveAspectRatio="none">{{callwave}}</svg><div class="ic">{{icon:user-round}}</div></div>
+    <div class="chips" style="margin-top:20px"><span class="tag ok">{{icon:calendar-check}}Confirmation</span><span class="tag ok">{{icon:flask-conical}}Results ready</span><span class="tag ok">{{icon:stethoscope}}Doctor notified</span></div>
+  </div>
+  {{ftr:swipe}}
+</section>
+
+<!-- 5 · every flow in view -->
+<section class="slide" id="m5">
+  <div class="glow" style="left:-160px;top:300px;width:1400px;height:1400px;background:radial-gradient(circle,rgba(27,108,255,.15) 0%,rgba(40,170,255,.05) 36%,rgba(5,7,13,0) 62%)"></div>
+  <div class="grain"></div>
+  {{hdr:05 / 06}}
+  <div class="kicker" style="top:212px">Myth 4</div>
+  <div class="mf myth"><span class="lbl m">{{icon:x}}Myth</span><span class="num">04</span><div style="margin-top:26px;position:relative;display:inline-block"><span class="mq">"Nobody can see what the AI is doing."</span></div></div>
+  <div class="turn">{{icon:arrow-down}}</div>
+  <div class="mf card fact"><span class="lbl f">{{icon:check}}Fact</span>
+    <div class="fq">Every flow, end to end.</div>
+    <div class="fd" style="margin-top:12px">An executive dashboard shows each flow, and where one is stuck or badly delayed.</div>
+    <div class="mlane"><div class="ic">{{icon:calendar-check}}</div><div class="nm">Appointment confirmation</div><span class="tag ok">{{icon:check}}On track</span></div>
+    <div class="mlane"><div class="ic">{{icon:hospital}}</div><div class="nm">Hospital lab request</div><span class="tag red">{{icon:octagon-alert}}Stuck</span></div>
+    <div class="ill">Illustration</div>
+  </div>
+  {{ftr:swipe}}
+</section>
+
+<!-- 6 · summary -->
+<section class="slide" id="m6">
+  <div class="glow" style="left:420px;top:60px;width:1300px;height:1300px;background:radial-gradient(circle,rgba(27,108,255,.17) 0%,rgba(40,170,255,.05) 36%,rgba(5,7,13,0) 64%)"></div>
+  {{rings:1080,520}}
+  <div class="grain"></div>
+  {{hdr:06 / 06}}
+  <div class="kicker" style="top:212px">The facts, in production</div>
+  <h1 class="h" style="top:262px;font-size:74px">More than answers.<br><span class="cy">It acts.</span></h1>
+  <p class="sub" style="top:450px">Across medical centers, clinics, hospitals, external hospitals and labs.</p>
+  <div class="chk">
+    <div class="row"><div class="ic">{{icon:zap}}</div><div class="t">Acts on requests<small>Books, routes, calls patients</small></div><span class="ok">{{icon:circle-check}}</span></div>
+    <div class="row"><div class="ic">{{icon:shield-check}}</div><div class="t">Minimum data travels<small>Personal data stays in the CRM</small></div><span class="ok">{{icon:circle-check}}</span></div>
+    <div class="row"><div class="ic">{{icon:phone-outgoing}}</div><div class="t">Calls first<small>Before the patient calls</small></div><span class="ok">{{icon:circle-check}}</span></div>
+    <div class="row"><div class="ic">{{icon:layout-dashboard}}</div><div class="t">Every flow in view<small>And where one is stuck</small></div><span class="ok">{{icon:circle-check}}</span></div>
+  </div>
+  {{ftr:url}}
+</section>
+
+<script>document.fonts.ready.then(()=>{document.body.dataset.fit='0';});</script>
+</body>
+</html>
