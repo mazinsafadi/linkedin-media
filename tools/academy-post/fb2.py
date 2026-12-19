@@ -33,7 +33,7 @@ POSTS = {
         sparkles=[(560, 250, 16, "#FFD79A"), (340, 214, 12, "#7FF2DD"), (780, 288, 12, "#ffffff")],
         kicker="من يوم ختامي في الأكاديمية",
         headline='شهادة بيد…<br><mark>ومشروع</mark> في الرأس',
-        sub="شباب أنهوا البرنامج وفي جعبة كلٍّ منهم فكرة لمشروعه القادم",
+        sub="أنهوا البرنامج بفخر… والمشروع القادم يبدأ بفكرة",
         question="ما الفكرة التي تتمنّى أن يحوّلها ابنك أو ابنتك إلى مشروع؟ اكتبها لنا"),
     # Mon 21 Dec 2026: quiz on the rangefinder robot (the story shows the answer)
     "fb2-quiz-range": dict(layout="quiz", photo="boys-rangefinder-robot", focus=[0.5, 0.64], zoom=1.25, ph=640,
