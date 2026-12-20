@@ -178,5 +178,10 @@
     "ar": "مصباح الشارع يضيء وحده",
     "en": "A Street Light That Turns On by Itself",
     "hidden": true
+  },
+  "2026-12-20/kids-build-en": {
+    "ar": "الأطفال لا يستخدمون التقنية فقط… بل يبنونها",
+    "en": "Kids Don't Just Use Tech. They Build It.",
+    "hidden": true
   }
 }

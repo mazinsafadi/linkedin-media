@@ -7,6 +7,7 @@
 //   chain    {nodes: [{icon, html, at}], y, logo?: index}         a packet runs along the chain
 //   callcard {a: {icon|logo, html}, b: {icon|logo, html}, dir: 'out'|'in', title, tags: [{html, at, cls}], y}
 //   lanes    {rows: [{icon, html, tag, cls, at}], y}
+//   photo    {src, h, fx, fy, zx, zy, zoom, boxes: [{b: [x0,y0,x1,y1] fractions of the photo, label, at, lp: 'b'}], items: [{icon, x, y, at}], tags: [{html, at, cls}], y}
 (function () {
   const F = window.FILM, $ = s => document.querySelector(s);
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -54,6 +55,11 @@
       vis.innerHTML = `<div class="card chatc"><div class="chead2">${V.title || ''}</div>${V.msgs.map(m => `<div class="msg ${m.who}"><div class="mb">${m.html}</div><div class="dots"><i></i><i></i><i></i></div></div>`).join('')}</div>`;
     } else if (V.type === 'lanes') {
       vis.innerHTML = `<div class="card lanec">${V.rows.map(r => `<div class="lrow">${ic(r.icon, 'lic')}<div class="lnm">${r.html}</div><span class="tag ${r.cls || ''}">${r.tag}</span></div>`).join('')}<div class="ill">${F.ill || 'Illustration'}</div></div>`;
+    } else if (V.type === 'photo') {
+      parts.W = 920; parts.H = V.h || 600;
+      vis.innerHTML = `<div class="phc" style="width:${parts.W}px;height:${parts.H}px"><div class="phin"><img class="phimg" src="${V.src}" alt=""><div class="phov"></div></div><div class="scan"></div>` +
+        (V.items || []).map(it => `<div class="phit" style="left:${it.x}px;top:${it.y}px">${ic(it.icon, 'sm')}</div>`).join('') + `</div>` +
+        (V.tags ? `<div class="phtags">${V.tags.map(g => `<span class="tag ${g.cls || ''}">${g.html}</span>`).join('')}</div>` : '');
     }
     return { S, el, vis, parts };
   });
@@ -146,6 +152,20 @@
           const a2 = eOut(ramp(t, at - typing, .4)); m.style.opacity = a2; m.style.transform = `translateY(${(1 - a2) * 20}px)`;
           const showText = t >= at; m.querySelector('.mb').style.display = showText ? 'block' : 'none'; m.querySelector('.dots').style.display = showText ? 'none' : 'flex';
           m.querySelectorAll('.dots i').forEach((d, j) => { d.style.opacity = 0.35 + 0.65 * Math.max(0, Math.sin(t * 7 - j * 0.9)); }); });
+      } else if (V.type === 'photo') {
+        if (!parts.ok) { const img = vEl.querySelector('.phimg');
+          if (img.naturalWidth) { const iw = img.naturalWidth, ih = img.naturalHeight, s2 = Math.max(parts.W / iw, parts.H / ih), dw = iw * s2, dh = ih * s2;
+            const inn = vEl.querySelector('.phin'); inn.style.width = dw + 'px'; inn.style.height = dh + 'px';
+            inn.style.left = ((parts.W - dw) * (V.fx ?? 0.5)) + 'px'; inn.style.top = ((parts.H - dh) * (V.fy ?? 0.5)) + 'px';
+            vEl.querySelector('.phov').innerHTML = (V.boxes || []).map(bx => `<div class="dbox" style="left:${bx.b[0] * 100}%;top:${bx.b[1] * 100}%;width:${(bx.b[2] - bx.b[0]) * 100}%;height:${(bx.b[3] - bx.b[1]) * 100}%"><span class="dl ${bx.lp === 'b' ? 'lb' : ''}">${bx.label}</span></div>`).join('');
+            parts.ok = true; } }
+        rise(vEl.querySelector('.phc'), eOut(ramp(t, t0 + 0.5, .7)), 40);
+        const k = clamp((t - t0) / (S.t1 - t0)), inn = vEl.querySelector('.phin');
+        inn.style.transformOrigin = `${(V.zx ?? 0.5) * 100}% ${(V.zy ?? 0.5) * 100}%`; inn.style.transform = `scale(${(1 + (V.zoom ?? 0.07) * eIO(k)).toFixed(4)})`;
+        const sc = vEl.querySelector('.scan'), sp = ramp(t, t0 + 0.9, 1.5); sc.style.top = (sp * (parts.H + 120)) + 'px'; sc.style.opacity = (sp > 0 && sp < 1) ? (0.9 * Math.sin(Math.PI * sp)).toFixed(3) : 0;
+        vEl.querySelectorAll('.dbox').forEach((bx, i) => { const a2 = ramp(t, t0 + V.boxes[i].at, .45); bx.style.opacity = clamp(a2 * 1.5); bx.style.transform = `scale(${(1.18 - 0.18 * eOut(a2)).toFixed(4)})`; });
+        vEl.querySelectorAll('.phit').forEach((it, i) => { pop(it, ramp(t, t0 + V.items[i].at, .5)); it.style.marginTop = (7 * Math.sin(t * 2.2 + i * 1.7)).toFixed(1) + 'px'; });
+        vEl.querySelectorAll('.phtags .tag').forEach((tg, i) => pop(tg, ramp(t, t0 + V.tags[i].at, .45)));
       } else if (V.type === 'lanes') {
         rise(vEl.querySelector('.card'), eOut(ramp(t, t0 + 0.9, .7)), 50);
         vEl.querySelectorAll('.lrow').forEach((row, k) => { const a2 = eOut(ramp(t, t0 + V.rows[k].at, .5)); row.style.opacity = a2;
