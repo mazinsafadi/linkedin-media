@@ -175,8 +175,8 @@
     "hidden": true
   },
   "2026-12-20/pro-iot-en": {
-    "ar": "إشارة الشارع تضيء وحدها",
-    "en": "A Street Light That Thinks",
+    "ar": "مصباح الشارع يضيء وحده",
+    "en": "A Street Light That Turns On by Itself",
     "hidden": true
   }
 }
