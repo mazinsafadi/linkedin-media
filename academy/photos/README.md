@@ -23,8 +23,8 @@ Use a photo that is not used yet, and add your use to this table in the same com
 |---|---|---|
 | `lab-wide-electronics.jpg` | Whole class around the electronics table | 2026-12-02: `academy-labs-en.jpg`, `academy-labs-electronics-facebook-ar.jpg` |
 | `lab-wide-lego.jpg` | Students building LEGO WeDo robots at the tables | 2026-12-02: `academy-labs-ar.jpg`; 2026-12-20: `academy-first-ep14-facebook-ar.mp4` (level-1 card, LEGO tray); 2026-12-20: `academy-kids-build-linkedin-en.mp4` (LinkedIn video, English) |
-| `group-circuit-board.jpg` | Group showing a light-sensor circuit | 2026-12-06: `academy-reel-team-light-facebook-ar.mp4` (video) |
-| `girls-circuit-board.jpg` | Three girls holding a light-sensor circuit | 2026-12-06: `academy-first-ep3-facebook-ar.mp4` (reel, level-1 card only); 2026-12-13: `academy-team-facebook-ar.jpg` |
+| `group-circuit-board.jpg` | Group showing a light-sensor circuit | 2026-12-06: `academy-reel-team-light-facebook-ar.mp4` (video); 2026-12-21: `academy-kids-circuits-linkedin-en.mp4` (LinkedIn video, English) |
+| `girls-circuit-board.jpg` | Three girls holding a light-sensor circuit | 2026-12-06: `academy-first-ep3-facebook-ar.mp4` (reel, level-1 card only); 2026-12-13: `academy-team-facebook-ar.jpg`; 2026-12-21: `academy-kids-circuits-linkedin-en.mp4` (LinkedIn video, English) |
 | `girls-wedo-robot-tablet.jpg` | Girls with a LEGO robot and the build guide on a tablet | 2026-12-06: `academy-reel-tablet-robot-facebook-ar.mp4` (video); 2026-12-20: `academy-first-ep16-facebook-ar.mp4` (level-1 card, tablet only); 2026-12-20: `academy-kids-build-linkedin-en.mp4` (LinkedIn video, English) |
 | `girls-sound-kit-show.jpg` | Three girls showing a sound-sensor kit | 2026-12-06: `academy-sound-facebook-ar.jpg`; 2026-12-20: `academy-inside-kit-facebook-ar.jpg`, `academy-first-ep15-facebook-ar.mp4` (level-1 card, hands only) |
 | `girls-sound-kit-build.jpg` | Girls building a sound-sensor kit | 2026-12-13: `academy-debug-facebook-ar.jpg`; 2026-12-20: `academy-first-ep13-facebook-ar.mp4` (level-1 card, hands only) |
@@ -34,8 +34,8 @@ Use a photo that is not used yet, and add your use to this table in the same com
 | `lego-wedo-table.jpg` | LEGO WeDo tray and build guide on the table | 2026-12-13: `academy-imagine-facebook-ar.jpg`, `academy-first-ep9-facebook-ar.mp4` (level-1 card) |
 | `lego-wedo-bins.jpg` | LEGO bins with students around | 2026-12-06: `academy-reel-lego-bins-facebook-ar.mp4` (video) |
 | `lego-wedo-tablet.jpg` | LEGO WeDo tray and tablet, close up | 2026-12-06: `academy-reel-lego-tablet-facebook-ar.mp4` (video); 2026-12-13: `academy-first-ep10-facebook-ar.mp4` (level-1 card) |
-| `circuit-light-sensor.jpg` | Light-sensor circuit close up (228 lux) | 2026-12-06: `academy-light-facebook-ar.jpg`; 2026-12-13: `academy-first-ep12-facebook-ar.mp4` (level-1 card) |
-| `hands-sound-kit.jpg` | Hands wiring a sound-sensor kit | 2026-12-06: `academy-reel-sound-hands-facebook-ar.mp4` (video); 2026-12-13: `academy-first-ep11-facebook-ar.mp4` (level-1 card) |
+| `circuit-light-sensor.jpg` | Light-sensor circuit close up (228 lux) | 2026-12-06: `academy-light-facebook-ar.jpg`; 2026-12-13: `academy-first-ep12-facebook-ar.mp4` (level-1 card); 2026-12-21: `academy-kids-circuits-linkedin-en.mp4` (LinkedIn video, English) |
+| `hands-sound-kit.jpg` | Hands wiring a sound-sensor kit | 2026-12-06: `academy-reel-sound-hands-facebook-ar.mp4` (video); 2026-12-13: `academy-first-ep11-facebook-ar.mp4` (level-1 card); 2026-12-21: `academy-kids-circuits-linkedin-en.mp4` (LinkedIn video, English) |
 | `girl-wedo-robot-1.jpg` | Student holding her LEGO robot | 2026-12-06: `academy-reel-robot-girl-facebook-ar.mp4` (video) |
 | `girl-wedo-robot-2.jpg` | Student holding her LEGO robot | 2026-12-13: `academy-myrobot-facebook-ar.jpg`; 2026-12-20: `academy-first-ep17-facebook-ar.mp4` (level-1 card, robot in hand) |
 | `workshop-robotics.jpg` | Robotics workshop (from the Facebook page) | 2026-11-28: `academy-innovators-en.jpg`, `academy-innovators-facebook-ar.jpg` |
