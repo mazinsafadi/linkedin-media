@@ -153,7 +153,10 @@
   },
   "2026-12-20/inside-kit-ar": {
     "ar": "أربعة أجزاء… ودارةٌ تعمل",
-    "en": "Four Parts, One Working Circuit"
+    "en": "Four Parts, One Working Circuit",
+    "links": {
+      "facebook": "https://www.facebook.com/122216304770472940/posts/122218205042472940"
+    }
   },
   "2026-12-20/team-table-ar": {
     "ar": "كلُّ يدٍ تضيف قطعة",
